@@ -1,0 +1,13 @@
+syntax: glob
+node_modules
+dist
+.idea
+yarn.lock
+package-lock.json
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.git/
