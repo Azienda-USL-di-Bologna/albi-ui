@@ -1,0 +1,282 @@
+import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
+import { ColonnaBds } from "@bds/primeng-plugin";
+
+export const cols: ColonnaBds[] = [
+  {
+    field: "oggetto",
+    header: "Oggetto",
+    filterField: "oggetto",
+    // sortField: "idAzienda.nome",
+    style: {},
+    headerClass: ["header-column", "oggetto-column"],
+    filterClass: ["filter-column", "oggetto-column"],
+    bodyClass: ["oggetto-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "articolazione",
+    header: "Articolazione",
+    filterField: "articolazione",
+    // sortField: "tipologia",
+    style: {},
+    headerClass: ["header-column", "articolazione-column"],
+    filterClass: ["filter-column", "articolazione-column"],
+    bodyClass: ["articolazione-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "numeroPubblicazione",
+    header: "Numero pubblicazione",
+    filterField: "numeroPubblicazione",
+    // sortField: ["annoRegistrazione", "numeroRegistrazione"],
+    style: {},
+    headerClass: ["header-column", "numero-pubblicazione-column"],
+    filterClass: ["filter-column", "numero-pubblicazione-column"],
+    bodyClass: ["numero-pubblicazione-column"],
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "annoPubblicazione",
+    header: "Anno pubblicazione",
+    filterField: "annoPubblicazione",
+    // sortField: ["annoProposta", "numeroProposta"],
+    style: {},
+    headerClass: ["header-column", "anno-pubblicazione-column"],
+    filterClass: ["filter-column", "anno-pubblicazione-column"],
+    bodyClass: ["anno-pubblicazione-column"],
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "dataInserimento",
+    header: "Data Inserimento",
+    filterField: "dataInserimento",
+    sortField: "dataInserimento",
+    style: {},
+    headerClass: ["header-column", "data-inserimento-column"],
+    filterClass: ["filter-column", "data-inserimento-column"],
+    bodyClass: ["data-inserimento-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "datiRegistro",
+    header: "Dati Registro",
+    filterField: "dataRegistrazione",
+    sortField: "dataRegistrazione",
+    style: {},
+    headerClass: ["header-column", "dati-registro-column"],
+    filterClass: ["filter-column", "dati-registro-column"],
+    bodyClass: ["dati-registro-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "dataAdozione",
+    header: "Data Adozione",
+    filterField: "dataAdozione",
+    // sortField: "dataPubblicazione",
+    style: {},
+    headerClass: ["header-column", "data-adozione-column"],
+    filterClass: ["filter-column", "data-adozione-column"],
+    bodyClass: ["data-adozione-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: false
+  },
+  {
+    field: "tipoProvvedimento",
+    header: "Tipo Provvedimento",
+    filterField: "tipoProvvedimento",
+    // sortField: "oggetto",
+    style: {},
+    headerClass: ["header-column", "tipo-provvedimento-column"],
+    filterClass: ["filter-column", "tipo-provvedimento-column"],
+    bodyClass: ["tipo-provvedimento-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "dataUltimaModifica",
+    header: "Data Ultima Modifica",
+    filterField: "dataUltimaModifica",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "data-ultima-modifica-column"],
+    filterClass: ["filter-column", "data-ultima-modifica-column"],
+    bodyClass: ["data-ultima-modifica-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "registro",
+    header: "Registro",
+    filterField: "registro",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "registro-column"],
+    filterClass: ["filter-column", "registro-column"],
+    bodyClass: ["registro-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "numeroRegistro",
+    header: "Numero registro",
+    filterField: "numeroRegistro",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "numero-registro-column"],
+    filterClass: ["filter-column", "numero-registro-column"],
+    bodyClass: ["numero-registro-column"],
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "annoRegistro",
+    header: "Anno registro",
+    filterField: "annoRegistro",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "anno-registro-column"],
+    filterClass: ["filter-column", "anno-registro-column"],
+    bodyClass: ["anno-registro-column"],
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "dataRegistrazione",
+    header: "Data registrazione",
+    filterField: "dataRegistrazione",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "data-registrazione-column"],
+    filterClass: ["filter-column", "data-registrazione-column"],
+    bodyClass: ["data-registrazione-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "dataPubblicazione",
+    header: "Data pubblicazione",
+    filterField: "dataPubblicazione",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "data-pubblicazione-column"],
+    filterClass: ["filter-column", "data-pubblicazione-column"],
+    bodyClass: ["data-pubblicazione-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "controinteressati",
+    header: "Controintestatari",
+    filterField: "controinteressati",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "controinteressati-column"],
+    filterClass: ["filter-column", "controinteressati-column"],
+    bodyClass: ["controinteressati-column"],
+    fieldType: "number", //------------------------------------------------------------------------------------------
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "esito",
+    header: "Esito",
+    filterField: "esito",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "esito-column"],
+    filterClass: ["filter-column", "esito-column"],
+    bodyClass: ["esito-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "motivazione",
+    header: "Motivazione",
+    filterField: "motivazione",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "motivazione-column"],
+    filterClass: ["filter-column", "motivazione-column"],
+    bodyClass: ["motivazione-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+];
+
+export const albiMainFieldsCols: string[] = [
+  "oggetto",
+  "articolazione",
+  "numeroPubblicazione",
+  "annoPubblicazione"
+]
+export const provvedimentiFieldsCols: string[] = [
+  "dataInserimento",
+  // Dati Registro,
+  "oggetto",
+  "articolazione",
+  "dataAdozione",
+  "tipoProvvedimento",
+  "dataUltimaModifica"
+]
+export const profiloCommittenteFieldsCols: string[] = [
+  "registro",
+  "numeroRegistro",
+  "annoRegistro",
+  // Data registrazione ?
+  // Data pubblicazione ?
+  "oggetto",
+  "articolazione",
+  "dataUltimaModifica"
+]
+export const registroAccessiFieldsCols: string[] = [
+  // Id pubblicazione ?
+  "tipoProvvedimento",
+  // UO precedente ?
+  // Atto di iniziativa ?
+  // Del
+  "oggetto",
+  "controinteressati",
+  "esito",
+  // Provvedimento finale
+  // Del
+  "motivazione"
+]

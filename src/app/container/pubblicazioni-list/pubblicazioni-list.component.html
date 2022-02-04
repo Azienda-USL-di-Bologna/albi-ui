@@ -1,0 +1,132 @@
+<p-table #dt 
+  ariaLabel="Tabella pubblicazioni" 
+  [value]="pubblicazioni" 
+  dataKey="id" 
+  [columns]="cols"
+  [sortField]="initialSortField"
+  [sortOrder]="-1"
+  [defaultSortOrder]="-1"
+  [reorderableColumns]="true"
+  [rows]="rowsNumber" 
+  scrollHeight="flex" 
+  [scrollable]="true" 
+  [virtualScroll]="true" 
+  [virtualScrollDelay]="150"
+  [virtualRowHeight]="54" 
+  [lazy]="true" 
+  [lazyLoadOnInit]="false" 
+  [totalRecords]="totalRecords"
+  (onLazyLoad)="onLazyLoad($event)" 
+  [loading]="loading" 
+  styleClass="p-table-albi-pubblicazioni-list"
+  [ngClass]="{'table-zero-rows': totalRecords === 0}"
+  tableStyleClass="pubblicazionilist-table-body">
+
+  <ng-template pTemplate="colgroup" let-columns>
+    <colgroup>
+      <col *ngFor="let col of columns" [ngClass]="col.headerClass">
+    </colgroup>
+  </ng-template>
+  <ng-template pTemplate="header" let-columns>
+    <!-- HEADER & ORDINAMENTO -->
+    <tr class="header-row"> 
+      <th *ngFor="let col of columns" pReorderableColumn
+        [ngSwitch]="col.field" 
+        [ngClass]="col.headerClass"
+        [pSortableColumn]="col.sortField">
+        <span class="header-box" [pTooltip]="col.sortField ? null : 'Colonna non ordinabile'">
+          {{col.header}}
+          <p-sortIcon *ngIf="col.sortField" 
+            [field]="col.sortField">
+          </p-sortIcon>
+        </span>
+      </th>
+    </tr>
+    <!-- FILTRI -->
+    <!-- prendere i filtri da scripta/src/app/docs-list/docs-list.component.html -->
+  </ng-template>
+  <!-- BODY -->
+  <ng-template pTemplate="body" let-rowData let-columns="columns">
+    <tr class="row-height">
+      <td *ngFor="let col of columns" [ngSwitch]="col.field" [ngClass]="col.bodyClass">
+        <div *ngSwitchCase="'oggetto'">
+          {{rowData.oggetto}}
+        </div>
+        <div *ngSwitchCase="'articolazione'">
+          {{rowData.articolazione}}
+        </div>
+        <div *ngSwitchCase="'numeroPubblicazione'">
+          {{rowData.numeroPubblicazione}}
+        </div>
+        <div *ngSwitchCase="'annoPubblicazione'">
+          {{rowData.annoPubblicazione}}
+        </div>
+        <!-- <div *ngSwitchCase="'dataRegistrazione'">
+          {{rowData.dataRegistrazione | date:'dd/MM/yyyy'}}
+        </div>
+        <div *ngSwitchCase="'dataPubblicazione'">
+          {{rowData.dataPubblicazione | date:'dd/MM/yyyy'}}
+        </div>
+        <div *ngSwitchCase="'oggetto'" (click)="openDoc(rowData)" class="oggetto-content"
+          [pTooltip]="rowData.oggettoVisualizzazione" tooltipPosition="top">
+          <i *ngIf="rowData.visibilitaLimitata && !rowData.riservato" class="pi pi-eye"></i>
+          <i *ngIf="rowData.riservato" class="pi pi-eye-slash"></i>
+          {{rowData.oggettoVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'stato'">
+          {{rowData.statoVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'fascicolazioni'" [pTooltip]="rowData.fascicolazioniVisualizzazione" tooltipPosition="top">
+          <span *ngFor="let f of rowData.fascicolazioni" class="fascicolazione-item">
+            {{"[" + f.numerazione + "] " + f.nome}}
+          </span>
+        </div>
+        <div *ngSwitchCase="'statoUfficioAtti'">
+          {{rowData.statoUfficioAttiVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'idPersonaResponsabileProcedimento'">
+          {{rowData.idPersonaResponsabileProcedimentoVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'idPersonaRedattrice'">
+          {{rowData.idPersonaRedattriceVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'idStrutturaRegistrazione'" [pTooltip]="rowData.idStrutturaRegistrazione?.nome"
+          tooltipPosition="top">
+          {{rowData.idStrutturaRegistrazione?.nome}}
+        </div>
+        <div *ngSwitchCase="'mittente'" [pTooltip]="rowData.mittente" tooltipPosition="top">
+          {{rowData.mittente}}
+        </div>
+        <div *ngSwitchCase="'destinatari'" [pTooltip]="rowData.destinatariVisualizzazione" tooltipPosition="top">
+          <span *ngFor="let d of rowData.destinatari" class="destinatari-item">
+            {{d.nome}}
+          </span>
+        </div>
+        <div *ngSwitchCase="'firmatari'" [pTooltip]="rowData.firmatariVisualizzazione" tooltipPosition="top">
+          <span *ngFor="let d of rowData.firmatari" class="firmatari-item">
+            {{d.descrizione}}
+          </span>
+        </div>
+        <div *ngSwitchCase="'sullaScrivaniaDi'" [pTooltip]="rowData.sullaScrivaniaDiVisualizzazione"
+          tooltipPosition="top">
+          <span *ngFor="let d of rowData.sullaScrivaniaDi" class="sulla-scrivania-di-item">
+            {{d.descrizione}}
+          </span>
+        </div>
+        <div *ngSwitchCase="'protocolloEsterno'">
+          {{rowData.protocolloEsterno}}
+        </div> -->
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="loadingbody" let-columns="columns">
+    <tr class="row-height">
+      <td *ngFor="let col of columns" [ngClass]="col.bodyClass" class="loading-cell">
+        <div class="loading-text"></div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<p-toast key="docsListToast"></p-toast>
+<p-confirmDialog [baseZIndex]="10000" acceptLabel="Sì"></p-confirmDialog>
+<p-confirmPopup key="confirm-popup"></p-confirmPopup>

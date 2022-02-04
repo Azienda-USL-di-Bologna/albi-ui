@@ -18,9 +18,9 @@ export class Pubblicazione implements NextSdrEntity {
     tipologiaAlbo: string;
     sottoTipologiaAlbo: string;
     idApplicazione: Applicazione;
-    provvedimenti: Provvedimento;
+    idProvvedimento: Provvedimento;
     idAzienda: Azienda;
-    registroAccessi: RegistroAccessi;
+    idRegistroAccessi: RegistroAccessi;
     periodoPubblicazioneList: PeriodoPubblicazione[];
     tipiDocumentiList: TipoDocumento[];
     allegatiList: Allegato[];
