@@ -1,10 +1,19 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { albiMainFieldsCols, cols, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols } from './pubblicazioni-list-constants';
-import { LazyLoadEvent } from 'primeng/api';
-import { FiltersAndSorts, PagingConf } from "@nfa/next-sdr";
+import { LazyLoadEvent, MessageService } from 'primeng/api';
+import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
-import { ColonnaBds } from "@bds/primeng-plugin";
+import { buildLazyEventFiltersAndSorts, ColonnaBds } from "@bds/primeng-plugin";
 import { Albo, TipiTabellaAlbi } from '../albi-constants';
+import { ExtendedPubblicazione } from './extended-pubblicazione';
+import { PubblicazioniListService } from './pubblicazioni-list.service';
+import { ViewChild } from '@angular/core';
+import { ColumnFilter, Table } from 'primeng/table';
+import { Pubblicazione } from 'src/app/entities/Pubblicazione';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ViewChildren } from '@angular/core';
+import { QueryList } from '@angular/core';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-pubblicazioni-list',
@@ -13,28 +22,43 @@ import { Albo, TipiTabellaAlbi } from '../albi-constants';
 })
 export class PubblicazioniListComponent implements OnInit {
 
-  public pubblicazioni;
-  public selectableColumns;
+  public pubblicazioni: ExtendedPubblicazione[];
   public mandatoryColumns;
   public cols: ColonnaBds[];
-  public initialSortField: string = "dataCreazione";
+  public initialSortField: string = "oggetto";
   public rowsNumber: number = 20;
   public totalRecords: number;
   private resetPubblicazioniArrayLenght: boolean = true;
   public loading: boolean = false;
   private loadPubblicazioniListSubscription: Subscription;
+  public selectedColumns: ColonnaBds[];
 
   @Input() azienda: string;
   @Input() albo: Albo;
 
+  @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
+  @ViewChild("dt") public dataTable: Table;
+
+
+
+
+
   private storedLazyLoadEvent: LazyLoadEvent;
   private pageConf: PagingConf = { mode: "LIMIT_OFFSET_NO_COUNT", conf: { limit: 0, offset: 0 } };
 
-  constructor() { }
-
+  constructor(private pubblicazioniListService: PubblicazioniListService,
+    private messageService: MessageService,
+    private datepipe: DatePipe
+  ) { }
+  // private route: ActivatedRoute,
+  // private router: Router
   ngOnInit(): void {
+    // this.router.navigate([], { relativeTo: this.route});
     this.loadConfigurationAndSetItUp();
   }
+
+
+
 
   /**
    * Metodo chiamato dalla tabella.
@@ -52,27 +76,13 @@ export class PubblicazioniListComponent implements OnInit {
     console.log(`Chiedo ${this.pageConf.conf.limit} righe con offset di ${this.pageConf.conf.offset}`);
     this.storedLazyLoadEvent = event;
 
-    // if (this.filtriPuliti) {
-    //   this.filtriPuliti = false;
-    //   this.resetCalendarToInitialValues();
-    //   this.dataTable.filters["dataCreazione"] = { value: this.calendarcreazione.value, matchMode: "is" };
 
-    //   if (this.dropdownAzienda) {
-    //     const value = this.aziendeFiltrabili.find(a => a.value[0] === this.utenteUtilitiesLogin.getUtente().idPersona.fk_idAziendaDefault.id).value;
-    //     this.dropdownAzienda.writeValue(value);
-    //     this.lastAziendaFilterValue = value;
-    //     this.dataTable.filters["idAzienda.id"] = { value: this.dropdownAzienda.value, matchMode: "in" };
-    //   }
-    //   // if (this.multiselectStati) {
-    //   //   const value = this.aziendeFiltrabili.find(a => a.value[0] === this.utenteUtilitiesLogin.getUtente().idPersona.fk_idAziendaDefault.id).value;
-    //   //   this.dropdownAzienda.writeValue(value);
-    //   //   this.lastAziendaFilterValue = value;
-    //   //   this.dataTable.filters["idAzienda.id"] = { value: this.dropdownAzienda.value, matchMode: "in" };
-    //   // }
-    // }
 
     this.loadData();
   }
+
+
+
 
   /**
    * Builda i filtri della tabella. Aggiunge eventuali altri filtri.
@@ -81,6 +91,7 @@ export class PubblicazioniListComponent implements OnInit {
    */
   private loadData(): void {
     this.loading = true;
+
     this.pageConf.conf = {
       limit: this.storedLazyLoadEvent.rows,
       offset: this.storedLazyLoadEvent.first
@@ -89,1089 +100,83 @@ export class PubblicazioniListComponent implements OnInit {
       this.loadPubblicazioniListSubscription.unsubscribe();
       this.loadPubblicazioniListSubscription = null;
     }
-    // const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
-    // this.loadDocsListSubscription = this.serviceForGetData.getData(
-    //   this.projectionFotGetData,
-    //   filtersAndSorts,
-    //   buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
-    //   this.pageConf).subscribe((data: any) => {
-    //     console.log(data);
-    //     this.totalRecords = data.page.totalElements;
-    //     this.loading = false;
+    const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
+    this.loadPubblicazioniListSubscription = this.pubblicazioniListService.getData(
+      "PubblicazioneWithPeriodoPubblicazioneListAndTipiDocumentiList",
+      filtersAndSorts,
+      null,
+      this.pageConf).subscribe((data: any) => {
+        console.log(data);
+        this.totalRecords = data.page.totalElements;
+        this.loading = false;
 
-    //     if (this.resetPubblicazioniArrayLenght) {
-    //       /* Ho bisogno di far capire alla tabella quanto l'array docs è virtualmente grande
-    //         in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
-    //         ps:a quanto pare la proprietà totalRecords non è sufficiente. */
-    //       this.resetPubblicazioniArrayLenght = false;
-    //       this.dataTable.resetScrollTop();
-    //       this.docs = Array.from({ length: this.totalRecords });
-    //     }
+        if (this.resetPubblicazioniArrayLenght) {
+          /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
+            in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
+            ps:a quanto pare la proprietà totalRecords non è sufficiente. */
+          this.resetPubblicazioniArrayLenght = false;
+          this.dataTable.resetScrollTop();
+          this.pubblicazioni = Array.from({ length: this.totalRecords });
+        }
+        if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
+          /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
+          Se entro qui probabilmente ho fatto una ricerca */
+          Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(data.results)]);
+        } else {
+          Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
+        }
+        this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
+        console.log(this.pubblicazioni)
+      },
+        err => {
+          this.messageService.add({
+            severity: "warn",
+            key: "pubblicazioniListToast",
+            summary: "Attenzione",
+            detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
+          });
+        }
+      );
 
-    //     if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
-    //       /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
-    //       Se entro qui probabilmente ho fatto una ricerca */
-    //       Array.prototype.splice.apply(this.docs, [0, this.docs.length, ...this.setCustomProperties(data.results)]);
-    //     } else {
-    //       Array.prototype.splice.apply(this.docs, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
-    //     }
-    //     this.docs = [...this.docs]; // trigger change detection
-    //   },
-    //     err => {
-    //       this.messageService.add({
-    //         severity: "warn",
-    //         key : "docsListToast",
-    //         summary: "Attenzione",
-    //         detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
-    //       });
-    //   });
-    this.pubblicazioni = [
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 1",
-        "articolazione" : "bds",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 2",
-        "articolazione" : "UO Servizi Amministrativi Distrettuali (SC)",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      },
-      {
-        "id" : 4,
-        "oggetto" : "pubblicazione 3",
-        "articolazione" : "Servizio Unico Metropolitano",
-        "numeroPubblicazione": 1,
-        "annoPubblicazione": 1,
-        "dataInserimento": "2021-12-22T15:55:18.146Z",
-        "dataUltimaModifica": "2021-12-22T15:55:18.146Z",
-        "tipologiaAlbo": "ALBO",
-        "sottoTipologiaAlbo": null,
-        "idApplicazione": {
-          "id" : "pico",
-          "nome" : "PICO",
-          "descrizione" : "Protocollo Informatico\r\n",
-          "urlTemplate" : null,
-          "version" : "2021-12-22T15:53:47.607Z"
-        },
-        "idProvvedimento": null,
-        "idAzienda": {
-          "id" : "auslbo",
-          "nome" : "AUSLBO",
-          "logo" : null,
-          "path" : null,
-          "version" : "2021-12-22T15:53:15.969Z",
-          "codice" : "105",
-          "codiceRegione" : "080"
-        },
-        "idRegistroAccessi": null,
-        "periodoPubblicazioneList": [],
-        "tipiDocumentiList": [],
-        "allegatiList": [
-          {
-            "id" : 1,
-            "id_pubblicazione" : 4,
-            "codice" : "babel_suite_stampaunica_40A52566-AEDB-BDF3-4DB8-C9D06ACEB27F",
-            "tipoAllegato" : "STAMPA_UNICA",
-            "nomeAllegato" : "afdgdfhdfh",
-            "version" : "2021-12-22T15:56:04.363Z"
-          }
-      
-        ],
-          "version": "2021-12-22T15:55:18.146Z"
-      }
-    ];
+
     this.loading = false;
   }
 
-   /**
-   * Questa funzione si occupa di caricare la configurazione delle colonne
-   * in base al tipo di albo richiesto tramite url
-   * Sulla base di questo vengono poi settate le colonne visualizzate
-   * ed il filtro "miei documenti"
-   */
+  /**
+     * Parso Pubblicazione[] facendolo diventare ExtendedPubblicazione[] con le
+     * proprietà utili alla visualizzazione popolate
+     * @param docsList
+     * @returns
+     */
+  private setCustomProperties(pubblicazioniList: Pubblicazione[]): ExtendedPubblicazione[] {
+    const extendedPubblicazione: ExtendedPubblicazione[] = pubblicazioniList as ExtendedPubblicazione[];
+    extendedPubblicazione.forEach((pubblicazione: ExtendedPubblicazione) => {
+      Object.setPrototypeOf(pubblicazione, ExtendedPubblicazione.prototype);
+      pubblicazione.datiPubblicazioneVisualizzazione = null;
+      pubblicazione.datiRegistroVisualizzazione = null;
+      pubblicazione.esecutivitaVisualizzazione = null;
+      pubblicazione.dataEsecutivitaVisualizzazione = null;
+      pubblicazione.dataFinePubblicazioneVisualizzazione = null;
+      pubblicazione.dataInizioPubblicazioneVisualizzazione = null;
+      pubblicazione.dataAdozioneVisualizzazione = null;
+
+    });
+    return extendedPubblicazione;
+  }
+
+
+
+
+  /**
+  * Questa funzione si occupa di caricare la configurazione delle colonne
+  * in base al tipo di albo richiesto tramite url
+  * Sulla base di questo vengono poi settate le colonne visualizzate
+  *
+  */
   private loadConfigurationAndSetItUp(): void {
     let colsToUse;
 
-    switch(this.albo.tipo){
+    switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
         colsToUse = albiMainFieldsCols;
         break;
@@ -1187,6 +192,70 @@ export class PubblicazioniListComponent implements OnInit {
     }
 
     this.cols = cols.filter(col => colsToUse.find(x => x == col.field));
+    this.selectedColumns = this.cols;
+
+    console.log(this.selectedColumns);
+
+  }
+
+
+  /**
+  * Questo metodo costruisce filtri e sorting non provenienti dalla p-table
+  * In particolare si occupa di impostare i giusti filtri a seconda
+  * del tab selezionato (docsListMode)
+  * @returns
+  */
+  private buildCustomFilterAndSort(): FiltersAndSorts {
+    const filterAndSort = new FiltersAndSorts();
+
+    switch (this.albo.tipo) {
+      case TipiTabellaAlbi.ALBO:
+        filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));
+        filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
+
+    }
+
+    return filterAndSort;
   }
 
 }
+
+
+
+/** Servivano per i tab ma sono stati cassati */
+  // public calcArchiviListModeItem(): void {
+  //   this.pubblicazioniListModeItem = [];
+  //   this.pubblicazioniListModeItem.push(
+  //     {
+  //       title: "Albo online",
+  //       label: "Albo",
+  //       routerLink: ["./"],
+  //       queryParams: {  }
+  //     },
+  //     {
+  //       title: "",
+  //       label: "Politici",
+  //       routerLink: ["./" + "PROVVEDIMENTI/POLITICI"],
+  //       queryParams: { }
+  //     },
+  //     {
+  //       title: "",
+  //       label: "Dirigenti",
+  //       routerLink: ["./" + "PROVVEDIMENTI/DIRIGENTI"],
+  //       queryParams: {  }
+  //     }
+  //   )
+  // }
+
+  // /**
+  //  * Questa funzione gestisce il click del cambio tab
+  // */
+  //  public onChangePubblicazioniListMode(event: any): void {
+  //   this.pubblicazioniListMode = event.option.queryParams.mode;
+  //   this.route.snapshot.paramMap.get('tipo')
+  //   setTimeout(() => {
+  //     //this.router.navigate([], { relativeTo: this.route);
+  //   }, 0);
+  // }
+
+

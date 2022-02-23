@@ -1,6 +1,8 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
 import { ColonnaBds } from "@bds/primeng-plugin";
 
+
+
 export const cols: ColonnaBds[] = [
   {
     field: "oggetto",
@@ -13,6 +15,20 @@ export const cols: ColonnaBds[] = [
     bodyClass: ["oggetto-column"],
     fieldType: "string",
     filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "datiPubblicazione",
+    header: "Dati Pubblicazione",
+    filterField: "datiPubblicazione",
+    // sortField: "idAzienda.nome",
+    style: {},
+    headerClass: ["header-column", "dati-pubblicazione-column"],
+    filterClass: ["filter-column", "dati-pubblicazione-column"],
+    bodyClass: ["dati-pubblicazione-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equalsIgnoreCase,
     useFilterMatchMode: true,
     default: true
   },
@@ -73,10 +89,24 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
+    field: "dataEsecutivita",
+    header: "Data Esecutività",
+    filterField: "dataEsecutivita",
+    sortField: "dataEsecutivita",
+    style: {},
+    headerClass: ["header-column", "data-esecutivita-column"],
+    filterClass: ["filter-column", "data-esecutivita-column"],
+    bodyClass: ["data-esecutivita-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
     field: "datiRegistro",
     header: "Dati Registro",
-    filterField: "dataRegistrazione",
-    sortField: "dataRegistrazione",
+    filterField: "datiRegistrazio",
+    sortField: "datiRegistrazio",
     style: {},
     headerClass: ["header-column", "dati-registro-column"],
     filterClass: ["filter-column", "dati-registro-column"],
@@ -143,6 +173,20 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
+    field: "esecutivita",
+    header: "Esecutività",
+    filterField: "esecutivita",
+    // sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "esecutivita-column"],
+    filterClass: ["filter-column", "esecutivita-column"],
+    bodyClass: ["esecutivita-column"],
+    fieldType: "string",
+    filterMatchMode: FILTER_TYPES.string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
     field: "numeroRegistro",
     header: "Numero registro",
     filterField: "numeroRegistro",
@@ -185,9 +229,9 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
-    field: "dataPubblicazione",
+    field: "dataInizioPubblicazione",
     header: "Data pubblicazione",
-    filterField: "dataPubblicazione",
+    filterField: "dataInizioPubblicazione",
     // sortField: "stato",
     style: {},
     headerClass: ["header-column", "data-pubblicazione-column"],
@@ -240,13 +284,31 @@ export const cols: ColonnaBds[] = [
     useFilterMatchMode: true,
     default: true
   },
+  {
+    field: "dataFinePubblicazione",
+    header: "Data fine pubblicazione",
+    filterField: "dataFinePubblicazione",
+    style: {},
+    headerClass: ["header-column", "data-fine-pubblicazione-column"],
+    filterClass: ["filter-column", "data-fine-pubblicazione-column"],
+    bodyClass: ["data-fine-pubblicazione-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  }
 ];
 
 export const albiMainFieldsCols: string[] = [
+  "datiPubblicazione",
+  "datiRegistro",
   "oggetto",
+  "esecutivita",
+  "dataEsecutivita",
+  "dataAdozione",
   "articolazione",
-  "numeroPubblicazione",
-  "annoPubblicazione"
+  "dataInizioPubblicazione",
+  "dataFinePubblicazione"
 ]
 export const provvedimentiFieldsCols: string[] = [
   "dataInserimento",
@@ -280,3 +342,12 @@ export const registroAccessiFieldsCols: string[] = [
   // Del
   "motivazione"
 ]
+
+
+/**Serviva per i tab */
+// export interface PubblicazioniListModeItem {
+//   label: string;
+//   title: string;
+//   routerLink: string[];
+//   queryParams: any;
+// }

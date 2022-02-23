@@ -1,6 +1,7 @@
 import { NextSdrEntity, ForeignKey, NextSDRDateTypes, NextSDRDateInformation } from "@nfa/next-sdr";
 import { Applicazione } from "./Applicazione";
 import { Pubblicazione } from "./Pubblicazione";
+import { RegistroAccessi } from "./RegistroAccessi";
 
 export class TipoDocumento implements NextSdrEntity {
     id: number;
@@ -8,12 +9,13 @@ export class TipoDocumento implements NextSdrEntity {
     numeroRegistro: number;
     annoRegistro: number;
     dataRegistro: Date;
+    codiceRegistro: Registro;
     idDocumento: string;
-    tipologia: string;
+    tipologia: Documento;
     idApplicazione: Applicazione;
     esecutivita: string;
     dataEsecutivita: Date;
-    tipoRelazione: string;
+    tipoRelazione: Relazione;
     dataAdozione: Date;
     idPubblicazione: Pubblicazione;
     version: string;
@@ -25,3 +27,21 @@ export class TipoDocumento implements NextSdrEntity {
     };
 }
 
+export enum Registro {
+    PICO, 
+    DETE, 
+    DELI,
+    REGISTRO_ACCESSI
+}
+export enum Documento {
+    PROTOCOLLO_USCITA, 
+    DETERMINA, 
+    DELIBERA,
+    PROTOCOLLO_ENTRATA,
+    ITER
+}
+export enum Relazione {
+	SORGENTE,
+	INIZIALE,
+	FINALE
+};

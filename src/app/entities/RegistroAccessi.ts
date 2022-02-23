@@ -6,7 +6,7 @@ export class RegistroAccessi implements NextSdrEntity {
     tipoProcedimento: string;
     controinteressati: boolean;
     noteControinteressati: string;
-    esito: string;
+    esito: EsitoIter;
     motivazione: string;
     pubblicazione: Pubblicazione;
     version: string;
@@ -14,4 +14,9 @@ export class RegistroAccessi implements NextSdrEntity {
     nextSdrDateInformation : NextSDRDateInformation = {
     };
 }
-
+export enum EsitoIter {
+    ACCOLTO,
+    RIFIUTO_PARZIALE,
+    RIFIUTO_TOTALE,
+    RITIRATO
+}

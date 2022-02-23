@@ -15,8 +15,8 @@ export class Pubblicazione implements NextSdrEntity {
     annoPubblicazione: number;
     dataInserimento: Date;
     dataUltimaModifica: Date;
-    tipologiaAlbo: string;
-    sottoTipologiaAlbo: string;
+    tipologiaAlbo: SottotipologiaAlbo;
+    sottoTipologiaAlbo: TipologiaAlbo;
     idApplicazione: Applicazione;
     idProvvedimento: Provvedimento;
     idAzienda: Azienda;
@@ -31,4 +31,19 @@ export class Pubblicazione implements NextSdrEntity {
         dataUltimaModifica: NextSDRDateTypes.ZonedDateTime
     };
 }
-
+export enum TipologiaAlbo {
+	ALBO,
+    PROFILO_COMMITTENTE,
+	REGISTRO_ACCESSI,
+	PROVVEDIMENTI
+}
+    
+export enum SottotipologiaAlbo {
+	DIRIGENTI,
+    POLITICI,
+	ATTI,
+	PROCEDURE,
+    ESITI,
+    DETERMINE
+}
+    

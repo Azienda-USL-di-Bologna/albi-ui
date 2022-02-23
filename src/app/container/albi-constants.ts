@@ -1,3 +1,5 @@
+import { EntitiesConfiguration } from "@nfa/next-sdr";
+import { Azienda } from "../entities/Azienda";
 
 
 export enum TipiTabellaAlbi {
@@ -19,11 +21,31 @@ export enum SpecificheTabellaAlbi {
 export enum AmbientiTabellaAlbi {
     PROD,
     TEST,
-    BABELCARE
+    BABELCARE,
+    SVILUPPO
 }
 
 export interface Albo {
     tipo: TipiTabellaAlbi;
     specifica: SpecificheTabellaAlbi;
     ambiente: AmbientiTabellaAlbi;
+    azienda: string;
+}
+
+export interface EntitiesStructure {
+    [key: string]: EntitiesConfiguration;
+}
+
+export const ENTITIES_STRUCTURE: EntitiesStructure = {
+    albi: {
+        pubblicazioni: {
+            path: "pubblicazione",
+            standardProjections: {}
+            ,
+            customProjections: {
+            },
+            collectionResourceRel: "pubblicazione",
+            keyName: "id"
+        }
+    }
 }
