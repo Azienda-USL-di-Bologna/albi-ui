@@ -1,4 +1,7 @@
-<header>
-    <span>{{albo.tipo + " " + (albo.specifica != null ? albo.specifica : "") + azienda}}</span>
+<header class="flex justify-content-around h-10rem flex-wrap card-container">
+    <div class="md:col-7 sm:col-12 lg:col-7 flex align-items-center logo-container-albi">
+        <img src="{{ logoImg }}"  alt="" style="width:100%;" class="logo-img-albi flex align-items-center justify-content-center border-round m-2">
+    </div>
+    <span class="flex align-items-center justify-content-center font-bold border-round text-lg text-green-albi m-2">{{albo.tipo + (albo.specifica != null ? " " + albo.specifica : "") + " On Line di " + azienda}}</span>
 </header>
 <app-pubblicazioni-list [azienda]="azienda" [albo]="albo"></app-pubblicazioni-list>

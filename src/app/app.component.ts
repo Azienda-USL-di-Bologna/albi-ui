@@ -1,6 +1,6 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
-import { Albo } from './container/albi-constants';
+import { Albo } from './albi-constants';
 import { URL_MAP } from './container/url-map-constants';
 
 @Component({
