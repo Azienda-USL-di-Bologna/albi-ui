@@ -14,6 +14,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ViewChildren } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { Calendar } from 'primeng/calendar';
 
 @Component({
   selector: 'app-pubblicazioni-list',
@@ -32,11 +33,16 @@ export class PubblicazioniListComponent implements OnInit {
   public loading: boolean = false;
   private loadPubblicazioniListSubscription: Subscription;
   public selectedColumns: ColonnaBds[];
+  public dataMinima: Date = new Date("2000-01-01");
+  public dataMassima: Date = new Date("2030-12-31");
+
+  public filteredEsecutivita: any[];
 
   @Input() azienda: string;
   @Input() albo: Albo;
 
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
+  @ViewChild("calendar") public calendar: Calendar;
   @ViewChild("dt") public dataTable: Table;
 
 
@@ -165,6 +171,76 @@ export class PubblicazioniListComponent implements OnInit {
   }
 
 
+  /**
+* Metodo che intercetta la ricerca globale. E' solo un passa carte.
+* Di fatto poi scatta l'onLazyLoad
+* @param event
+* @param matchMode
+*/
+  public applyFilterGlobal(event: Event, matchMode: string) {
+    const stringa: string = (event.target as HTMLInputElement).value;
+    if (!!!stringa || stringa === "") {
+      this.resetSort();
+    }
+    this.dataTable.filterGlobal(stringa, matchMode);
+  }
+
+
+  /**
+ * Metodo che reimposta il sort di default. Cioè al campo definito in initialSortField
+ */
+  public resetSort(): void {
+    this.dataTable.sortField = this.initialSortField;
+    this.dataTable.sortOrder = this.dataTable.defaultSortOrder;
+    this.dataTable.sortSingle();
+  }
+
+  /**
+   * Metodo che toglie il sort dalle colonne della tabella.
+   * In particolare è usata dagli input dei campi che quando usati ordinano per ranking
+   */
+  public removeSort(): void {
+    this.dataTable.sortField = null;
+    this.dataTable.sortOrder = null;
+    this.dataTable.tableService.onSort(null); 
+  }
+
+  /**
+ * Questa funzione gestisce l'utilizzo dei pulsanti custom dei calendari
+ * @param calendar 
+ * @param command 
+ * @param event 
+ */
+  public handleCalendarButtonEvent(calendar: Calendar, command: string, event: Event, filterCallback: (value: Date[]) => {}) {
+    if (command === "doFilter" || command === "onClickOutside") { // pulsante OK
+      calendar.hideOverlay();
+    } else if (command === "setToday") { // pulsante OGGI
+      calendar.writeValue([new Date(), null]);
+      calendar.hideOverlay();
+    } else if (command === "clear") { // pulsante SVUOTA
+      calendar.onClearButtonClick(event);
+    }
+    if (calendar.inputId === "calendar") {
+      this.calendar.value = calendar.value;
+    }
+    filterCallback(calendar.value);
+  }
+
+  /**
+  * Filtering per gli autocomplete della versione accessibile
+  */
+   public filterEsecutivita(event:any) {
+    let filtered: any[] = [];
+    const EsecutivitaObj = ["ESECUTIVA","ANNULLATA" ,"NON_ESECUTIVA","IN_ATTESA"]
+    let query = event.query;
+    for (let i = 0; i < EsecutivitaObj.length; i++) {
+      let tipo = EsecutivitaObj[i];
+      if (tipo.toLowerCase().indexOf(query.toLowerCase()) == 0) {
+        filtered.push(tipo);
+      }
+    }
+    this.filteredEsecutivita = filtered;
+  }
 
 
   /**

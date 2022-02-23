@@ -13,7 +13,7 @@ export class TipoDocumento implements NextSdrEntity {
     idDocumento: string;
     tipologia: Documento;
     idApplicazione: Applicazione;
-    esecutivita: string;
+    esecutivita: Esecutivita;
     dataEsecutivita: Date;
     tipoRelazione: Relazione;
     dataAdozione: Date;
@@ -44,4 +44,11 @@ export enum Relazione {
 	SORGENTE,
 	INIZIALE,
 	FINALE
+}
+
+export enum Esecutivita {
+	ESECUTIVA,
+	ANNULLATA,
+	NON_ESECUTIVA,
+    IN_ATTESA
 };

@@ -47,7 +47,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set esecutivitaVisualizzazione(esecutivitaVisualizzazione: string) {
     this._esecutivitaVisualizzazione = "";
     if (this.tipiDocumentiList) {
-      this._esecutivitaVisualizzazione = this.tipiDocumentiList[0].esecutivita;
+      this._esecutivitaVisualizzazione = this.tipiDocumentiList[0].esecutivita.toString();
     }
   }
 

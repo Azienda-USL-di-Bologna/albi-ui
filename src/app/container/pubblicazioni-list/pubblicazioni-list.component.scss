@@ -143,36 +143,38 @@
       
     }
 
-    .search-wrapper {
-      display: flex;
-      background-color: white;
-      border: 1px solid #a6a6a6;
-      border-radius: 3px;
-      p-columnfilter {
-        width: 100%;
-        .p-inputtext {
-          border: none !important;
-        }
-      }
-      
-      .close-icon {
-        align-self: center;
-        font-size: 15px;
-        border: 1px solid transparent;
-        background-color: white;
-        display: inline-block;
-        vertical-align: middle;
-        outline: 0;
-        cursor: pointer;
-      }
-    }
   }
 
+
+  .search-wrapper {
+    display: flex;
+    background-color: white;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+    p-columnfilter {
+      width: 100%;
+      .p-inputtext {
+        border: none !important;
+      }
+    }
+    
+    .close-icon {
+      align-self: center;
+      font-size: 15px;
+      border: 1px solid transparent;
+      background-color: white;
+      display: inline-block;
+      vertical-align: middle;
+      outline: 0;
+      cursor: pointer;
+    }
+  }
   
 
   /* BODY */
   .pubblicazionilist-table-body {
     height: 100%;
+    width: auto;
     table-layout: unset;
     .p-datatable-tbody > tr > td {
       height: 100%;
