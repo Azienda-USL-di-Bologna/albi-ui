@@ -4,7 +4,7 @@ import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts, ColonnaBds } from "@bds/primeng-plugin";
-import { Albo, TipiTabellaAlbi } from '../albi-constants';
+import { Albo, TipiTabellaAlbi } from '../../albi-constants';
 import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';
 import { ViewChild } from '@angular/core';
@@ -202,7 +202,7 @@ export class PubblicazioniListComponent implements OnInit {
   public removeSort(): void {
     this.dataTable.sortField = null;
     this.dataTable.sortOrder = null;
-    this.dataTable.tableService.onSort(null); 
+    this.dataTable.tableService.onSort(null);
   }
 
   /**
@@ -229,9 +229,9 @@ export class PubblicazioniListComponent implements OnInit {
   /**
   * Filtering per gli autocomplete della versione accessibile
   */
-   public filterEsecutivita(event:any) {
+  public filterEsecutivita(event: any) {
     let filtered: any[] = [];
-    const EsecutivitaObj = ["ESECUTIVA","ANNULLATA" ,"NON_ESECUTIVA","IN_ATTESA"]
+    const EsecutivitaObj = ["ESECUTIVA", "ANNULLATA", "NON_ESECUTIVA", "IN_ATTESA"]
     let query = event.query;
     for (let i = 0; i < EsecutivitaObj.length; i++) {
       let tipo = EsecutivitaObj[i];

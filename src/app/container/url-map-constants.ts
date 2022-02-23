@@ -1,4 +1,4 @@
-import { Albo, AmbientiTabellaAlbi, SpecificheTabellaAlbi, TipiTabellaAlbi } from "./albi-constants"
+import { Albo, AmbientiTabellaAlbi, SpecificheTabellaAlbi, TipiTabellaAlbi } from "../albi-constants"
 import { albiMainFieldsCols } from "./pubblicazioni-list/pubblicazioni-list-constants"
 
 
@@ -7,7 +7,7 @@ export const URL_MAP = {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
-        azienda: "auslpr",
+        azienda: "auslbo",
     } as Albo,
     "http://localhost:4200/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,

@@ -1,5 +1,5 @@
 import { EntitiesConfiguration } from "@nfa/next-sdr";
-import { Azienda } from "../entities/Azienda";
+import { Azienda } from "./entities/Azienda";
 
 
 export enum TipiTabellaAlbi {
