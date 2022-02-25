@@ -5,6 +5,7 @@ import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../albi-constants'
 import { AziendaService } from '../services/azienda.service';
 import { URL_MAP } from './url-map-constants';
 import { MessageService } from 'primeng/api';
+import { Azienda } from '../entities/Azienda';
 
 @Component({
   selector: 'app-container',
@@ -13,42 +14,26 @@ import { MessageService } from 'primeng/api';
 })
 export class ContainerComponent implements OnInit {
 
-  public azienda: string;
-  public logoImg;
+  public azienda: Azienda;
+  public logoImg: any;
   public boh;
   // public albo: Albo;
   @Input('albo') albo: Albo;
 
   constructor(private aziendaService: AziendaService, private messageService: MessageService) {
-    // aziendaService.getByIdHttpCall(this.albo.azienda).subscribe((data: any) => {
-    //   console.log(data);
-    // },
-    //   err => {
-    //     this.messageService.add({
-    //       severity: "warn",
-    //       key: "pubblicazioniListToast",
-    //       summary: "Attenzione",
-    //       detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
-    //     });
-    //   }
-    // );
+    
   }
 
   ngOnInit(): void {
-    this.aziendaService.getByIdHttpCall(this.albo.azienda).subscribe((data: any) => {
-      this.logoImg = data.logo;
+    this.aziendaService.getByIdHttpCall(this.albo.azienda).subscribe((data: Azienda) => {
+      this.azienda = data;
+      this.logoImg = this.azienda.logo;
     },
       err => {
-        this.messageService.add({
-          severity: "warn",
-          key: "pubblicazioniListToast",
-          summary: "Attenzione",
-          detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
-        });
       }
     );
-    this.azienda = this.albo.azienda;
-    console.log(this.azienda);
+    // this.azienda = this.albo.azienda;
+    // console.log(this.azienda);
   }
 }
 

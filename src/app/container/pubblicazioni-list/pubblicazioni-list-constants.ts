@@ -28,7 +28,7 @@ export const cols: ColonnaBds[] = [
     filterClass: ["filter-column", "dati-pubblicazione-column"],
     bodyClass: ["dati-pubblicazione-column"],
     fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equalsIgnoreCase,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },

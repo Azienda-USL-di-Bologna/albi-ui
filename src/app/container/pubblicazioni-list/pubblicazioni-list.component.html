@@ -84,7 +84,7 @@
         [ngSwitch]="col.field" 
         [ngClass]="col.headerClass"
         [pSortableColumn]="col.sortField">
-        <span class="header-box" [pTooltip]="col.sortField ? null : 'Colonna non ordinabile'">
+        <span class="header-box" [pTooltip]="col.sortField ? null : 'Colonna non ordinabile'" [attr.aria-label]="col.label">
           {{col.header}}
           <p-sortIcon *ngIf="col.sortField" 
             [field]="col.sortField">
@@ -193,13 +193,82 @@
               [suggestions]="filteredEsecutivita" 
               (completeMethod)="filterEsecutivita($event)"
               (onClear)="filter(null)"
-              field = "value"
               type="search"
               appendTo="body"
               (onSelect)="filter($event.value)"
               >
             </p-autoComplete>
           </ng-template>
+        </p-columnFilter>
+      </div>
+      <div *ngSwitchCase="'dataInizioPubblicazione'">
+        <p-columnFilter #columnFilterDataInizioPubblicazione
+        [field]="col.filterField" 
+        type="date" matchMode="is" 
+        [showMenu]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarInizioPubblicazione
+            inputId="calendarInizio" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassima"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarInizioPubblicazione, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarInizioPubblicazione, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarInizioPubblicazione, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
+        </p-columnFilter>
+      </div>
+      <div *ngSwitchCase="'dataFinePubblicazione'">
+        <p-columnFilter #columnFilterDataFinePubblicazione
+        [field]="col.filterField" 
+        type="date" matchMode="is" 
+        [showMenu]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarFinePubblicazione
+            inputId="calendarFine" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassima"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarFinePubblicazione, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarFinePubblicazione, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarFinePubblicazione, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
         </p-columnFilter>
       </div>
        <!-- <div *ngSwitchCase="'stato'"> 
@@ -330,6 +399,36 @@
           close
         </button>
       </div> 
+      <div *ngSwitchCase="'datiPubblicazione'" class="search-wrapper">
+        <p-columnFilter #colfilterdatiPubblicazione
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder="">
+        </p-columnFilter>
+        <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterdatiPubblicazione.clearFilter()">
+          close
+        </button>
+      </div> 
+      <div *ngSwitchCase="'articolazione'" class="search-wrapper">
+        <p-columnFilter #colfilterarticolazione
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder="">
+        </p-columnFilter>
+        <button *ngIf="colfilterarticolazione.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterarticolazione.clearFilter()">
+          close
+        </button>
+      </div> 
       <!-- <div *ngSwitchCase="'vicari'" class="search-wrapper"> 
         <p-columnFilter #colfiltervicari
           [field]="col.filterField" matchMode="" [showMenu]="false">
@@ -361,7 +460,8 @@
         tooltipPosition="top">
           {{rowData.oggetto}}
         </div>
-        <div *ngSwitchCase="'articolazione'">
+        <div *ngSwitchCase="'articolazione'" [pTooltip]="rowData.articolazione" 
+        tooltipPosition="top">
           {{rowData.articolazione}}
         </div>
         <div *ngSwitchCase="'datiRegistro'">

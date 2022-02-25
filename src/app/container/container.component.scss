@@ -1,11 +1,29 @@
 .text-green-albi{
-    color: #048d4f !important
+    color: #048d4f !important ;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    font-weight: bold;
+    border: round;
 }
 
 .logo-container-albi{
     max-height: 100%;
+    align-items: center;
+    display: flex;
 }
 
 .logo-img-albi{
     max-height: inherit;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: round;
+}
+.header-class {
+    display: flex;
+    flex-wrap: wrap;
+    height: 10rem;
+    justify-content: space-between;
 }
