@@ -15,6 +15,7 @@ import { ViewChildren } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar';
+import { Esecutivita } from 'src/app/entities/TipoDocumento';
 
 @Component({
   selector: 'app-pubblicazioni-list',
@@ -26,7 +27,7 @@ export class PubblicazioniListComponent implements OnInit {
   public pubblicazioni: ExtendedPubblicazione[];
   public mandatoryColumns;
   public cols: ColonnaBds[];
-  public initialSortField: string = "oggetto";
+  public initialSortField: string = "dataInizioPubblicazione";
   public rowsNumber: number = 20;
   public totalRecords: number;
   private resetPubblicazioniArrayLenght: boolean = true;
@@ -43,6 +44,9 @@ export class PubblicazioniListComponent implements OnInit {
 
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
   @ViewChild("calendar") public calendar: Calendar;
+  @ViewChild("calendar") public calendarInizioPubblicazione: Calendar;
+  @ViewChild("calendar") public calendarAdozione: Calendar;
+  @ViewChild("calendar") public calendarEsecutivita: Calendar;
   @ViewChild("dt") public dataTable: Table;
 
 
@@ -231,10 +235,10 @@ export class PubblicazioniListComponent implements OnInit {
   */
   public filterEsecutivita(event: any) {
     let filtered: any[] = [];
-    const EsecutivitaObj = ["ESECUTIVA", "ANNULLATA", "NON_ESECUTIVA", "IN_ATTESA"]
+    // const EsecutivitaObj = ["ESECUTIVA","ANNULLATA" ,"NON_ESECUTIVA","IN_ATTESA"]
     let query = event.query;
-    for (let i = 0; i < EsecutivitaObj.length; i++) {
-      let tipo = EsecutivitaObj[i];
+    for (let i = 0; i < 4; i++) {
+      let tipo = Esecutivita[i];
       if (tipo.toLowerCase().indexOf(query.toLowerCase()) == 0) {
         filtered.push(tipo);
       }
