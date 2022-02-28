@@ -7,31 +7,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     .p-button {
       color: white;
     }
-    .tabs {
-      margin-left: 0.5vw;
-      align-self: center;
-      .p-selectbutton {
-        flex-wrap: nowrap;
-        .p-button {
-          border: 1px solid #9da3a9 !important;;
-          color: #333333;
-          background-color: #f4f4f4 !important;
-          &:hover {
-            color: #333333 !important;
-            background-color: #ffec97 !important;
-            border-color: #ffcf67 !important;
-          }
-        }
-        .p-highlight {
-          color: white;
-          background-color: #203244 !important;
-        }
-      }
-    }
-
     .left-content {
       height: 33px;
       .p-progress-spinner {
@@ -47,9 +26,9 @@
         margin-left: 1px;
       }
       .alarm-button {
-        background-color: orange !important;
+        background-color: rgba(93, 190, 90, 0.562) !important;
         margin-left: 4px;
-        border: 1px solid darkorange !important;
+        border: 1px solid rgb(19, 165, 0) !important;
         color: black;
       }
       .p-d-flex {
@@ -94,7 +73,7 @@
       
     }
   }
-  .p-datatable-scrollable-header {
+  .p-datatable-thead {
     overflow: initial !important;
     /* HEADER */
     .header-row {
@@ -104,8 +83,12 @@
         .header-box {
           display: flex;
           justify-content: space-between;
-          font-size: 12px !important;
+          color: black;
+          &:hover {
+            color:rgb(19, 165, 0);
+          }
         }
+        
       }
     }
     /* FILTER */
@@ -132,24 +115,20 @@
         .p-inputtext {
           font-size: 12px;
         }
-        /* .p-calendar {
+        .p-calendar {
           input {
             font-size: 12px;
             text-align: center;
           }
         }
-        &.ente-column .p-dropdown-label {
-          font-size: 12px;
-        } */
       }
-      
     }
-
   }
 
-
+  
   .search-wrapper {
     display: flex;
+    width: 100%;
     background-color: white;
     border: 1px solid #a6a6a6;
     border-radius: 3px;
@@ -157,6 +136,12 @@
       width: 100%;
       .p-inputtext {
         border: none !important;
+      }
+      .p-calendar {
+        input {
+          font-size: 12px;
+          text-align: center;
+        }
       }
     }
     
@@ -176,8 +161,9 @@
   /* BODY */
   .pubblicazionilist-table-body {
     height: 100%;
-    width: auto;
+    width: 100%;
     table-layout: unset;
+    overflow-x: scroll;
     .p-datatable-tbody > tr > td {
       height: 100%;
       padding: 0;
@@ -220,84 +206,49 @@
   .row-height {
     height: 53px;
     max-height: 53px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .articolazione-column {
-    min-width: 150px;
     max-width: 150px;
-  }
-  .esecutivita-column {
     min-width: 150px;
-    max-width: 150px;
-  }
-  .data-esecutivita-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-  .numero-pubblicazione-column {
-    min-width: 135px;
-    max-width: 135px;
-  }
-  .anno-pubblicazione-column {
-    min-width: 135px;
-    max-width: 135px;
-  }
-  .numero-registro-column {
-    min-width: 100px;
-    max-width: 100px;
-  }
-  .anno-registro-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-
-  .registro-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-
-  .dati-pubblicazione-column-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-  .tipologia-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-  .registrazione-column {
-    min-width: 150px;
-    max-width: 150px;
-  }
-
-  .numero-pubblicazione-column-column,
-  .anno-pubblicazione-column-column,
-  .data-registrazione-column,
-  .data-fine-pubblicazione-column,
-  .data-pubblicazione-column {
-  min-width: 160px;
-  max-width: 160px;
-  }
-  .stato-column {
-  min-width: 134px;
-  max-width: 134px;
-  }
-  .oggetto-column {
-  width: 100%;
-  min-width: 350px;
-  max-width: 800px;
-  cursor: pointer;
-  font-weight: 600;
-  overflow-y: scroll;
-  align-items: normal !important;
-  // color: #993366;
-  .oggetto-content {
-    align-items: normal !important;
-    i {
-      font-size: 20px;
-      margin-right: 7px;
+    cursor: pointer;
+    
+    .articolazione-content {
+      align-items: normal !important;
+      overflow-y: scroll;
     }
   }
+  
+  .dati-registro-column {
+    min-width: 190px;
+    max-width: 190px;
+  }
+
+  .esecutivita,
+  .data-adozione-column,
+  .data-esecutivita-column,
+  .esecutivita-column,
+  .data-inizio-pubblicazione-column,
+  .dati-pubblicazione-column,
+  .registrazione-column,
+  .data-fine-pubblicazione-column,
+  .data-pubblicazione-column {
+    min-width: 150px;
+    max-width: 200px;
+  }
+
+  .oggetto-column {
+    max-width: 350px;
+    min-width: 350px;
+    // max-width: 800px;
+    font-weight: 600;
+    
+    .oggetto-content {
+      align-items: normal !important;
+      overflow-y: scroll;
+
+    }
   }
 
 
@@ -310,30 +261,59 @@
   }
 }
 
-  @supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
-  and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
-    .scrollbar-overlay-placeholder-column { 
-      padding: 5px !important;
-      border: none !important;
-    } 
+::ng-deep .p-datatable .p-sortable-column.p-highlight{
+  background-color: #f4f4f4 !important;
+  color: black;
+  .p-sortable-column-icon {
+    color: black;
+    &:hover {
+    color:rgb(19, 165, 0);
+    }
+  } 
+  &:hover {
+    color:rgb(19, 165, 0);
   }
+} 
+
+@supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
+and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
+  .scrollbar-overlay-placeholder-column { 
+    padding: 5px !important;
+    border: none !important;
+  } 
+}
   
   /* EFFETTO CARICAMENTO RIGHE */
-  .loading-cell {
-    padding: 0.571rem 0.857rem !important;
-    .loading-text {
-      display: block;
-      background-color: #f1f1f1;
-      min-height: 19px;
-      animation: pulse 1s infinite ease-in-out;
-      text-indent: -99999px;
-      overflow: hidden;
-    }
+.loading-cell {
+  padding: 0.571rem 0.857rem !important;
+  .loading-text {
+    display: block;
+    background-color: #f1f1f1;
+    min-height: 19px;
+    animation: pulse 1s infinite ease-in-out;
+    text-indent: -99999px;
+    overflow: hidden;
   }
+}
   
   
-  .calendar-filter-footer-button-container {
-    display: flex;
-    justify-content: space-around;
+.calendar-filter-footer-button-container {
+  display: flex;
+  justify-content: space-around;
+  // background-color: rgba(93, 190, 90, 0.562) !important;
+
+}
+
+
+
+::ng-deep .p-column-filter-clear-button {
+  color: transparent;
+  &:before {
+    color: transparent;
   }
-  
+  &:hover {
+    color: transparent;
+  }
+}
+
+
