@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { albiMainFieldsCols, cols, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@nfa/next-sdr";
+import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts, ColonnaBds } from "@bds/primeng-plugin";
 import { Albo, TipiTabellaAlbi } from '../../albi-constants';
@@ -16,6 +16,8 @@ import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar';
 import { Esecutivita } from 'src/app/entities/TipoDocumento';
+import { AutoComplete } from 'primeng/autocomplete';
+import { ElementRef } from '@angular/core';
 
 @Component({
   selector: 'app-pubblicazioni-list',
@@ -27,7 +29,7 @@ export class PubblicazioniListComponent implements OnInit {
   public pubblicazioni: ExtendedPubblicazione[];
   public mandatoryColumns;
   public cols: ColonnaBds[];
-  public initialSortField: string = "dataInizioPubblicazione";
+  public initialSortField: string = "periodoPubblicazioneList.dataDal";
   public rowsNumber: number = 20;
   public totalRecords: number;
   private resetPubblicazioniArrayLenght: boolean = true;
@@ -36,6 +38,9 @@ export class PubblicazioniListComponent implements OnInit {
   public selectedColumns: ColonnaBds[];
   public dataMinima: Date = new Date("2000-01-01");
   public dataMassima: Date = new Date("2030-12-31");
+  private lastDataEsecutivitaFilterValue: Date[];
+  public filtriPuliti: boolean = true;
+  
 
   public filteredEsecutivita: any[];
 
@@ -48,6 +53,8 @@ export class PubblicazioniListComponent implements OnInit {
   @ViewChild("calendar") public calendarAdozione: Calendar;
   @ViewChild("calendar") public calendarEsecutivita: Calendar;
   @ViewChild("dt") public dataTable: Table;
+  @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
+  @ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
 
 
 
@@ -87,10 +94,8 @@ export class PubblicazioniListComponent implements OnInit {
     this.storedLazyLoadEvent = event;
 
 
-
     this.loadData();
   }
-
 
 
 
@@ -114,7 +119,7 @@ export class PubblicazioniListComponent implements OnInit {
     this.loadPubblicazioniListSubscription = this.pubblicazioniListService.getData(
       "PubblicazioneWithPeriodoPubblicazioneListAndTipiDocumentiList",
       filtersAndSorts,
-      null,
+      buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
       this.pageConf).subscribe((data: any) => {
         console.log(data);
         this.totalRecords = data.page.totalElements;
@@ -147,9 +152,6 @@ export class PubblicazioniListComponent implements OnInit {
           });
         }
       );
-
-
-    this.loading = false;
   }
 
   /**
@@ -246,6 +248,32 @@ export class PubblicazioniListComponent implements OnInit {
     this.filteredEsecutivita = filtered;
   }
 
+  /**
+ * Funzione che si occupa di fare il clear di tutti i filtri della tabella.
+ * In particolare quelli delle autocomplete che sono "separati" dal semplice
+ * table.reset() vengono fatti a patto che quell'autocomplete esista.
+ * @param table
+ */
+    public clear(): void {
+    this.inputGobalFilter.nativeElement.value = "";
+    if (this.autocompleteEsecutivita) this.autocompleteEsecutivita.writeValue(null);
+
+    this.myDatatableReset();
+  }
+
+    /**
+ * this.dataTable.reset(); fa un po' troppa roba e non riesco a gestirlo.
+ * Quindi il reset me lo faccio io a mano.
+ */
+  public myDatatableReset() {
+    this.filtriPuliti = true;
+    for (const key in this.dataTable.filters) {
+      (this.dataTable.filters as any)[key]["value"] = null;
+    }
+    this.dataTable.filteredValue = null;
+    this.dataTable.first = 0;
+    this.resetSort();
+  }
 
   /**
   * Questa funzione si occupa di caricare la configurazione delle colonne
@@ -292,10 +320,24 @@ export class PubblicazioniListComponent implements OnInit {
       case TipiTabellaAlbi.ALBO:
         filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));
         filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
-
+        // filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
+        this.initialSortField = "periodoPubblicazioneList.dataDal";
     }
 
     return filterAndSort;
+  }
+
+  /**
+   * Oltre desottoscrivermi dalle singole sottoscrizioni, mi
+   * desottoscrivo anche dalla specifica loadDocsListSubscription
+   * Che appositamente è separata in quanto viene spesso desottoscritta
+   * e risottroscritta.
+   */
+   public ngOnDestroy(): void {
+   
+    if (this.loadPubblicazioniListSubscription) {
+      this.loadPubblicazioniListSubscription.unsubscribe();
+    }
   }
 
 }

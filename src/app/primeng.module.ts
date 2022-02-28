@@ -28,7 +28,6 @@ import { SplitterModule } from 'primeng/splitter';
 import { TreeModule } from 'primeng/tree';
 
 
-
 @NgModule({
     declarations: [
     ],
@@ -59,7 +58,7 @@ import { TreeModule } from 'primeng/tree';
       DropdownModule,
       TabViewModule,
       SplitterModule,
-      TreeModule,
+      TreeModule
     ],
     exports: [
       ButtonModule,

@@ -9,7 +9,7 @@
   [reorderableColumns]="true"
   [rows]="rowsNumber" 
   scrollHeight="100%"
-  scrollWidth="100%"
+  responsiveLayout="scroll"
   [scrollable]="true" 
   [virtualScroll]="true" 
   [virtualScrollDelay]="150"
@@ -21,7 +21,8 @@
   [loading]="loading" 
   styleClass="p-table-albi-pubblicazioni-list"
   [ngClass]="{'table-zero-rows': totalRecords === 0}"
-  tableStyleClass="pubblicazionilist-table-body">
+  tableStyleClass="pubblicazionilist-table-body"
+  >
   <ng-template pTemplate="caption">
     <div class="caption-row">
       <div class="left-content">
@@ -47,6 +48,7 @@
             pTooltip="Svuota i filtri"
             tooltipPosition="bottom"
             aria-label="Svuota i filtri"
+            (click)="clear()"
             >
           </button>
         </div>
@@ -83,8 +85,8 @@
       <th *ngFor="let col of columns" pReorderableColumn
         [ngSwitch]="col.field" 
         [ngClass]="col.headerClass"
-        [pSortableColumn]="col.sortField">
-        <span class="header-box" [pTooltip]="col.sortField ? null : 'Colonna non ordinabile'" [attr.aria-label]="col.label">
+        [pSortableColumn]="col.sortField" pReorderableColumn  >
+        <span class="header-box" [pTooltip]="col.sortField ? null : 'Colonna ' + col.header + ' non ordinabile'" [attr.aria-label]="col.label">
           {{col.header}}
           <p-sortIcon *ngIf="col.sortField" 
             [field]="col.sortField">
@@ -93,7 +95,7 @@
       </th>
     </tr>
     <!-- FILTRI -->
-     <tr class="filter-row">
+    <tr class="filter-row">
       <th *ngFor="let col of columns" [ngSwitch]="col.field" [ngClass]="col.filterClass">
         <div *ngSwitchCase="'oggetto'" class="search-wrapper">
           <p-columnFilter #colfilteroggetto 
@@ -116,7 +118,7 @@
             close
           </button>
         </div>
-      <div *ngSwitchCase="'dataEsecutivita'">
+        <div *ngSwitchCase="'dataEsecutivita'" class="search-wrapper">
           <p-columnFilter #columnFilterDataEsecutivita
           [field]="col.filterField" 
           type="date" matchMode="is" 
@@ -151,7 +153,7 @@
           </ng-template>
           </p-columnFilter>
       </div>
-      <div *ngSwitchCase="'dataAdozione'">
+      <div *ngSwitchCase="'dataAdozione'" class="search-wrapper">
         <p-columnFilter #columnFilterDataAdozione
         [field]="col.filterField" 
         type="date" matchMode="is" 
@@ -186,10 +188,10 @@
         </ng-template>
         </p-columnFilter>
     </div>
-    <div *ngSwitchCase="'esecutivita'">
+    <div *ngSwitchCase="'esecutivita'" class="search-wrapper">
         <p-columnFilter [field]="col.filterField" matchMode="in" [showMenu]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-autoComplete 
+            <p-autoComplete #autocompleteEsecutivita
               [suggestions]="filteredEsecutivita" 
               (completeMethod)="filterEsecutivita($event)"
               (onClear)="filter(null)"
@@ -201,7 +203,7 @@
           </ng-template>
         </p-columnFilter>
       </div>
-      <div *ngSwitchCase="'dataInizioPubblicazione'">
+      <div *ngSwitchCase="'dataInizioPubblicazione'" class="search-wrapper">
         <p-columnFilter #columnFilterDataInizioPubblicazione
         [field]="col.filterField" 
         type="date" matchMode="is" 
@@ -236,7 +238,7 @@
         </ng-template>
         </p-columnFilter>
       </div>
-      <div *ngSwitchCase="'dataFinePubblicazione'">
+      <div *ngSwitchCase="'dataFinePubblicazione'" class="search-wrapper">
         <p-columnFilter #columnFilterDataFinePubblicazione
         [field]="col.filterField" 
         type="date" matchMode="is" 
@@ -271,119 +273,6 @@
         </ng-template>
         </p-columnFilter>
       </div>
-       <!-- <div *ngSwitchCase="'stato'"> 
-        <p-columnFilter 
-          [field]="col.filterField" 
-          matchMode="in" 
-          [showMenu]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-multiSelect 
-              *ngIf = "isAccessibile() !== true"
-              [ngModel]="value"
-              [showHeader]="false" 
-              [options]="statoVisualizzazioneObj" 
-              optionValue="value"
-              optionLabel="nome" 
-              (onChange)="filter($event.value)" 
-              appendTo="body">
-              <ng-template let-option pTemplate="item">
-                <div class="p-multiselect-representative-option">
-                  <span class="p-ml-1">{{option.nome}}</span>
-                </div>
-              </ng-template>
-            </p-multiSelect>
-            <p-autoComplete 
-              *ngIf = "isAccessibile() == true"
-              [suggestions]="filteredStati" 
-              (completeMethod)="filterStatoAccessibile($event)"
-              (onClear)="filter(null)"
-              field = "nome"
-              type="search"
-              appendTo="body"
-              (onSelect)="filter($event.value)"
-              >
-            </p-autoComplete>
-          </ng-template>
-        </p-columnFilter>
-      </div>
-      
-      <div *ngSwitchCase="'idPersonaResponsabile'" class="search-wrapper">
-        <p-columnFilter #colfilteridPersonaResponsabile
-          [field]="col.filterField" 
-          matchMode="equals" 
-          [showMenu]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-autoComplete #autocompleteIdPersonaResponsabile
-              [showEmptyMessage]="true"
-              emptyMessage="Nessun utente trovato" 
-              [suggestions]="filteredPersone"
-              (completeMethod)="filterPersone($event)" 
-              field="descrizioneVisualizzazione"
-              (onSelect)="filter($event?.id)" 
-              (onClear)="filter(null)" 
-              type="search" 
-              appendTo="body">
-            </p-autoComplete>
-          </ng-template>
-        </p-columnFilter>
-        <button *ngIf="colfilteridPersonaResponsabile.hasFilter()"
-          class="material-icons close-icon" 
-          type="reset"
-          (click)="colfilteridPersonaResponsabile.clearFilter(); autocompleteIdPersonaResponsabile.writeValue(null)">
-          close
-        </button>
-      </div>
-      <div *ngSwitchCase="'idPersonaCreazione'" class="search-wrapper">
-        <p-columnFilter #colfilteridPersonaCreazione
-          [field]="col.filterField" 
-          matchMode="equals" 
-          [showMenu]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-autoComplete #autocompleteIdPersonaCreazione
-              [showEmptyMessage]="true"
-              emptyMessage="Nessun utente trovato" 
-              [suggestions]="filteredPersone"
-              (completeMethod)="filterPersone($event)" 
-              field="descrizioneVisualizzazione"
-              (onSelect)="filter($event?.id)" 
-              (onClear)="filter(null)" 
-              type="search" 
-              appendTo="body">
-            </p-autoComplete>
-          </ng-template>
-        </p-columnFilter>
-        <button *ngIf="colfilteridPersonaCreazione.hasFilter()"
-          class="material-icons close-icon" 
-          type="reset"
-          (click)="colfilteridPersonaCreazione.clearFilter(); autocompleteIdPersonaCreazione.writeValue(null)">
-          close
-        </button>
-      </div>
-      <div *ngSwitchCase="'idStruttura'" class="search-wrapper">
-        <p-columnFilter #colfilteridStruttura
-          [field]="col.filterField" 
-          matchMode="equals"
-          [showMenu]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-autoComplete #autocompleteIdStruttura
-              [showEmptyMessage]="true"
-              emptyMessage="Nessuna struttura trovata" 
-              [suggestions]="filteredStrutture"
-              (completeMethod)="filterStrutture($event)" 
-              field="descrizioneVisualizzazione"
-              (onSelect)="filter($event?.id)" 
-              (onClear)="filter(null)" 
-              appendTo="body">
-            </p-autoComplete>
-          </ng-template>
-        </p-columnFilter>
-        <button *ngIf="colfilteridStruttura.hasFilter()" 
-          class="material-icons close-icon" 
-          type="reset"
-          (click)="colfilteridStruttura.clearFilter(); autocompleteIdStruttura.writeValue(null)">
-          close
-        </button>
-      </div> -->
       <div *ngSwitchCase="'datiRegistro'" class="search-wrapper">
         <p-columnFilter #colfilterdatiRegistro 
           [field]="col.filterField" 
@@ -429,52 +318,23 @@
           close
         </button>
       </div> 
-      <!-- <div *ngSwitchCase="'vicari'" class="search-wrapper"> 
-        <p-columnFilter #colfiltervicari
-          [field]="col.filterField" matchMode="" [showMenu]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-autoComplete #autocompleteVicari
-              [showEmptyMessage]="true" 
-              emptyMessage="Nessun utente trovato"
-              [suggestions]="filteredPersone" 
-              (completeMethod)="filterPersone($event)"
-              field="descrizioneVisualizzazione" 
-              (onSelect)="filter(buildJsonValueForFilterPersone($event?.id))"
-              (onClear)="filter(null)" 
-              appendTo="body">
-            </p-autoComplete>
-          </ng-template>
-        </p-columnFilter> -->
-        
-      <!-- </div> -->
-      </th>
+    </th>
   </tr> 
-    <!-- prendere i filtri da scripta/src/app/docs-list/docs-list.component.html -->
   </ng-template>
   <!-- BODY -->
-  <ng-template pTemplate="body" let-rowData let-columns="columns">
+  <ng-template pTemplate="body" let-rowData let-columns="columns" >
     <tr class="row-height">
       <td *ngFor="let col of columns" [ngSwitch]="col.field" [ngClass]="col.bodyClass">
-        <div *ngSwitchCase="'oggetto'" class="oggetto-content"
-        [pTooltip]="rowData.oggetto" 
-        tooltipPosition="top">
-          {{rowData.oggetto}}
-        </div>
-        <div *ngSwitchCase="'articolazione'" [pTooltip]="rowData.articolazione" 
-        tooltipPosition="top">
-          {{rowData.articolazione}}
+        <div *ngSwitchCase="'datiPubblicazione'">
+          {{rowData.datiPubblicazioneVisualizzazione}}
         </div>
         <div *ngSwitchCase="'datiRegistro'">
           {{rowData.datiRegistroVisualizzazione}}
         </div>
-        <div *ngSwitchCase="'dataInizioPubblicazione'">
-          {{rowData.dataInizioPubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}
-        </div>
-        <div *ngSwitchCase="'dataFinePubblicazione'">
-          {{rowData.dataFinePubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}
-        </div>
-        <div *ngSwitchCase="'datiPubblicazione'">
-          {{rowData.datiPubblicazioneVisualizzazione}}
+        <div *ngSwitchCase="'oggetto'" class="oggetto-content"
+        [pTooltip]="rowData.oggetto" 
+        tooltipPosition="top">
+          {{rowData.oggetto}}
         </div>
         <div *ngSwitchCase="'esecutivita'">
           {{rowData.esecutivitaVisualizzazione}}
@@ -485,52 +345,16 @@
         <div *ngSwitchCase="'dataAdozione'">
           {{rowData.dataAdozioneVisualizzazione | date:'dd/MM/yyyy'}}
         </div>
-        <!-- <div *ngSwitchCase="'dataRegistrazione'">
-          {{rowData.dataRegistrazione | date:'dd/MM/yyyy'}}
-        </div> --->
-        <!-- <div *ngSwitchCase="'stato'">
-          {{rowData.statoVisualizzazione}}
+        <div *ngSwitchCase="'articolazione'" [pTooltip]="rowData.articolazione"  class="articolazione-content"
+        tooltipPosition="top">
+          {{rowData.articolazione}}
         </div>
-        <div *ngSwitchCase="'fascicolazioni'" [pTooltip]="rowData.fascicolazioniVisualizzazione" tooltipPosition="top">
-          <span *ngFor="let f of rowData.fascicolazioni" class="fascicolazione-item">
-            {{"[" + f.numerazione + "] " + f.nome}}
-          </span>
+        <div *ngSwitchCase="'dataInizioPubblicazione'">
+          {{rowData.dataInizioPubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}
         </div>
-        <div *ngSwitchCase="'statoUfficioAtti'">
-          {{rowData.statoUfficioAttiVisualizzazione}}
+        <div *ngSwitchCase="'dataFinePubblicazione'">
+          {{rowData.dataFinePubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}
         </div>
-        <div *ngSwitchCase="'idPersonaResponsabileProcedimento'">
-          {{rowData.idPersonaResponsabileProcedimentoVisualizzazione}}
-        </div>
-        <div *ngSwitchCase="'idPersonaRedattrice'">
-          {{rowData.idPersonaRedattriceVisualizzazione}}
-        </div>
-        <div *ngSwitchCase="'idStrutturaRegistrazione'" [pTooltip]="rowData.idStrutturaRegistrazione?.nome"
-          tooltipPosition="top">
-          {{rowData.idStrutturaRegistrazione?.nome}}
-        </div>
-        <div *ngSwitchCase="'mittente'" [pTooltip]="rowData.mittente" tooltipPosition="top">
-          {{rowData.mittente}}
-        </div>
-        <div *ngSwitchCase="'destinatari'" [pTooltip]="rowData.destinatariVisualizzazione" tooltipPosition="top">
-          <span *ngFor="let d of rowData.destinatari" class="destinatari-item">
-            {{d.nome}}
-          </span>
-        </div>
-        <div *ngSwitchCase="'firmatari'" [pTooltip]="rowData.firmatariVisualizzazione" tooltipPosition="top">
-          <span *ngFor="let d of rowData.firmatari" class="firmatari-item">
-            {{d.descrizione}}
-          </span>
-        </div>
-        <div *ngSwitchCase="'sullaScrivaniaDi'" [pTooltip]="rowData.sullaScrivaniaDiVisualizzazione"
-          tooltipPosition="top">
-          <span *ngFor="let d of rowData.sullaScrivaniaDi" class="sulla-scrivania-di-item">
-            {{d.descrizione}}
-          </span>
-        </div>
-        <div *ngSwitchCase="'protocolloEsterno'">
-          {{rowData.protocolloEsterno}}
-        </div> --> 
       </td>
     </tr>
   </ng-template>

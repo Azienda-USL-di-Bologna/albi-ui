@@ -31,7 +31,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
     if(this.tipiDocumentiList) {
       const pad: string = "0000000";
     this._datiRegistroVisualizzazione =
-      this.tipiDocumentiList[0].registro +
+      this.tipiDocumentiList[0].registro + " " +
       pad.substring(0, pad.length - this.tipiDocumentiList[0].numeroRegistro.toString().length) + this.tipiDocumentiList[0].numeroRegistro +
       "/" +
       this.tipiDocumentiList[0].annoRegistro;

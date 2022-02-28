@@ -16,7 +16,8 @@ import { ContainerComponent } from './container/container.component';
 import { HttpClientModule } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { PrimeNgModule } from './primeng.module';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,9 @@ import { FormsModule } from '@angular/forms';
     ConfirmDialogModule,
     HttpClientModule,
     PrimeNgModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule,
+    ProgressSpinnerModule
   ],
   providers: [
     MessageService,
