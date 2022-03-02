@@ -7,7 +7,7 @@ export const URL_MAP = {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
-        azienda: "auslpr",
+        azienda: "aospbo",
     } as Albo,
     "http://localhost:4200/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,

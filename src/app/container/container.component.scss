@@ -1,29 +1,39 @@
-.text-green-albi{
-    color: #048d4f !important ;
+:host {
+    height: 100%;
     display: flex;
-    align-items:center;
-    justify-content: center;
-    font-weight: bold;
-    border: round;
+    flex-direction: column;
+    overflow: hidden;
+}
+.pubblicazioni-list {
+    flex: 1 1 0;
 }
 
-.logo-container-albi{
-    max-height: 100%;
-    align-items: center;
-    display: flex;
-}
 
-.logo-img-albi{
-    max-height: inherit;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: round;
-}
+
 .header-class {
     display: flex;
     flex-wrap: wrap;
-    height: 8rem;
     justify-content: space-between;
+    .logo-container-albi{
+        max-height: 100%;
+        align-items: center;
+        display: flex;
+        .logo-img-albi{
+            height: 60px;
+            max-height: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: round;
+        }
+    }
+    .text-green-albi{
+        color: #048d4f !important ;
+        display: flex;
+        align-items:center;
+        justify-content: center;
+        font-weight: bold;
+        border: round;
+    }
+    
 }
