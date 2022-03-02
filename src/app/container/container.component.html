@@ -1,11 +1,18 @@
 <div aria-label="logo azienda sanitaria">
-    <header class="header-class card-container" >
-        <div class="md:col-7 sm:col-12 lg:col-7  logo-container-albi">
-            <!-- Ho messo diversi stili per alcuni loghi che venivano sformati -->
-            <img src="{{ logoImg }}"  alt=""  class="logo-img-albi  m-2" *ngIf = "azienda.nome === 'AUSLBO' || azienda.nome === 'AOSPBO' || azienda.nome === 'AOSPFE'">
-            <img src="{{ logoImg }}"  alt=""  style= "width: 50%;height: 100%" class="logo-img-albi  m-2" *ngIf = "azienda.nome === 'AUSLPR' || azienda.nome === 'AUSLIM' || azienda.nome === 'IOR' || azienda.nome === 'AOSPPR' ||azienda.nome ==='AUSLFE'" >
-        </div>
-        <span class=" text-green-albi m-2" >{{albo.tipo + (albo.specifica != null ? " " + albo.specifica : "") + " On Line di " + azienda.nome}}</span>
-    </header>
+  <header *ngIf="azienda" class="header-class card-container" >
+    <div class="md:col-7 sm:col-12 lg:col-7  logo-container-albi">
+        <!-- Ho messo diversi stili per alcuni loghi che venivano sformati -->
+      <img *ngIf="azienda.nome === 'AUSLBO' || azienda.nome === 'AOSPBO' || azienda.nome === 'AOSPFE'" 
+        src="{{ logoImg }}"  
+        alt="Logo aziendale"   
+        class="logo-img-albi  m-2" >
+      <img *ngIf="azienda.nome === 'AUSLPR' || azienda.nome === 'AUSLIM' || azienda.nome === 'IOR' || azienda.nome === 'AOSPPR' ||azienda.nome ==='AUSLFE'"
+        src="{{ logoImg }}"  
+        alt="Logo aziendale"  
+        style="width: 600px" 
+        class="logo-img-albi  m-2" >
+    </div>
+    <span class=" text-green-albi m-2" >{{albo.tipo + (albo.specifica != null ? " " + albo.specifica : "") + " On Line di " + azienda.nome}}</span>
+  </header>
 </div>
 <app-pubblicazioni-list [azienda]="azienda" [albo]="albo"></app-pubblicazioni-list>

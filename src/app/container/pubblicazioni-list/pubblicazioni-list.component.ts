@@ -38,9 +38,11 @@ export class PubblicazioniListComponent implements OnInit {
   public selectedColumns: ColonnaBds[];
   public dataMinima: Date = new Date("2000-01-01");
   public dataMassima: Date = new Date("2030-12-31");
-  private lastDataEsecutivitaFilterValue: Date[];
   public filtriPuliti: boolean = true;
   
+
+  private storedLazyLoadEvent: LazyLoadEvent;
+  private pageConf: PagingConf = { mode: "LIMIT_OFFSET_NO_COUNT", conf: { limit: 0, offset: 0 } };
 
   public filteredEsecutivita: any[];
 
@@ -56,13 +58,6 @@ export class PubblicazioniListComponent implements OnInit {
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
   @ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
 
-
-
-
-
-  private storedLazyLoadEvent: LazyLoadEvent;
-  private pageConf: PagingConf = { mode: "LIMIT_OFFSET_NO_COUNT", conf: { limit: 0, offset: 0 } };
-
   constructor(private pubblicazioniListService: PubblicazioniListService,
     private messageService: MessageService,
     private datepipe: DatePipe
@@ -72,6 +67,7 @@ export class PubblicazioniListComponent implements OnInit {
   ngOnInit(): void {
     // this.router.navigate([], { relativeTo: this.route});
     this.loadConfigurationAndSetItUp();
+
   }
 
 
@@ -83,12 +79,13 @@ export class PubblicazioniListComponent implements OnInit {
    * @param event
    */
   public onLazyLoad(event: LazyLoadEvent): void {
-    console.log("event lazload", event);
+    // console.log("event lazyyload", event);
 
     if (event.first === 0 && event.rows === this.rowsNumber) {
       event.rows = event.rows * 2;
-      this.resetPubblicazioniArrayLenght = true;
+      //this.resetPubblicazioniArrayLenght = true;
     }
+
 
     console.log(`Chiedo ${this.pageConf.conf.limit} righe con offset di ${this.pageConf.conf.offset}`);
     this.storedLazyLoadEvent = event;
@@ -105,6 +102,7 @@ export class PubblicazioniListComponent implements OnInit {
    * @param event
    */
   private loadData(): void {
+    // console.log(this.storedLazyLoadEvent)    
     this.loading = true;
 
     this.pageConf.conf = {
@@ -121,7 +119,7 @@ export class PubblicazioniListComponent implements OnInit {
       filtersAndSorts,
       buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
       this.pageConf).subscribe((data: any) => {
-        console.log(data);
+        // console.log(data);
         this.totalRecords = data.page.totalElements;
         this.loading = false;
 
@@ -334,7 +332,8 @@ export class PubblicazioniListComponent implements OnInit {
    * e risottroscritta.
    */
    public ngOnDestroy(): void {
-   
+
+
     if (this.loadPubblicazioniListSubscription) {
       this.loadPubblicazioniListSubscription.unsubscribe();
     }
