@@ -85,7 +85,7 @@
           justify-content: space-between;
           color: black;
           &:hover {
-            color:rgb(19, 165, 0);
+            color:#048d4f9c;
           }
         }
         
@@ -243,11 +243,11 @@
   }
 
   .oggetto-column {
-    max-width: 350px;
+    // max-width: 350px;
     min-width: 350px;
     // max-width: 800px;
     font-weight: 600;
-    
+    flex: 1 1 0 !important;
     .oggetto-content {
       align-items: normal !important;
       overflow-y: auto;
@@ -271,11 +271,11 @@
   .p-sortable-column-icon {
     color: black;
     &:hover {
-    color:rgb(19, 165, 0);
+    color:#048d4f9c;
     }
   } 
   &:hover {
-    color:rgb(19, 165, 0);
+    color:#048d4f9c;
   }
 } 
 
