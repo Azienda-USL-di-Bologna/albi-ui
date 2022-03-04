@@ -18,6 +18,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     const urlAlbo = window.location.href;
+    console.log(urlAlbo);
     console.log(URL_MAP[urlAlbo]);
     this.albo = URL_MAP[urlAlbo];
   }
