@@ -69,7 +69,7 @@ export const URL_MAP = {
 
 
     //GDML URL
-    "https://gdml.internal.ausl.bologna.it/albi" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
