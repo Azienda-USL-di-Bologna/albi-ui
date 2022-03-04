@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../albi-constants';
 import { AziendaService } from '../services/azienda.service';
-import { URL_MAP } from './url-map-constants';
+import { URL_MAP } from '../url-map-constants';
 import { MessageService } from 'primeng/api';
 import { Azienda } from '../entities/Azienda';
 
