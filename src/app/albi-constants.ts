@@ -2,6 +2,8 @@ import { EntitiesConfiguration } from "@nfa/next-sdr";
 import { Azienda } from "./entities/Azienda";
 
 
+export const LOCALHOST_PORT = "10010";
+
 export enum TipiTabellaAlbi {
     ALBO = "ALBO",
     PROVVEDIMENTI = "PROVVEDIMENTI",
@@ -21,8 +23,8 @@ export enum SpecificheTabellaAlbi {
 export enum AmbientiTabellaAlbi {
     PROD,
     TEST,
-    BABELCARE,
-    SVILUPPO
+    SVILUPPO,
+    LOCALHOST
 }
 
 export interface Albo {
@@ -58,3 +60,20 @@ export const ENTITIES_STRUCTURE: EntitiesStructure = {
         }
     }
 }
+
+export function getInternautaUrl(): string {
+    let port;
+    const wl = window.location;
+    if (wl.hostname === "localhost") {
+        port = LOCALHOST_PORT;
+    } else {
+        port = wl.port;
+    }
+  
+    const out: string = wl.protocol + "//" + wl.hostname + ":" + port + "/albi-api/resources";
+  
+    // console.log(out);
+  
+    return out;
+  }
+  

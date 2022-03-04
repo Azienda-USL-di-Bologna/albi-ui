@@ -1,7 +1,7 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
 import { Albo } from './albi-constants';
-import { URL_MAP } from './container/url-map-constants';
+import { URL_MAP } from './url-map-constants';
 
 @Component({
   selector: 'app-root',
