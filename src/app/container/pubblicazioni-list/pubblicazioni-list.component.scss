@@ -3,76 +3,76 @@
   }
 ::ng-deep .p-table-albi-pubblicazioni-list {
   /* CAPTION */
-  .caption-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    .p-button {
-      color: white;
-    }
-    .left-content {
-      height: 33px;
-      .p-progress-spinner {
-        height: 21px !important;
-        width: 21px !important;
-        vertical-align: sub;
-      }
-      .p-inputtext {
-        align-self: center;
-        height: 33.72px;
-      }
-      .refresh-button {
-        margin-left: 1px;
-      }
-      .alarm-button {
-        background-color: rgba(93, 190, 90, 0.562) !important;
-        margin-left: 4px;
-        border: 1px solid rgb(19, 165, 0) !important;
-        color: black;
-      }
-      .p-d-flex {
-        display: flex;
-      }
-      @media screen and (max-width: 1280px) {
-        font-size: 10pt;
-        .p-inputtext {
-          align-self: center;
-          height: 33.72px;
-          font-size: 10pt;
-          //background-color: #993366;
-        }
-        .p-buttonselect {
-          font-size: 10pt;
-          .p-selectbutton {
-            display: flex;
-            font-size: small;
-            flex-wrap: nowrap;
-            align-self: center;
-            font-size: 10pt;
-          }
-        }
-      }
-    }
-    .right-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      .p-field-checkbox {
-        margin-bottom: 0 !important;
-      }
-      .p-button{
-        &:hover {
-          background-color: #7e7e7e !important;
-          border-color: #aeaaac !important;
-        }
-        &:target{
-          outline: none !important;
-        }
-      }
+  // .caption-row {
+  //   display: flex;
+  //   justify-content: space-between;
+  //   align-items: center;
+  //   width: 100%;
+  //   .p-button {
+  //     color: white;
+  //   }
+  //   .left-content {
+  //     height: 33px;
+  //     .p-progress-spinner {
+  //       height: 21px !important;
+  //       width: 21px !important;
+  //       vertical-align: sub;
+  //     }
+  //     .p-inputtext {
+  //       align-self: center;
+  //       height: 33.72px;
+  //     }
+  //     .refresh-button {
+  //       margin-left: 1px;
+  //     }
+  //     .alarm-button {
+  //       background-color: rgba(93, 190, 90, 0.562) !important;
+  //       margin-left: 4px;
+  //       border: 1px solid rgb(19, 165, 0) !important;
+  //       color: black;
+  //     }
+  //     .p-d-flex {
+  //       display: flex;
+  //     }
+  //     @media screen and (max-width: 1280px) {
+  //       font-size: 10pt;
+  //       .p-inputtext {
+  //         align-self: center;
+  //         height: 33.72px;
+  //         font-size: 10pt;
+  //         //background-color: #993366;
+  //       }
+  //       .p-buttonselect {
+  //         font-size: 10pt;
+  //         .p-selectbutton {
+  //           display: flex;
+  //           font-size: small;
+  //           flex-wrap: nowrap;
+  //           align-self: center;
+  //           font-size: 10pt;
+  //         }
+  //       }
+  //     }
+  //   }
+  //   .right-content {
+  //     display: flex;
+  //     justify-content: space-between;
+  //     align-items: center;
+  //     .p-field-checkbox {
+  //       margin-bottom: 0 !important;
+  //     }
+  //     .p-button{
+  //       &:hover {
+  //         background-color: #7e7e7e !important;
+  //         border-color: #aeaaac !important;
+  //       }
+  //       &:target{
+  //         outline: none !important;
+  //       }
+  //     }
       
-    }
-  }
+  //   }
+  // }
   .p-datatable-thead {
     overflow: initial !important;
     /* HEADER */
@@ -100,6 +100,7 @@
         font-size: 12px;
         padding: 1px;
         border: transparent;
+        
         .p-inputnumber-buttons-stacked .p-inputnumber-input {
           border-radius: 3px;
         }
@@ -132,6 +133,9 @@
     background-color: white;
     border: 1px solid #a6a6a6;
     border-radius: 3px;
+    .autocomplete-esecutivita {
+      width: 100%;
+    }
     p-columnfilter {
       width: 100%;
       .p-inputtext {
@@ -168,13 +172,14 @@
       height: 100%;
       padding: 0;
       div {
-        height: 54px;
+        height: 85px;
         padding: 9px 13px;
       }
       &:not(.scrollable-column) {
         div {
           display: flex;
           align-items: center;
+          margin: auto;
         }
       }
       &.scrollable-column {
@@ -204,38 +209,37 @@
 
   /* HEADER, FILTER E BODY */
   .row-height {
-    height: 53px;
-    max-height: 53px;
+    height: 90px;
+    max-height: 90px;
     font-size: 13px;
   }
 
   .articolazione-column {
-    max-width: 150px;
-    min-width: 150px;
+    max-width: 220px;
+    min-width: 220px;
     cursor: pointer;
     
     .articolazione-content {
       align-items: normal !important;
-      overflow-y: scroll;
+      overflow-y: auto;
+      width: 100%;
     }
   }
   
   .dati-registro-column {
-    min-width: 190px;
-    max-width: 190px;
+    min-width: 210px;
+    max-width: 210px;
   }
 
-  .esecutivita,
+  
+  .esecutivita-column,
   .data-adozione-column,
   .data-esecutivita-column,
-  .esecutivita-column,
-  .data-inizio-pubblicazione-column,
+  .data-pubblicazione-column,
   .dati-pubblicazione-column,
-  .registrazione-column,
-  .data-fine-pubblicazione-column,
-  .data-pubblicazione-column {
-    min-width: 150px;
-    max-width: 150px;
+  .data-fine-pubblicazione-column {
+    min-width: 130px;
+    max-width: 130px;
   }
 
   .oggetto-column {
@@ -246,8 +250,8 @@
     
     .oggetto-content {
       align-items: normal !important;
-      overflow-y: scroll;
-
+      overflow-y: auto;
+      width: 100%;
     }
   }
 

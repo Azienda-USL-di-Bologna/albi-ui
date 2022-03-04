@@ -18,6 +18,8 @@ import { Calendar } from 'primeng/calendar';
 import { Esecutivita } from 'src/app/entities/TipoDocumento';
 import { AutoComplete } from 'primeng/autocomplete';
 import { ElementRef } from '@angular/core';
+import { Pipe } from '@angular/core';
+import { PipeTransform } from '@angular/core';
 
 @Component({
   selector: 'app-pubblicazioni-list',
@@ -297,10 +299,18 @@ export class PubblicazioniListComponent implements OnInit {
         break;
     }
 
-    this.cols = cols.filter(col => colsToUse.find(x => x == col.field));
-    this.selectedColumns = this.cols;
+    console.log("vediamo colstouse", colsToUse)
+    // this.cols = cols.filter(col => colsToUse.find(x => x == col.field));
+    this.cols = [];
+    colsToUse.forEach(x => {
+      this.cols.push(cols.find(y => y.field == x))
+    });
+    // this.selectedColumns = this.cols;
+    if (this.albo.tipo = TipiTabellaAlbi.ALBO) {
+       
+    }
 
-    console.log(this.selectedColumns);
+    console.log('le colonne sono ', this.cols);
 
   }
 
@@ -378,5 +388,5 @@ export class PubblicazioniListComponent implements OnInit {
   //     //this.router.navigate([], { relativeTo: this.route);
   //   }, 0);
   // }
-
+  
 
