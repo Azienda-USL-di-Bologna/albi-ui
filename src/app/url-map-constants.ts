@@ -69,56 +69,56 @@ export const URL_MAP = {
 
 
     //GDML URL
-    "http://gdml.internal.ausl.bologna.it/" :  {
+    "http://gdml.internal.ausl.bologna.it/albi" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     } as Albo,
-    "http://gdml.internal.ausl.bologna.it/index_dirigenti.html" :  {
+    "http://gdml.internal.ausl.bologna.it/albi/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/index_politici.html" : {
+    "http://gdml.internal.ausl.bologna.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/profilo-committente/#/atti" :  {
+    "http://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/profilo-committente/#/determine" : {
+    "http://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/determine" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/profilo-committente/#/procedure" : {
+    "http://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/profilo-committente/#/esiti" :  {
+    "http://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
-    "http://gdml.internal.ausl.bologna.it/registro-accessi" :  {
+    "http://gdml.internal.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
