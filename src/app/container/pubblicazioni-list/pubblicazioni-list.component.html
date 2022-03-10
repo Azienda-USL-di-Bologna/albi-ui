@@ -75,11 +75,6 @@
     </div>
   </ng-template> -->
  --------------------------------
-  <ng-template pTemplate="colgroup" let-columns>
-    <colgroup>
-      <col *ngFor="let col of columns" [ngClass]="col.headerClass">
-    </colgroup>
-  </ng-template>
   <!-- HEADER & ORDINAMENTO -->
   <ng-template pTemplate="header" let-columns>
     <tr class="header-row"> 
@@ -240,6 +235,41 @@
           </ng-template>
           </p-columnFilter>
       </div>
+      <div *ngSwitchCase="'dataUltimaModifica'" class="search-wrapper">
+        <p-columnFilter #columnFilterDataUltimaModifica
+        [field]="col.filterField" 
+        type="date" matchMode="is" 
+        [showMenu]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarUltimaModifica
+            inputId="calendar" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassimaC"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
+        </p-columnFilter>
+    </div>
       <div *ngSwitchCase="'articolazione'" class="search-wrapper">
         <p-columnFilter #colfilterarticolazione
           [field]="col.filterField" 
