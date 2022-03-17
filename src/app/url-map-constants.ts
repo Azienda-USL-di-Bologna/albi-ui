@@ -15,7 +15,7 @@ export const URL_MAP = {
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
-        azienda: "auslpr",
+        azienda: "auslbo",
     } as Albo,
     "http://localhost:4200/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,

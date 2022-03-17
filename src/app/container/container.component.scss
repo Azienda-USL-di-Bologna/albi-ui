@@ -8,6 +8,20 @@
     flex: 1 1 0;
 }
 
+::ng-deep p-splitter{
+    height: 100%;
+    .splitter-pubblicazioni {
+        height: 100%;
+    }
+    &.hiderightside .p-splitter .p-splitter-gutter {
+        display: none;
+      }
+      
+    &.hiderightside .p-splitter .p-splitter-panel:nth-of-type(3) {
+        display: none !important;
+    }
+}
+
 
 
 .header-class {

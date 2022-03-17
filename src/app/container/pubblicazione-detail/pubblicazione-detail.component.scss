@@ -1,0 +1,48 @@
+.content-right{
+  padding: 0px 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.div-info-doc{
+  padding: 2px 0px;
+}
+.general-field {
+  display: flex;
+  label {
+    width: 165px;
+    text-align: right;
+    color: #223446;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.8rem;
+  }
+  label + div {
+    font-weight: 500;
+    color: #223446;
+    font-size: 0.8rem;
+    width: 100%;
+    border-left: 1px solid grey;
+    padding-left: 10px;
+  }
+}
+.allegati-li{
+  display: flex;  
+  justify-content: space-between;
+  list-style-type: none;
+  padding: 2px 0px;
+  font-size: 0.8rem;
+}
+.allegati-li:not(:last-child){
+  border-bottom: 1px solid #223446;
+  
+}
+.preview-inner{
+  display: flex;
+  position: relative;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}

@@ -1,0 +1,77 @@
+<div class="p-md-5 p-sm-12 content-right" #rightSide>
+  <!-- DETAIL FOR PUBBLICAZIONE -->
+  <div tabindex="0" aria-label="Anteprima della pubblicazione" class="info-doc-wrapper">
+    <div *ngIf="pubElement.oggetto" class="div-info-doc" tabindex="0" attr.aria-label="pubblicazione oggetto {{pubElement.oggetto}}">
+        <strong >{{pubElement.oggetto}}</strong>
+    </div>
+    <div *ngIf="!pubElement.oggetto" class="div-info-doc">
+        <strong>Nessuna pubblicazione selezionata.</strong>
+    </div>
+    <p-accordion [multiple]="true" #accordionDetail>
+      <p-accordionTab header="Dettagli pubblicazione" aria-controls="sect1">
+        <div *ngIf="pubElement" id="sect1">
+          <h3>Pubblicazione N.{{pubElement._datiPubblicazioneVisualizzazione}}</h3>
+          <div *ngIf="pubElement.articolazione !== null" class="general-field">
+            <label>Articolazione</label>
+            <div >{{pubElement.articolazione}}</div>
+          </div>
+          <div class="general-field">
+            <label>Data Pubblicazione</label>
+            <div >Dal: {{pubElement.dataInizioPubblicazioneVisualizzazione | date:'dd/MM/yyyy'}} Al: {{pubElement.dataFinePubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}</div>
+          </div>
+          <div class="general-field">
+            <label>Data Esecutivita</label>
+            <div>{{pubElement.dataEsecutivitaVisualizzazione | date:'dd/MM/yyyy' }}</div>
+          </div>
+          <div class="general-field">
+            <label>Dati Registro</label>
+            <div>{{pubElement.datiRegistroVisualizzazione}}</div>
+          </div>
+          <div class="general-field">
+            <label>Dati Documento</label>
+            <div>  </div>
+          </div>              
+        </div>
+        <div *ngIf="!pubElement">
+            Non sono presenti dettagli da visualizzare.
+        </div>
+      </p-accordionTab>
+      <!-- <p-accordionTab header="Allegati" aria-controls="sect2">
+        <div *ngIf="pubElement.allegatiList" id="sect2">
+          <ul style="padding:0px; margin: 0px;">
+            <li *ngFor="let allegati of pubElement.allegatiList" class="allegati-li">
+              {{allegati.codice}} 
+               <p-button
+                  styleClass="p-button-sm"
+                  title="Scarica Allegati"
+                  icon="pi pi-download" 
+                  (onClick)="downloadAllegati(allegati)">
+                </p-button>
+            </li>
+          </ul>
+        </div>
+        <div *ngIf="!pubElement" class="text-centered">
+            Non sono presenti allegati da visualizzare.
+        </div>
+    </p-accordionTab> -->
+    </p-accordion>
+    <div class="allegati-dropdown">
+        <p-dropdown 
+          #allegatiDropDown 
+          [options]="pubElement.allegatiList"
+          optionLabel="nomeAllegato"
+          (onChange)="allegatoSelected($event)">
+        </p-dropdown>
+        <img *ngIf="!noAnteprima" src="assets/images/fullscreen-symbol.svg" (click)="fullscreen($event)" alt="fullscreen"/>
+    </div>
+  </div>
+  <div class="d-flex flex-grow-1">
+      <div class="preview-inner">
+          <iframe *ngIf="!noAnteprima" #anteprima id="anteprima" frameborder="0" allowfullscreen webkitallowfullscreen mozallowfullscreen >
+          </iframe>
+          <div *ngIf="noAnteprima" class="no-anteprima">L'anteprima non è disponibile per questo tipo di attività.</div>
+      </div>
+  </div>
+</div>
+
+

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { albiMainFieldsCols, cols, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
@@ -31,7 +31,7 @@ export class PubblicazioniListComponent implements OnInit {
   public pubblicazioni: ExtendedPubblicazione[];
   public mandatoryColumns;
   public cols: ColonnaBds[];
-  public initialSortField: string = "periodoPubblicazioneList.dataDal";
+  public initialSortField: string;
   public rowsNumber: number = 20;
   public totalRecords: number;
   private resetPubblicazioniArrayLenght: boolean = true;
@@ -41,6 +41,9 @@ export class PubblicazioniListComponent implements OnInit {
   public dataMinima: Date = new Date("2000-01-01");
   public dataMassima: Date = new Date("2030-12-31");
   public filtriPuliti: boolean = true;
+  public projectionToUse: string;
+  public selectedPubblicazione: Pubblicazione;
+  
   
 
   private storedLazyLoadEvent: LazyLoadEvent;
@@ -48,9 +51,12 @@ export class PubblicazioniListComponent implements OnInit {
 
   public filteredEsecutivita: any[];
 
+  @Output() showRightPanel = new EventEmitter<{showPanel: boolean, rowSelected: Pubblicazione }>();
+
   @Input() azienda: string;
   @Input() albo: Albo;
 
+  
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
   @ViewChild("calendar") public calendar: Calendar;
   @ViewChild("calendar") public calendarInizioPubblicazione: Calendar;
@@ -73,7 +79,14 @@ export class PubblicazioniListComponent implements OnInit {
   }
 
 
+  //
 
+  public onRowSelected(show: boolean, rowContent: Pubblicazione){
+    this.showRightPanel.emit({
+      showPanel: show,
+      rowSelected: rowContent
+    })
+  }
 
   /**
    * Metodo chiamato dalla tabella.
@@ -117,11 +130,11 @@ export class PubblicazioniListComponent implements OnInit {
     }
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
     this.loadPubblicazioniListSubscription = this.pubblicazioniListService.getData(
-      "PubblicazioneWithPeriodoPubblicazioneListAndTipiDocumentiList",
+      this.projectionToUse,
       filtersAndSorts,
       buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
       this.pageConf).subscribe((data: any) => {
-        // console.log(data);
+        console.log(data);
         this.totalRecords = data.page.totalElements;
         this.loading = false;
 
@@ -141,7 +154,7 @@ export class PubblicazioniListComponent implements OnInit {
           Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
         }
         this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
-        console.log(this.pubblicazioni)
+        console.log("Albi",this.pubblicazioni)
       },
         err => {
           this.messageService.add({
@@ -153,6 +166,8 @@ export class PubblicazioniListComponent implements OnInit {
         }
       );
   }
+
+  
 
   /**
      * Parso Pubblicazione[] facendolo diventare ExtendedPubblicazione[] con le
@@ -306,9 +321,9 @@ export class PubblicazioniListComponent implements OnInit {
       this.cols.push(cols.find(y => y.field == x))
     });
     // this.selectedColumns = this.cols;
-    if (this.albo.tipo = TipiTabellaAlbi.ALBO) {
+    // if(this.albo.tipo = TipiTabellaAlbi.ALBO) {
        
-    }
+    // }
 
     console.log('le colonne sono ', this.cols);
 
@@ -322,14 +337,33 @@ export class PubblicazioniListComponent implements OnInit {
   * @returns
   */
   private buildCustomFilterAndSort(): FiltersAndSorts {
-    const filterAndSort = new FiltersAndSorts();
+    const filterAndSort = new FiltersAndSorts();    
 
+    filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));    
+    filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
+    if(this.albo.tipo != TipiTabellaAlbi.ALBO){
+      filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.specifica));
+    }
+   
     switch (this.albo.tipo) {
+      
       case TipiTabellaAlbi.ALBO:
-        filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));
-        filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
-        // filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
+        //filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
         this.initialSortField = "periodoPubblicazioneList.dataDal";
+        this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
+        break;
+      case TipiTabellaAlbi.PROVVEDIMENTI:        
+        this.initialSortField = "dataInserimento";
+        this.projectionToUse = "PubblicazioneWithAllegatiListAndProvvedimentoAndTipiDocumentiList";
+        break;
+      case TipiTabellaAlbi.PROFILO_COMMITTENTE: 
+        this.initialSortField = "dataInserimento";
+        this.projectionToUse = "PubblicazioneWithProvvedimentoAndTipiDocumentiList";
+        break;
+      case TipiTabellaAlbi.REGISTRO_ACCESSI: 
+        this.initialSortField = "dataInserimento";
+        this.projectionToUse = "PubblicazioneWithProvvedimentoAndTipiDocumentiList";
+        break;
     }
 
     return filterAndSort;

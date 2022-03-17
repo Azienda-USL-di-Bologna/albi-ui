@@ -6,6 +6,9 @@ import { AziendaService } from '../services/azienda.service';
 import { URL_MAP } from '../url-map-constants';
 import { MessageService } from 'primeng/api';
 import { Azienda } from '../entities/Azienda';
+import { Pubblicazione } from '../entities/Pubblicazione';
+import { ParametersLoadService } from '../services/parameters-load.service';
+import { Parameters } from '../utilities/parameters';
 
 @Component({
   selector: 'app-container',
@@ -16,11 +19,18 @@ export class ContainerComponent implements OnInit {
 
   public azienda: Azienda;
   public logoImg: any;
-  public boh;
-  // public albo: Albo;
+  public boh;  
+  public showRightSide: boolean = false;
+  public pubblicazioneElement: Pubblicazione;
+  public parameters: Parameters;
+
   @Input('albo') albo: Albo;
 
-  constructor(private aziendaService: AziendaService, private messageService: MessageService) {
+
+  constructor(
+    private aziendaService: AziendaService, 
+    private messageService: MessageService,
+    private parametersLoadService: ParametersLoadService) {
     
   }
 
@@ -34,8 +44,24 @@ export class ContainerComponent implements OnInit {
     );
     // this.azienda = this.albo.azienda;
     // console.log(this.azienda);
+
+    this.parametersLoadService.parametersEvent.subscribe((parameters:Parameters)=>{
+      this.parameters=parameters;
+    })
+
+  }
+
+  
+  manageRowSelected(event){
+    if(this.parameters.showDetails && JSON.parse(this.parameters.showDetails)===true){
+      this.showRightSide=event.showPanel;
+      this.pubblicazioneElement=event.rowSelected;
+    }
+    console.log(this.pubblicazioneElement);
+
   }
 }
+
 
 /**Ora le rotte non servono più, quindi questa roba non serve */
     // private route: ActivatedRoute

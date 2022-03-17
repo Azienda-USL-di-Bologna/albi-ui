@@ -226,6 +226,7 @@
     }
   }
   
+  .tipo-provvedimento-column,
   .dati-registro-column {
     min-width: 210px;
     max-width: 210px;
@@ -233,10 +234,12 @@
 
   
   .esecutivita-column,
+  .data-inserimento-column,
   .data-adozione-column,
   .data-esecutivita-column,
   .data-pubblicazione-column,
   .dati-pubblicazione-column,
+  .data-ultima-modifica-column,
   .data-fine-pubblicazione-column {
     min-width: 130px;
     max-width: 130px;

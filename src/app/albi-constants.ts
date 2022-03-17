@@ -57,7 +57,25 @@ export const ENTITIES_STRUCTURE: EntitiesStructure = {
             },
             collectionResourceRel: "azienda",
             keyName: "id"
-        }
+        },
+        parametroaziende: {
+            path: "parametroaziende",
+            standardProjections: {}
+            ,
+            customProjections: {
+            },
+            collectionResourceRel: "parametroaziende",
+            keyName: "id"
+        },
+        allegato: {
+            path: "allegato",
+            standardProjections: {}
+            ,
+            customProjections: {
+            },
+            collectionResourceRel: "allegato",
+            keyName: "id"
+        },
     }
 }
 
