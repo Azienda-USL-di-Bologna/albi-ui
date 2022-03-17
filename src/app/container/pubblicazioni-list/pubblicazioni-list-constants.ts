@@ -312,7 +312,7 @@ export const albiMainFieldsCols: string[] = [
 ]
 export const provvedimentiFieldsCols: string[] = [
   "dataInserimento",
-  // Dati Registro,
+  "datiRegistro",
   "oggetto",
   "articolazione",
   "dataAdozione",

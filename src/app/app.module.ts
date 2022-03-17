@@ -18,12 +18,14 @@ import { DatePipe } from '@angular/common';
 import { PrimeNgModule } from './primeng.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { PubblicazioneDetailComponent } from './container/pubblicazione-detail/pubblicazione-detail.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     PubblicazioniListComponent,
-    ContainerComponent
+    ContainerComponent,
+    PubblicazioneDetailComponent
   ],
   imports: [
     BrowserAnimationsModule,
