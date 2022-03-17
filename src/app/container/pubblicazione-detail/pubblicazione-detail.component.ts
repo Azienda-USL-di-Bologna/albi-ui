@@ -65,7 +65,7 @@ export class PubblicazioneDetailComponent implements OnInit {
         .subscribe(
           file => {
             console.log(file);
-            this.anteprima.nativeElement.src = file;
+            this.anteprima.nativeElement.src = URL.createObjectURL(file);
           },
           err => {
             this.noAnteprima = true;
