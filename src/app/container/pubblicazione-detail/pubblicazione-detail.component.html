@@ -67,7 +67,12 @@
   </div>
   <div class="d-flex flex-grow-1">
       <div class="preview-inner">
-          <iframe *ngIf="!noAnteprima" #anteprima id="anteprima" frameborder="0" allowfullscreen webkitallowfullscreen mozallowfullscreen >
+          <iframe *ngIf="!noAnteprima" 
+            #anteprima id="anteprima" 
+            frameborder="0" 
+            allowfullscreen 
+            webkitallowfullscreen 
+            mozallowfullscreen >
           </iframe>
           <div *ngIf="noAnteprima" class="no-anteprima">L'anteprima non è disponibile per questo tipo di attività.</div>
       </div>

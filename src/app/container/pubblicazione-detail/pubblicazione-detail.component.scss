@@ -46,3 +46,20 @@
   align-items: center;
   overflow-y: auto;
 }
+
+.allegati-dropdown{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 8px 0;
+}
+.allegati-dropdown > img{
+  cursor: pointer;
+  width: 33px;
+}
+.allegati-dropdown > p-dropdown{
+  flex-grow: 1;
+}
+:host>>> .allegati-dropdown > p-dropdown > div{
+  width: 100% !important;
+}
