@@ -128,49 +128,49 @@ export const URL_MAP = {
 
 
     //AUSLBO TEST URL
-    "https://arena.internal.ausl.bologna.it/albo/" : {
+    "https://arena.internal.ausl.bologna.it/albi/albo/" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/albo/index_dirigenti.html" : {
+    "https://arena.internal.ausl.bologna.it/albi/albo/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/albo/index_politici.html" : {
+    "https://arena.internal.ausl.bologna.it/albi/albo/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/profilo-committente/#/atti" :  {
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/profilo-committente/#/procedure" : {
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/profilo-committente/#/esiti" :  {
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/profilo-committente/#/determine" :  {
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/profilo-committente/#/registro-accessi" :  {
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.TEST,
