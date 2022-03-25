@@ -8,7 +8,7 @@ export const cols: ColonnaBds[] = [
     field: "oggetto",
     header: "Oggetto",
     filterField: "oggetto",
-    // sortField: "idAzienda.nome",
+    //sortField: "oggetto",
     style: {},
     headerClass: ["header-column", "oggetto-column"],
     filterClass: ["filter-column", "oggetto-column"],
@@ -21,14 +21,14 @@ export const cols: ColonnaBds[] = [
   {
     field: "datiPubblicazione",
     header: "Dati Pubblicazione",
-    filterField: "datiPubblicazione",
-    // sortField: "idAzienda.nome",
+    filterField: "numeroPubblicazione",
+    // sortField: ["numeroPubblicazione","annoPubblicazione"]
     style: {},
     headerClass: ["header-column", "dati-pubblicazione-column"],
     filterClass: ["filter-column", "dati-pubblicazione-column"],
     bodyClass: ["dati-pubblicazione-column"],
-    fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equalsIgnoreCase,
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },
@@ -65,6 +65,7 @@ export const cols: ColonnaBds[] = [
     header: "Anno pubblicazione",
     filterField: "annoPubblicazione",
     // sortField: ["annoProposta", "numeroProposta"],
+    sortField:"annoPubblicazione",
     style: {},
     headerClass: ["header-column", "anno-pubblicazione-column"],
     filterClass: ["filter-column", "anno-pubblicazione-column"],
@@ -92,7 +93,7 @@ export const cols: ColonnaBds[] = [
     field: "dataEsecutivita",
     header: "Data Esecutività",
     filterField: "dataEsecutivita",
-    // sortField: "tipiDocumentiList.dataEsecutivita",
+    sortField: "tipiDocumentiList.dataEsecutivita",
     style: {},
     headerClass: ["header-column", "data-esecutivita-column"],
     filterClass: ["filter-column", "data-esecutivita-column"],
@@ -105,22 +106,22 @@ export const cols: ColonnaBds[] = [
   {
     field: "datiRegistro",
     header: "Dati Registro",
-    filterField: "datiRegistrazio",
+    filterField: "tipiDocumentiList.numeroRegistro",
     // sortField: "datiRegistrazio",
     style: {},
     headerClass: ["header-column", "dati-registro-column"],
     filterClass: ["filter-column", "dati-registro-column"],
     bodyClass: ["dati-registro-column"],
-    fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.containsIgnoreCase,
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },
   {
     field: "dataAdozione",
     header: "Data Adozione",
-    filterField: "dataAdozione",
-    // sortField: "dataPubblicazione",
+    filterField: "tipiDocumentiList.dataAdozione",
+    sortField: "tipiDocumentiList.dataAdozione",
     style: {},
     headerClass: ["header-column", "data-adozione-column"],
     filterClass: ["filter-column", "data-adozione-column"],
@@ -161,7 +162,7 @@ export const cols: ColonnaBds[] = [
   {
     field: "registro",
     header: "Registro",
-    filterField: "registro",
+    filterField: "tipiDocumentiList.registro",
     // sortField: "stato",
     style: {},
     headerClass: ["header-column", "registro-column"],
@@ -189,8 +190,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "numeroRegistro",
     header: "Numero registro",
-    filterField: "numeroRegistro",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.numeroRegistro",
+    sortField:"tipiDocumentiList.numeroRegistro",
     style: {},
     headerClass: ["header-column", "numero-registro-column"],
     filterClass: ["filter-column", "numero-registro-column"],
@@ -203,8 +204,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "annoRegistro",
     header: "Anno registro",
-    filterField: "annoRegistro",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.annoRegistro",
+    sortField: "tipiDocumentiList.annoRegistro",
     style: {},
     headerClass: ["header-column", "anno-registro-column"],
     filterClass: ["filter-column", "anno-registro-column"],
@@ -217,8 +218,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataRegistrazione",
     header: "Data registrazione",
-    filterField: "dataRegistrazione",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.dataRegistro",
+    sortField: "tipiDocumentiList.dataRegistro",
     style: {},
     headerClass: ["header-column", "data-registrazione-column"],
     filterClass: ["filter-column", "data-registrazione-column"],
@@ -231,7 +232,7 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataInizioPubblicazione",
     header: "Data pubblicazione",
-    filterField: "dataInizioPubblicazione",
+    filterField: "periodoPubblicazioneList.dataDal",
     sortField: "periodoPubblicazioneList.dataDal",
     style: {},
     headerClass: ["header-column", "data-pubblicazione-column"],
@@ -287,7 +288,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataFinePubblicazione",
     header: "Data fine pubblicazione",
-    filterField: "dataFinePubblicazione",
+    filterField: "periodoPubblicazioneList.dataAl",
+    sortField: "periodoPubblicazioneList.dataAl",
     style: {},
     headerClass: ["header-column", "data-fine-pubblicazione-column"],
     filterClass: ["filter-column", "data-fine-pubblicazione-column"],
@@ -323,8 +325,8 @@ export const profiloCommittenteFieldsCols: string[] = [
   "registro",
   "numeroRegistro",
   "annoRegistro",
-  // Data registrazione ?
-  // Data pubblicazione ?
+  "dataRegistrazione",
+  "dataInizioPubblicazione", 
   "oggetto",
   "articolazione",
   "dataUltimaModifica"
@@ -343,6 +345,12 @@ export const registroAccessiFieldsCols: string[] = [
   "motivazione"
 ]
 
+export const registroFields = [
+  { value: "", nome: "TUTTI"},
+  { value: "Protocollo generale", nome: "Protocollo generale"},
+  { value: "Deliberazioni", nome: "Deliberazioni"},
+  { value: "Deliberazioni", nome: "Determinazioni"}
+]
 
 /**Serviva per i tab */
 // export interface PubblicazioniListModeItem {

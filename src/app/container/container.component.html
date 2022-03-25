@@ -15,11 +15,9 @@
   [minSizes]="[50,30]"
   [ngClass]="{ hiderightside: !showRightSide }">
   <ng-template pTemplate>
-   
-      <app-pubblicazioni-list class="pubblicazioni-list" [azienda]="azienda" [albo]="albo" (showRightPanel)="manageRowSelected($event)"></app-pubblicazioni-list>
-  
+    <app-pubblicazioni-list #list class="pubblicazioni-list" [azienda]="azienda" [albo]="albo" (showRightPanel)="manageRowSelected($event)"></app-pubblicazioni-list>
   </ng-template>
   <ng-template pTemplate>
-    <app-pubblicazione-detail *ngIf="showRightSide" [pubElement]="pubblicazioneElement" [albo]="albo" ></app-pubblicazione-detail>
+    <app-pubblicazione-detail *ngIf="showRightSide" [pubElement]="pubblicazioneElement" [albo]="albo" (closeRightPanel)="manageRowSelected({showPanel: false, rowSelected: null})" ></app-pubblicazione-detail>
   </ng-template>
 </p-splitter>
