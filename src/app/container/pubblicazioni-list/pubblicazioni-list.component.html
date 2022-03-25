@@ -25,8 +25,7 @@
   selectionMode="single"
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
-  (onRowUnselect)="onRowSelected(false,$event.data)"
-  >
+  (onRowUnselect)="onRowSelected(false,$event.data)"  >
   <!-- la caption non è necessaria -->
   <!-- <ng-template pTemplate="caption">
     <div class="caption-row">
@@ -98,13 +97,17 @@
     <!-- FILTRI -->
     <tr class="filter-row">
       <th *ngFor="let col of columns" [ngSwitch]="col.field" [ngClass]="col.filterClass">
+   
+        <!-- Initial fields of Albo -->
         <div *ngSwitchCase="'datiPubblicazione'" class="search-wrapper">
           <p-columnFilter #colfilterdatiPubblicazione
+            type="numeric"
             [field]="col.filterField" 
             [matchMode]="col.filterMatchMode" 
             [showMenu]="false"
             [useGrouping]="false"
-            placeholder="">
+            placeholder=""
+            pTooltip="Inserire solo numeri">
           </p-columnFilter>
           <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
             class="material-icons close-icon" 
@@ -112,29 +115,15 @@
             (click)="colfilterdatiPubblicazione.clearFilter()">
             close
           </button>
-        </div> 
-        <div *ngSwitchCase="'dataInserimento'" class="search-wrapper">
-          <p-columnFilter #colfilterdatiPubblicazione
-            [field]="col.filterField" 
-            [matchMode]="col.filterMatchMode" 
-            [showMenu]="false"
-            [useGrouping]="false"
-            placeholder="">
-          </p-columnFilter>
-          <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
-            class="material-icons close-icon" 
-            type="reset"
-            (click)="colfilterdatiPubblicazione.clearFilter()">
-            close
-          </button>
-        </div> 
+        </div>         
         <div *ngSwitchCase="'datiRegistro'" class="search-wrapper">
           <p-columnFilter #colfilterdatiRegistro 
+            type="numeric"  
             [field]="col.filterField" 
             [matchMode]="col.filterMatchMode" 
             [showMenu]="false"
             [useGrouping]="false"
-            placeholder="">
+            pTooltip="Inserire solo numeri">
           </p-columnFilter>
           <button *ngIf="colfilterdatiRegistro.hasFilter()"
             class="material-icons close-icon" 
@@ -340,6 +329,23 @@
         </ng-template>
         </p-columnFilter>
       </div>
+
+      <!-- Extra fields For provvedimenti -->
+      <div *ngSwitchCase="'dataInserimento'" class="search-wrapper">
+        <p-columnFilter #colfilterdatiPubblicazione
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder="">
+        </p-columnFilter>
+        <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterdatiPubblicazione.clearFilter()">
+          close
+        </button>
+      </div> 
       <div *ngSwitchCase="'tipoProvvedimento'" class="search-wrapper">
         <p-columnFilter #colfilteroggetto 
           type="text" 
@@ -396,6 +402,97 @@
         </ng-template>
         </p-columnFilter>
       </div> 
+
+      <!-- Extra fields for Profile Committente -->
+      <div *ngSwitchCase="'registro'" class="search-wrapper">
+        <p-columnFilter #colfilterRegistro
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [showClearButton]="false">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-dropdown #dropdownRegistro             
+              [options]="registroFiltrabili" 
+              [ngModel]="value" 
+              (onChange)="filter($event.value)" 
+              optionValue="value"
+              optionLabel="nome"
+              appendTo="body"
+             >
+            </p-dropdown>
+          </ng-template>
+        </p-columnFilter>
+      </div> 
+      <div *ngSwitchCase="'numeroRegistro'" class="search-wrapper">
+        <p-columnFilter #colfilterNumeroRegistro
+          type="numeric"
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          [showClearButton]="false"
+          pTooltip="Inserire solo numeri">
+        </p-columnFilter>
+        <button *ngIf="colfilterNumeroRegistro.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterNumeroRegistro.clearFilter()">
+          close
+        </button>
+      </div> 
+      <div *ngSwitchCase="'annoRegistro'" class="search-wrapper">
+        <p-columnFilter #colfilterAnnoRegistro
+          type="numeric"
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          [showClearButton]="false"
+          pTooltip="Inserire solo numeri">
+        </p-columnFilter>
+        <button *ngIf="colfilterAnnoRegistro.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterAnnoRegistro.clearFilter()">
+          close
+        </button>
+      </div>    
+      <div *ngSwitchCase="'dataRegistrazione'" class="search-wrapper">
+        <p-columnFilter #columnFilterDataRegistrazione
+        [field]="col.filterField" 
+        type="date" matchMode="is" 
+        [showMenu]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarRegistrazione
+            inputId="calendarFine" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassima"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarRegistrazione, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarRegistrazione, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarRegistrazione, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
+        </p-columnFilter>
+      </div>
+
     </th>
   </tr> 
   </ng-template>
@@ -405,9 +502,6 @@
       <td *ngFor="let col of columns" [ngSwitch]="col.field" [ngClass]="col.bodyClass">
         <div *ngSwitchCase="'datiPubblicazione'">
           {{rowData.datiPubblicazioneVisualizzazione}}
-        </div>
-        <div *ngSwitchCase="'dataInserimento'">
-          {{rowData.dataInserimento | date:'dd/MM/yyyy'}}
         </div>
         <div *ngSwitchCase="'datiRegistro'">
           {{rowData.datiRegistroVisualizzazione }}
@@ -436,12 +530,29 @@
         </div>
         <div *ngSwitchCase="'dataFinePubblicazione'">
           {{rowData.dataFinePubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}
+        </div>      
+        <!-- Extra fields For provvedimenti -->
+        <div *ngSwitchCase="'dataInserimento'">
+          {{rowData.dataInserimento | date:'dd/MM/yyyy'}}
         </div>
         <div *ngSwitchCase="'tipoProvvedimento'">
           {{rowData.provvedimento.tipoProvvedimento}}
         </div>
         <div *ngSwitchCase="'dataUltimaModifica'">
           {{rowData.dataUltimaModifica | date:'dd/MM/yyyy'}}
+        </div>
+        <!-- Extra fields for Profile Committente -->
+        <div *ngSwitchCase="'registro'">
+          {{rowData.registroVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'numeroRegistro'">
+          {{rowData.numeroRegistroVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'annoRegistro'">
+          {{rowData.annoRegistroVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'dataRegistrazione'">
+          {{rowData.dataRegistrazioneVisualizzazione | date:'dd/MM/yyyy'}}
         </div>
       </td>
     </tr>

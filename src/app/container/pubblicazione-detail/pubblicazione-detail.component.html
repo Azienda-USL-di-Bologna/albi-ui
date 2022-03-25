@@ -3,6 +3,9 @@
   <div aria-label="Anteprima della pubblicazione" class="info-doc-wrapper">
     <div *ngIf="pubElement.oggetto" class="div-info-doc" attr.aria-label="pubblicazione oggetto {{pubElement.oggetto}}">
         <strong [innerHTML]="pubElement.oggetto">{{pubElement.oggetto}}</strong>
+        <div >
+          <p-button  icon="pi pi-times" (onClick)="closeRightPanel.emit()"></p-button>
+        </div>
     </div>
     <div *ngIf="!pubElement.oggetto" class="div-info-doc">
         <strong>Nessuna pubblicazione selezionata.</strong>
@@ -77,6 +80,8 @@
           <div *ngIf="noAnteprima" class="no-anteprima">L'anteprima non è disponibile per questo tipo di attività.</div>
       </div>
   </div>
+
+
 </div>
 
 

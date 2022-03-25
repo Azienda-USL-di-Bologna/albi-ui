@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Albo } from 'src/app/albi-constants';
 import { Allegato } from 'src/app/entities/Allegato';
 import { Pubblicazione } from 'src/app/entities/Pubblicazione';
@@ -21,6 +21,8 @@ export class PubblicazioneDetailComponent implements OnInit {
   @Input() set pubElement(value: Pubblicazione) {
     this._pubElement = value;
   }
+
+  @Output('closeRightPanel') closeRightPanel = new EventEmitter();
 
   public allegati: Allegato[];
   allegatoSelezionato: any;
@@ -73,4 +75,6 @@ export class PubblicazioneDetailComponent implements OnInit {
         );
    /*  } */
   }
+
+
 }
