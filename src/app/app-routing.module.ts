@@ -10,7 +10,8 @@ const routes: Routes = [
 
 /**Per il momento le rotte non ci servono  */
  @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true, relativeLinkResolution: 'legacy' })],
+  //imports: [RouterModule.forRoot(routes, { useHash: true, relativeLinkResolution: 'legacy' })],
+  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
   exports: [RouterModule]
  })
 export class AppRoutingModule { }
