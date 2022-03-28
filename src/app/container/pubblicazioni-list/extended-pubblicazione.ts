@@ -1,4 +1,5 @@
 import { Pubblicazione } from "src/app/entities/Pubblicazione";
+import { codiceProfiloCommittenteFields } from "./pubblicazioni-list-constants";
 
 export class ExtendedPubblicazione extends Pubblicazione {
   private _datiPubblicazioneVisualizzazione: string;
@@ -12,6 +13,8 @@ export class ExtendedPubblicazione extends Pubblicazione {
   private _dataRegistrazioneVisualizzazione: Date;
   private _numeroRegistroVisualizzazione: string;
   private _annoRegistroVisualizzazione: string;
+  private _codiceProfiloCommittenteVisualizzazione: string;
+  
   
 
   constructor() { super(); }
@@ -135,6 +138,27 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set dataRegistrazioneVisualizzazione(dataRegistrazioneVisualizzazione: Date) {
     if (this.tipiDocumentiList) {
       this._dataRegistrazioneVisualizzazione = this.tipiDocumentiList[0].dataRegistro;
+    }
+  }
+
+  
+  public get codiceProfiloCommittenteVisualizzazione(): string {
+    return this._codiceProfiloCommittenteVisualizzazione;
+  }
+
+  public set codiceProfiloCommittenteVisualizzazione(codiceProfiloCommittenteVisualizzazione: string) {
+    if (this.pubblicazioneCommittente) {
+      codiceProfiloCommittenteFields.forEach(element => {
+        element.value
+        element.value.forEach(x =>{          
+          if(x===this.pubblicazioneCommittente.codiceProfiloCommittente){
+            console.log(x)
+            this._codiceProfiloCommittenteVisualizzazione=element.nome;
+          }
+        })
+          
+      });
+      
     }
   }
 

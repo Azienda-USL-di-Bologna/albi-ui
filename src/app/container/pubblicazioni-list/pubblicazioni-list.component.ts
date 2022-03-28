@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, cols, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceProfiloCommittenteFields, cols, profiloCommittenteFieldsCols, profiloCommittenteFieldsEsitiCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts, ColonnaBds } from "@bds/primeng-plugin";
-import { Albo, TipiTabellaAlbi } from '../../albi-constants';
+import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../../albi-constants';
 import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';
 import { ViewChild } from '@angular/core';
@@ -20,7 +20,6 @@ import { AutoComplete } from 'primeng/autocomplete';
 import { ElementRef } from '@angular/core';
 import { Pipe } from '@angular/core';
 import { PipeTransform } from '@angular/core';
-
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -44,6 +43,7 @@ export class PubblicazioniListComponent implements OnInit {
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
   public registroFiltrabili: any[];
+  public codiceProfiloCommittenteFiltrabili: any[];
   
   
 
@@ -185,6 +185,7 @@ export class PubblicazioniListComponent implements OnInit {
       pubblicazione.registroVisualizzazione=null;
       pubblicazione.annoRegistroVisualizzazione=null;
       pubblicazione.numeroRegistroVisualizzazione=null;
+      pubblicazione.codiceProfiloCommittenteVisualizzazione=null;
       
 
     });
@@ -310,10 +311,16 @@ export class PubblicazioniListComponent implements OnInit {
         this.projectionToUse = "PubblicazioneWithAllegatiListAndProvvedimentoAndTipiDocumentiList";
         break;
       case TipiTabellaAlbi.PROFILO_COMMITTENTE:
-        colsToUse = profiloCommittenteFieldsCols;
-        this.registroFiltrabili = registroFields;
-        this.initialSortField = "periodoPubblicazioneList.dataDal";
-        this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
+        this.registroFiltrabili = registroFields;        
+        this.initialSortField = "periodoPubblicazioneList.dataDal"; 
+         if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
+          this.codiceProfiloCommittenteFiltrabili = codiceProfiloCommittenteFields;
+          this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
+          colsToUse = profiloCommittenteFieldsEsitiCols;
+        }else{
+          this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
+          colsToUse = profiloCommittenteFieldsCols;
+        }
         break;
       case TipiTabellaAlbi.REGISTRO_ACCESSI:
         colsToUse = registroAccessiFieldsCols;
@@ -343,7 +350,7 @@ export class PubblicazioniListComponent implements OnInit {
     filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));    
     filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
     if(this.albo.tipo != TipiTabellaAlbi.ALBO){
-      filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.specifica));      
+      filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.string.equals, this.albo.specifica));      
       //filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
     }
 
@@ -366,6 +373,18 @@ export class PubblicazioniListComponent implements OnInit {
   clearSelectedRow(): void {
     this.selectedPubblicazione = null;
   }
+
+  public filterCodice(filterCallback: (value: any) => {}, value: any) {
+    let array: string[] = [];
+    console.log(value)
+      registroFields.forEach((mappa: any) => {
+        if(mappa.nome === value) {
+          array = array.concat(mappa.value);
+          console.log(array)
+        }
+      }); 
+    filterCallback(array);
+ }
 }
 
 

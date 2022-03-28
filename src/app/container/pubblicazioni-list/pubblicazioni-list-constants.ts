@@ -1,5 +1,6 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
 import { ColonnaBds } from "@bds/primeng-plugin";
+import { Registro } from "src/app/entities/TipoDocumento";
 
 
 
@@ -162,14 +163,29 @@ export const cols: ColonnaBds[] = [
   {
     field: "registro",
     header: "Registro",
-    filterField: "tipiDocumentiList.registro",
+    filterField: "tipiDocumentiList.codiceRegistro",
+    sortField: "tipiDocumentiList.registro",
     // sortField: "stato",
     style: {},
     headerClass: ["header-column", "registro-column"],
     filterClass: ["filter-column", "registro-column"],
     bodyClass: ["registro-column"],
+    fieldType: "object",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "codiceProfiloCommittente",
+    header: "Codice",
+    filterField: "pubblicazioneCommittente.codiceProfiloCommittente",
+    //sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "codiceProfiloCommittente-column"],
+    filterClass: ["filter-column", "codiceProfiloCommittente-column"],
+    bodyClass: ["codiceProfiloCommittente-column"],
     fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equals,
+    filterMatchMode: FILTER_TYPES.string.contains,
     useFilterMatchMode: true,
     default: true
   },
@@ -331,6 +347,17 @@ export const profiloCommittenteFieldsCols: string[] = [
   "articolazione",
   "dataUltimaModifica"
 ]
+export const profiloCommittenteFieldsEsitiCols: string[] = [
+  "registro",
+  "numeroRegistro",
+  "annoRegistro",
+  "dataRegistrazione",
+  "dataInizioPubblicazione",
+  "codiceProfiloCommittente", 
+  "oggetto",
+  "articolazione",
+  "dataUltimaModifica"
+]
 export const registroAccessiFieldsCols: string[] = [
   // Id pubblicazione ?
   "tipoProvvedimento",
@@ -345,12 +372,31 @@ export const registroAccessiFieldsCols: string[] = [
   "motivazione"
 ]
 
+const representatives= [
+    Registro.DETE , Registro.DELI 
+];
+
 export const registroFields = [
   { value: "", nome: "TUTTI"},
-  { value: "Protocollo generale", nome: "Protocollo generale"},
-  { value: "Deliberazioni", nome: "Deliberazioni"},
-  { value: "Deliberazioni", nome: "Determinazioni"}
+  { value: [Registro.PG], nome: "Protocollo generale"},
+  { value: [Registro.DETE], nome: "Deliberazioni"},
+  { value: [Registro.DELI], nome: "Determinazioni"}
 ]
+
+
+export const codiceProfiloCommittenteFields = [
+  { value: [""], nome: "TUTTI"},
+  { value: ["esito_di_procedura_soprasoglia_dete","esito_di_procedura_cumulativa_soprasoglia_dete"], nome: "Soprasoglia"},
+  { value: ["esito_di_procedura_sottosoglia_dete","esito_di_procedura_cumulativa_sottosoglia_dete"], nome: "Sottosoglia"},
+  { value: [
+    "esito_di_procedura_cumulativo",
+    "esito_di_procedura_40000_dete",
+    "esito_di_procedura_cumulativa_40000_dete",
+    "esito_di_procedura_procton"
+    ],
+     nome: "<40 mila euro"}
+]
+
 
 /**Serviva per i tab */
 // export interface PubblicazioniListModeItem {

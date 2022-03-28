@@ -25,4 +25,5 @@ export class PubblicazioneCommittente implements NextSdrEntity {
     nextSdrDateInformation: NextSDRDateInformation = {
         dataAggiudicazione: NextSDRDateTypes.ZonedDateTime
     }
+
 }

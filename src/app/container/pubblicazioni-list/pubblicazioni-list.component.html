@@ -407,12 +407,31 @@
       <div *ngSwitchCase="'registro'" class="search-wrapper">
         <p-columnFilter #colfilterRegistro
           [field]="col.filterField" 
-          [matchMode]="col.filterMatchMode" 
+           matchMode="in"
           [showMenu]="false"
           [showClearButton]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-dropdown #dropdownRegistro             
               [options]="registroFiltrabili" 
+              [ngModel]="value"              
+              optionValue="value"
+              optionLabel="nome"
+              (onChange)="filter($event.value)" 
+              appendTo="body"
+             >
+            </p-dropdown>
+          </ng-template>
+        </p-columnFilter>
+      </div> 
+      <div *ngSwitchCase="'codiceProfiloCommittente'" class="search-wrapper">
+        <p-columnFilter #colfilterCodice
+          [field]="col.filterField" 
+          matchMode="in"
+          [showMenu]="false"
+          [showClearButton]="false">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-dropdown #dropdownCodice            
+              [options]="codiceProfiloCommittenteFiltrabili" 
               [ngModel]="value" 
               (onChange)="filter($event.value)" 
               optionValue="value"
@@ -544,6 +563,9 @@
         <!-- Extra fields for Profile Committente -->
         <div *ngSwitchCase="'registro'">
           {{rowData.registroVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'codiceProfiloCommittente'">
+          {{rowData.codiceProfiloCommittenteVisualizzazione}}
         </div>
         <div *ngSwitchCase="'numeroRegistro'">
           {{rowData.numeroRegistroVisualizzazione}}
