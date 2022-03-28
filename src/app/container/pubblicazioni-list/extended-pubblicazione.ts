@@ -152,8 +152,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
         element.value
         element.value.forEach(x =>{          
           if(x===this.pubblicazioneCommittente.codiceProfiloCommittente){
-            console.log(x)
-            this._codiceProfiloCommittenteVisualizzazione=element.nome;
+             this._codiceProfiloCommittenteVisualizzazione=element.nome;
           }
         })
           

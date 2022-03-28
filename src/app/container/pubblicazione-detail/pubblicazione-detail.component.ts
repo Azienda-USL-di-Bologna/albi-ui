@@ -34,14 +34,18 @@ export class PubblicazioneDetailComponent implements OnInit {
   ) { }
   
   ngOnInit(): void {
+    if(this.pubElement.allegatiList.length !=0){
+      this.allegatoSelezionato = this.pubElement.allegatiList[0];
+      this.setAnteprimaUrl();
+    }
   }
 
   public downloadAllegati(allegatiEl: Allegato){
-    console.log(allegatiEl);
+   // console.log(allegatiEl);
   }
 
   public allegatoSelected(event: any) {
-    console.log("string",event);
+    //console.log("string",event);
     if (event && event.value) {
       this.allegatoSelezionato = event.value;
       this.setAnteprimaUrl();
@@ -66,7 +70,7 @@ export class PubblicazioneDetailComponent implements OnInit {
         .downloadAllegatoFile(this.allegatoSelezionato)
         .subscribe(
           file => {
-            console.log(file);
+            //console.log(file);
             this.anteprima.nativeElement.src = URL.createObjectURL(file);
           },
           err => {
