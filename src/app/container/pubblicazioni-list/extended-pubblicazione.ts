@@ -64,6 +64,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataEsecutivitaVisualizzazione(dataEsecutivitaVisualizzazione: Date) {
+    this._dataEsecutivitaVisualizzazione = null;
     if (this.tipiDocumentiList) {
       this._dataEsecutivitaVisualizzazione = this.tipiDocumentiList[0].dataEsecutivita;
     }
@@ -74,6 +75,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataInizioPubblicazioneVisualizzazione(dataInizioPubblicazioneVisualizzazione: Date) {
+    this._dataInizioPubblicazioneVisualizzazione= null;
     if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
       this._dataInizioPubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataDal;
     }
@@ -84,6 +86,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataFinePubblicazioneVisualizzazione(dataFinePubblicazioneVisualizzazione: Date) {
+    this._dataFinePubblicazioneVisualizzazione= null;
     if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
       this._dataFinePubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataAl;
     }
@@ -94,6 +97,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataAdozioneVisualizzazione(dataAdozioneVisualizzazione: Date) {
+    this._dataAdozioneVisualizzazione = null;
     if (this.tipiDocumentiList) {
       this._dataAdozioneVisualizzazione = this.tipiDocumentiList[0].dataAdozione;
     }
@@ -126,6 +130,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set annoRegistroVisualizzazione(annoRegistroVisualizzazione: string) {
+    this._annoRegistroVisualizzazione="";
     if (this.tipiDocumentiList) {
       this._annoRegistroVisualizzazione = this.tipiDocumentiList[0].annoRegistro.toString();
     }
@@ -136,6 +141,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataRegistrazioneVisualizzazione(dataRegistrazioneVisualizzazione: Date) {
+    this._dataRegistrazioneVisualizzazione=null;
     if (this.tipiDocumentiList) {
       this._dataRegistrazioneVisualizzazione = this.tipiDocumentiList[0].dataRegistro;
     }

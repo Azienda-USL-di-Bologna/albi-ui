@@ -25,7 +25,7 @@
   selectionMode="single"
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
-  (onRowUnselect)="onRowSelected(false,$event.data)"  >
+  (onRowUnselect)="onRowSelected(false,$event.data)">
   <!-- la caption non è necessaria -->
   <!-- <ng-template pTemplate="caption">
     <div class="caption-row">
@@ -107,7 +107,8 @@
             [showMenu]="false"
             [useGrouping]="false"
             placeholder=""
-            pTooltip="Inserire solo numeri">
+            pTooltip="Inserire solo numeri"
+            [showClearButton]="false">
           </p-columnFilter>
           <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
             class="material-icons close-icon" 
@@ -123,7 +124,8 @@
             [matchMode]="col.filterMatchMode" 
             [showMenu]="false"
             [useGrouping]="false"
-            pTooltip="Inserire solo numeri">
+            pTooltip="Inserire solo numeri"
+            [showClearButton]="false">
           </p-columnFilter>
           <button *ngIf="colfilterdatiRegistro.hasFilter()"
             class="material-icons close-icon" 
@@ -137,7 +139,8 @@
             type="text" 
             [field]="col.filterField" 
             [matchMode]="col.filterMatchMode"
-            [showMenu]="false" >
+            [showMenu]="false" 
+            [showClearButton]="false">
             <ng-template pTemplate="filter" let-value let-filterMethod="filterCallback">
               <input #inputOggetto 
                 type="text" 
@@ -178,7 +181,8 @@
             <p-columnFilter #columnFilterDataEsecutivita
             [field]="col.filterField" 
             type="date" matchMode="is" 
-            [showMenu]="false">
+            [showMenu]="false"
+            [showClearButton]="false">
             <ng-template pTemplate="filter" let-value let-filter="filterCallback">
                 <p-calendar #calendar 
                 inputId="calendar" 
@@ -194,7 +198,8 @@
                 [showButtonBar]="false"
                 selectionMode="range"
                 [readonlyInput]="true"
-                appendTo="body">
+                appendTo="body"
+                >
                 <ng-template pTemplate="footer" class="calendar-filter-footer-button">
                     <div class="calendar-filter-footer-button-container">
                     <p-button (click)="handleCalendarButtonEvent(calendar, 'doFilter', $event, filter)">Conferma
@@ -213,7 +218,8 @@
           <p-columnFilter #columnFilterDataAdozione
           [field]="col.filterField" 
           type="date" matchMode="is" 
-          [showMenu]="false">
+          [showMenu]="false"
+          [showClearButton]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
               <p-calendar #calendarAdozione
               inputId="calendar" 
@@ -250,7 +256,8 @@
           [matchMode]="col.filterMatchMode" 
           [showMenu]="false"
           [useGrouping]="false"
-          placeholder="">
+          placeholder=""
+          [showClearButton]="false">
         </p-columnFilter>
         <button *ngIf="colfilterarticolazione.hasFilter()"
           class="material-icons close-icon" 
@@ -263,7 +270,8 @@
         <p-columnFilter #columnFilterDataInizioPubblicazione
         [field]="col.filterField" 
         type="date" matchMode="is" 
-        [showMenu]="false">
+        [showMenu]="false"
+        [showClearButton]="false">
         <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-calendar #calendarInizioPubblicazione
             inputId="calendarInizio" 
@@ -298,7 +306,8 @@
         <p-columnFilter #columnFilterDataFinePubblicazione
         [field]="col.filterField" 
         type="date" matchMode="is" 
-        [showMenu]="false">
+        [showMenu]="false"
+        [showClearButton]="false">
         <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-calendar #calendarFinePubblicazione
             inputId="calendarFine" 
@@ -332,26 +341,48 @@
 
       <!-- Extra fields For provvedimenti -->
       <div *ngSwitchCase="'dataInserimento'" class="search-wrapper">
-        <p-columnFilter #colfilterdatiPubblicazione
-          [field]="col.filterField" 
-          [matchMode]="col.filterMatchMode" 
-          [showMenu]="false"
-          [useGrouping]="false"
-          placeholder="">
+        <p-columnFilter #columnFilterDataUltimaModifica
+        [field]="col.filterField" 
+        type="date" matchMode="is" 
+        [showMenu]="false"
+        [showClearButton]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarInserimento
+            inputId="calendar" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassimaC"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarInserimento, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarInserimento, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarInserimento, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
         </p-columnFilter>
-        <button *ngIf="colfilterdatiPubblicazione.hasFilter()"
-          class="material-icons close-icon" 
-          type="reset"
-          (click)="colfilterdatiPubblicazione.clearFilter()">
-          close
-        </button>
       </div> 
       <div *ngSwitchCase="'tipoProvvedimento'" class="search-wrapper">
         <p-columnFilter #colfilteroggetto 
           type="text" 
           [field]="col.filterField" 
           [matchMode]="col.filterMatchMode"
-          [showMenu]="false" >
+          [showMenu]="false" 
+          [showClearButton]="false">
           <ng-template pTemplate="filter" let-value let-filterMethod="filterCallback">
             <input #inputOggetto 
               type="text" 
@@ -371,7 +402,8 @@
         <p-columnFilter #columnFilterDataUltimaModifica
         [field]="col.filterField" 
         type="date" matchMode="is" 
-        [showMenu]="false">
+        [showMenu]="false"
+        [showClearButton]="false">
         <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-calendar #calendarUltimaModifica
             inputId="calendar" 
@@ -390,11 +422,11 @@
             appendTo="body">
             <ng-template pTemplate="footer" class="calendar-filter-footer-button">
                 <div class="calendar-filter-footer-button-container">
-                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'doFilter', $event, filter)">Conferma
+                <p-button (click)="handleCalendarButtonEvent(calendarUltimaModifica, 'doFilter', $event, filter)">Conferma
                 </p-button>
-                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'setToday', $event, filter)">Oggi
+                <p-button (click)="handleCalendarButtonEvent(calendarUltimaModifica, 'setToday', $event, filter)">Oggi
                 </p-button>
-                <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'clear', $event, filter)">Svuota
+                <p-button (click)="handleCalendarButtonEvent(calendarUltimaModifica, 'clear', $event, filter)">Svuota
                 </p-button>
                 </div>
             </ng-template>
@@ -479,8 +511,10 @@
       <div *ngSwitchCase="'dataRegistrazione'" class="search-wrapper">
         <p-columnFilter #columnFilterDataRegistrazione
         [field]="col.filterField" 
-        type="date" matchMode="is" 
-        [showMenu]="false">
+        type="date" 
+        matchMode="is" 
+        [showMenu]="false"
+        [showClearButton]="false">
         <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-calendar #calendarRegistrazione
             inputId="calendarFine" 

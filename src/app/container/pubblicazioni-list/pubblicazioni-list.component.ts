@@ -1,25 +1,22 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceProfiloCommittenteFields, cols, profiloCommittenteFieldsCols, profiloCommittenteFieldsEsitiCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceProfiloCommittenteFields, cols, colsCSV, profiloCommittenteFieldsCols, profiloCommittenteFieldsEsitiCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
-import { buildLazyEventFiltersAndSorts, ColonnaBds } from "@bds/primeng-plugin";
+import { buildLazyEventFiltersAndSorts, ColonnaBds, CsvExtractor } from "@bds/primeng-plugin";
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../../albi-constants';
 import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';
 import { ViewChild } from '@angular/core';
 import { ColumnFilter, Table } from 'primeng/table';
-import { Pubblicazione } from 'src/app/entities/Pubblicazione';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Pubblicazione } from 'src/app/entities/Pubblicazione'; 
 import { ViewChildren } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar';
 import { Esecutivita } from 'src/app/entities/TipoDocumento';
 import { AutoComplete } from 'primeng/autocomplete';
-import { ElementRef } from '@angular/core';
-import { Pipe } from '@angular/core';
-import { PipeTransform } from '@angular/core';
+import { ElementRef } from '@angular/core'; 
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -27,9 +24,8 @@ import { PipeTransform } from '@angular/core';
 })
 export class PubblicazioniListComponent implements OnInit {
 
-  public pubblicazioni: ExtendedPubblicazione[];
-  public mandatoryColumns;
-  public cols: ColonnaBds[];
+  public pubblicazioni: ExtendedPubblicazione[]; 
+  public cols: ColonnaBds[]; 
   public initialSortField: string;
   public rowsNumber: number = 20;
   public totalRecords: number;
@@ -44,6 +40,8 @@ export class PubblicazioniListComponent implements OnInit {
   public selectedPubblicazione: Pubblicazione;
   public registroFiltrabili: any[];
   public codiceProfiloCommittenteFiltrabili: any[];
+  public exportCsvInProgress: boolean = false;
+  public exportButton: boolean;
   
   
 
@@ -53,16 +51,13 @@ export class PubblicazioniListComponent implements OnInit {
   public filteredEsecutivita: any[];
 
   @Output() showRightPanel = new EventEmitter<{showPanel: boolean, rowSelected: Pubblicazione }>();
+  @Output() showSpinning = new EventEmitter<{showSpinning: boolean}>();
  
   @Input() azienda: string;
   @Input() albo: Albo;
 
   
-  @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
-  @ViewChild("calendar") public calendar: Calendar;
-  @ViewChild("calendar") public calendarInizioPubblicazione: Calendar;
-  @ViewChild("calendar") public calendarAdozione: Calendar;
-  @ViewChild("calendar") public calendarEsecutivita: Calendar;
+  @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;       
   @ViewChild("dt") public dataTable: Table;
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
   @ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
@@ -76,7 +71,7 @@ export class PubblicazioniListComponent implements OnInit {
   ngOnInit(): void {
     // this.router.navigate([], { relativeTo: this.route});
     this.loadConfigurationAndSetItUp();
-
+    this.exportButton=true;
   }
 
 
@@ -243,7 +238,7 @@ export class PubblicazioniListComponent implements OnInit {
       calendar.onClearButtonClick(event);
     }
     if (calendar.inputId === "calendar") {
-      this.calendar.value = calendar.value;
+      calendar.clearButtonStyleClass;
     }
     filterCallback(calendar.value);
   }
@@ -298,7 +293,8 @@ export class PubblicazioniListComponent implements OnInit {
   *
   */
   private loadConfigurationAndSetItUp(): void {
-    let colsToUse;
+   
+    let colsToUse;  
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
         colsToUse = albiMainFieldsCols;
@@ -385,6 +381,43 @@ export class PubblicazioniListComponent implements OnInit {
       }); 
     filterCallback(array);
  }
+
+
+  public exportCSV2() {
+    this.showSpinning.emit({showSpinning: true})
+    this.exportCsvInProgress = true;
+    const tableTemp = {} as Table;
+    Object.assign(tableTemp, this.dataTable);
+    const pageConfNoLimit: PagingConf = {
+      conf: {
+        page: 0,
+        size: 999999
+      },
+      mode: "PAGE_NO_COUNT"
+    };
+    const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
+    this.pubblicazioniListService.getData(
+      this.projectionToUse,
+      filtersAndSorts,
+      buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
+      pageConfNoLimit)
+      .subscribe(
+        res => {
+          if (res && res.results) {
+            tableTemp.value = this.setCustomProperties(res.results); 
+            tableTemp.columns = colsCSV.filter(c => this.cols.some(e => e.field === c.fieldId)); 
+            const extractor = new CsvExtractor();
+            extractor.exportCsv(tableTemp);
+          }
+          this.showSpinning.emit({showSpinning: false})
+          this.exportCsvInProgress = false;
+        },
+        err => {
+          this.showSpinning.emit({showSpinning: false})
+          this.exportCsvInProgress = false;
+        }
+      );
+  }
 }
 
 

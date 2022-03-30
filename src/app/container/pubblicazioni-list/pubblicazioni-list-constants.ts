@@ -372,9 +372,6 @@ export const registroAccessiFieldsCols: string[] = [
   "motivazione"
 ]
 
-const representatives= [
-    Registro.DETE , Registro.DELI 
-];
 
 export const registroFields = [
   { value: "", nome: "TUTTI"},
@@ -397,11 +394,132 @@ export const codiceProfiloCommittenteFields = [
      nome: "<40 mila euro"}
 ]
 
-
-/**Serviva per i tab */
-// export interface PubblicazioniListModeItem {
-//   label: string;
-//   title: string;
-//   routerLink: string[];
-//   queryParams: any;
-// }
+export const colsCSV: any[] = [
+  {
+   
+    field: (x)=>{
+      // var dom = new DOMParser().parseFromString(x.oggetto, 'text/html')
+      // return  dom.body.innerText.replace(/\n/g," ");
+      const tmp = document.createElement('DIV');
+      tmp.innerHTML = x.oggetto;
+      return (tmp.textContent || tmp.innerText || '').replace(/\n/g," ");
+    },
+    header: "Oggetto",
+    fieldType: "string",
+    fieldId: "oggetto"
+  },
+  {
+    field: "datiPubblicazioneVisualizzazione",
+    header: "Dati Pubblicazione",
+    fieldType: "number",
+    fieldId: "datiPubblicazione"
+  },
+  {
+    field: "articolazione",
+    header: "Articolazione",
+    fieldType: "string",
+    fieldId: "articolazione"
+  },
+  {
+    field: "numeroPubblicazione",
+    header: "Numero pubblicazione",
+    fieldType: "number",
+    fieldId: "numeroPubblicazione"
+  },
+  {
+    field: "annoPubblicazione",
+    header: "Anno pubblicazione",
+    fieldType: "number",
+    fieldId: "annoPubblicazione"
+  },
+  {
+    field: "dataInserimento",
+    header: "Data Inserimento",
+    fieldType:  "date",
+    fieldId: "dataInserimento"
+  },
+  {
+    field: "dataEsecutivitaVisualizzazione",
+    header: "Data Esecutività",
+    fieldType: "date",
+    fieldId: "dataEsecutivita"
+  },
+  {
+    field: "datiRegistroVisualizzazione",
+    header: "Dati Registro",
+    fieldType: "number",
+    fieldId: "datiRegistro"
+  },
+  {
+    field: "dataAdozioneVisualizzazione",
+    header: "Data Adozione",
+    fieldType: "date",
+    fieldId: "dataAdozione"
+  },
+  {
+    field: "provvedimento.tipoProvvedimento",
+    header: "Tipo Provvedimento",
+    fieldType: "string",
+    fieldId: "tipoProvvedimento"
+  },
+  {
+    field: "dataUltimaModifica",
+    header: "Data Ultima Modifica",
+    fieldType:  "date",
+    fieldId: "dataUltimaModifica"
+  },
+  {
+    field: "registroVisualizzazione",
+    header: "Registro", 
+    fieldType: "object",
+    fieldId: "registro"
+  },
+  {
+    field: "codiceProfiloCommittenteVisualizzazione",
+    header: "Codice",
+    fieldType: "string",
+    fieldId: "codiceProfiloCommittente"
+  },
+  {
+    field: "esecutivitaVisualizzazione",
+    header: "Esecutività", 
+    fieldType: "string", 
+    fieldId: "esecutivita"
+  },
+  {
+    field: "numeroRegistroVisualizzazione",
+    header: "Numero registro", 
+    fieldType: "string", 
+    fieldId: "numeroRegistro"
+  },
+  {
+    field: "annoRegistroVisualizzazione",
+    header: "Anno registro", 
+    fieldType: "string", 
+    fieldId: "annoRegistro"
+  },
+  {
+    field: "dataRegistrazioneVisualizzazione",
+    header: "Data registrazione", 
+    fieldType:  "date",
+    fieldId: "dataRegistrazione"
+  },
+  {
+    field: "dataInizioPubblicazioneVisualizzazione",
+    header: "Data pubblicazione", 
+    fieldType:  "date",
+    fieldId: "dataInizioPubblicazione"
+  },
+  {
+    field: "controinteressati",
+    header: "Controintestatari", 
+    fieldType: "number", 
+    fieldId: "controinteressati"
+  }, 
+  {
+    field: "dataFinePubblicazioneVisualizzazione",
+    header: "Data fine pubblicazione", 
+    fieldType: "date",
+    fieldId: "dataFinePubblicazione" 
+  } 
+]

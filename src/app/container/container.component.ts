@@ -21,16 +21,15 @@ export class ContainerComponent implements OnInit {
 
   public azienda: Azienda;
   public logoImg: any;
-  public boh;  
   public showRightSide: boolean = false;
   public rowUnselected: boolean = false;
+  public exportCsvInProgress2: boolean = false;
   public pubblicazioneElement: Pubblicazione;
   public parameters: Parameters;
 
 
   @Input('albo') albo: Albo;
-  @ViewChild('list') listComponent: PubblicazioniListComponent;
-  
+  @ViewChild('list') listComponent: PubblicazioniListComponent;   
 
   constructor(
     private aziendaService: AziendaService, 
@@ -52,8 +51,7 @@ export class ContainerComponent implements OnInit {
 
     this.parametersLoadService.parametersEvent.subscribe((parameters:Parameters)=>{
       this.parameters=parameters;
-    })
-
+    }) 
   }
   
   manageRowSelected(event){
@@ -66,6 +64,9 @@ export class ContainerComponent implements OnInit {
       }
     }  
     //console.log(this.pubblicazioneElement);
+  }
+  showSpinningClass(event){
+    this.exportCsvInProgress2=event.showSpinning;
   }
 }
 
