@@ -376,8 +376,8 @@ export const registroAccessiFieldsCols: string[] = [
 export const registroFields = [
   { value: "", nome: "TUTTI"},
   { value: [Registro.PG], nome: "Protocollo generale"},
-  { value: [Registro.DETE], nome: "Deliberazioni"},
-  { value: [Registro.DELI], nome: "Determinazioni"}
+  { value: [Registro.DELI], nome: "Deliberazioni"},
+  { value: [Registro.DETE], nome: "Determinazioni"}
 ]
 
 
@@ -394,6 +394,7 @@ export const codiceProfiloCommittenteFields = [
      nome: "<40 mila euro"}
 ]
 
+
 export const colsCSV: any[] = [
   {
    
@@ -402,7 +403,7 @@ export const colsCSV: any[] = [
       // return  dom.body.innerText.replace(/\n/g," ");
       const tmp = document.createElement('DIV');
       tmp.innerHTML = x.oggetto;
-      return (tmp.textContent || tmp.innerText || '').replace(/\n/g," ");
+      return (tmp.textContent || tmp.innerText || '').replace(/[\n,]/g," ");
     },
     header: "Oggetto",
     fieldType: "string",
@@ -433,13 +434,17 @@ export const colsCSV: any[] = [
     fieldId: "annoPubblicazione"
   },
   {
-    field: "dataInserimento",
+    field: (doc) => {
+      return doc.dataInserimento ? dateFormatter(doc.dataInserimento) : "";
+    },
     header: "Data Inserimento",
     fieldType:  "date",
     fieldId: "dataInserimento"
   },
   {
-    field: "dataEsecutivitaVisualizzazione",
+    field: (doc) => {
+      return doc.dataEsecutivitaVisualizzazione ? dateFormatter(doc.dataEsecutivitaVisualizzazione) : "";
+    },
     header: "Data Esecutività",
     fieldType: "date",
     fieldId: "dataEsecutivita"
@@ -450,8 +455,10 @@ export const colsCSV: any[] = [
     fieldType: "number",
     fieldId: "datiRegistro"
   },
-  {
-    field: "dataAdozioneVisualizzazione",
+  { 
+    field: (doc) => {
+      return doc.dataAdozioneVisualizzazione ? dateFormatter(doc.dataAdozioneVisualizzazione) : "";
+    },
     header: "Data Adozione",
     fieldType: "date",
     fieldId: "dataAdozione"
@@ -462,8 +469,10 @@ export const colsCSV: any[] = [
     fieldType: "string",
     fieldId: "tipoProvvedimento"
   },
-  {
-    field: "dataUltimaModifica",
+  { 
+    field: (doc) => {
+      return doc.dataUltimaModifica ? dateFormatter(doc.dataUltimaModifica) : "";
+    },
     header: "Data Ultima Modifica",
     fieldType:  "date",
     fieldId: "dataUltimaModifica"
@@ -498,14 +507,18 @@ export const colsCSV: any[] = [
     fieldType: "string", 
     fieldId: "annoRegistro"
   },
-  {
-    field: "dataRegistrazioneVisualizzazione",
+  { 
+    field: (doc) => {
+      return doc.dataRegistrazioneVisualizzazione ? dateFormatter(doc.dataRegistrazioneVisualizzazione) : "";
+    },
     header: "Data registrazione", 
     fieldType:  "date",
     fieldId: "dataRegistrazione"
   },
   {
-    field: "dataInizioPubblicazioneVisualizzazione",
+    field: (doc) => {
+      return doc.dataInizioPubblicazioneVisualizzazione ? dateFormatter(doc.dataInizioPubblicazioneVisualizzazione) : "";
+    },
     header: "Data pubblicazione", 
     fieldType:  "date",
     fieldId: "dataInizioPubblicazione"
@@ -517,9 +530,16 @@ export const colsCSV: any[] = [
     fieldId: "controinteressati"
   }, 
   {
-    field: "dataFinePubblicazioneVisualizzazione",
+    field: (doc) => {
+      return doc.dataFinePubblicazioneVisualizzazione ? dateFormatter(doc.dataFinePubblicazioneVisualizzazione) : "";
+    },
     header: "Data fine pubblicazione", 
     fieldType: "date",
     fieldId: "dataFinePubblicazione" 
   } 
 ]
+
+function dateFormatter(date: Date) {
+  return date.getDate().toString().padStart(2, '0') + "/" + (date.getMonth() + 1).toString().padStart(2, '0') + "/" + date.getFullYear()
+}
+

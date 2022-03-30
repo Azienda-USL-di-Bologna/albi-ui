@@ -41,7 +41,7 @@ export class PubblicazioniListComponent implements OnInit {
   public registroFiltrabili: any[];
   public codiceProfiloCommittenteFiltrabili: any[];
   public exportCsvInProgress: boolean = false;
-  public exportButton: boolean;
+ 
   
   
 
@@ -71,7 +71,6 @@ export class PubblicazioniListComponent implements OnInit {
   ngOnInit(): void {
     // this.router.navigate([], { relativeTo: this.route});
     this.loadConfigurationAndSetItUp();
-    this.exportButton=true;
   }
 
 
@@ -243,22 +242,7 @@ export class PubblicazioniListComponent implements OnInit {
     filterCallback(calendar.value);
   }
 
-  /**
-  * Filtering per gli autocomplete della versione accessibile
-  */
-  public filterEsecutivita(event: any) {
-    let filtered: any[] = [];
-    // const EsecutivitaObj = ["ESECUTIVA","ANNULLATA" ,"NON_ESECUTIVA","IN_ATTESA"]
-    let query = event.query;
-    for (let i = 0; i < 4; i++) {
-      let tipo = Esecutivita[i];
-      if (tipo.toLowerCase().indexOf(query.toLowerCase()) == 0) {
-        filtered.push(tipo);
-      }
-    }
-    this.filteredEsecutivita = filtered;
-  }
-
+ 
   /**
  * Funzione che si occupa di fare il clear di tutti i filtri della tabella.
  * In particolare quelli delle autocomplete che sono "separati" dal semplice
@@ -370,19 +354,6 @@ export class PubblicazioniListComponent implements OnInit {
     this.selectedPubblicazione = null;
   }
 
-  public filterCodice(filterCallback: (value: any) => {}, value: any) {
-    let array: string[] = [];
-    console.log(value)
-      registroFields.forEach((mappa: any) => {
-        if(mappa.nome === value) {
-          array = array.concat(mappa.value);
-          console.log(array)
-        }
-      }); 
-    filterCallback(array);
- }
-
-
   public exportCSV2() {
     this.showSpinning.emit({showSpinning: true})
     this.exportCsvInProgress = true;
@@ -404,8 +375,11 @@ export class PubblicazioniListComponent implements OnInit {
       .subscribe(
         res => {
           if (res && res.results) {
-            tableTemp.value = this.setCustomProperties(res.results); 
+            tableTemp.value = this.setCustomProperties(res.results);
+            console.log(tableTemp.value) 
+
             tableTemp.columns = colsCSV.filter(c => this.cols.some(e => e.field === c.fieldId)); 
+            console.log(tableTemp.columns)
             const extractor = new CsvExtractor();
             extractor.exportCsv(tableTemp);
           }
@@ -419,43 +393,3 @@ export class PubblicazioniListComponent implements OnInit {
       );
   }
 }
-
-
-
-/** Servivano per i tab ma sono stati cassati */
-  // public calcArchiviListModeItem(): void {
-  //   this.pubblicazioniListModeItem = [];
-  //   this.pubblicazioniListModeItem.push(
-  //     {
-  //       title: "Albo online",
-  //       label: "Albo",
-  //       routerLink: ["./"],
-  //       queryParams: {  }
-  //     },
-  //     {
-  //       title: "",
-  //       label: "Politici",
-  //       routerLink: ["./" + "PROVVEDIMENTI/POLITICI"],
-  //       queryParams: { }
-  //     },
-  //     {
-  //       title: "",
-  //       label: "Dirigenti",
-  //       routerLink: ["./" + "PROVVEDIMENTI/DIRIGENTI"],
-  //       queryParams: {  }
-  //     }
-  //   )
-  // }
-
-  // /**
-  //  * Questa funzione gestisce il click del cambio tab
-  // */
-  //  public onChangePubblicazioniListMode(event: any): void {
-  //   this.pubblicazioniListMode = event.option.queryParams.mode;
-  //   this.route.snapshot.paramMap.get('tipo')
-  //   setTimeout(() => {
-  //     //this.router.navigate([], { relativeTo: this.route);
-  //   }, 0);
-  // }
-  
-
