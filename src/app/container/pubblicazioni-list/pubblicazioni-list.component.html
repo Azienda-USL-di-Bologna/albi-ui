@@ -25,7 +25,8 @@
   selectionMode="single"
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
-  (onRowUnselect)="onRowSelected(false,$event.data)">
+  (onRowUnselect)="onRowSelected(false,$event.data)"
+  [exportFilename]="exportCsvName">
   <!-- la caption non è necessaria -->
   <!-- <ng-template pTemplate="caption">
     <div class="caption-row">

@@ -41,6 +41,7 @@ export class PubblicazioniListComponent implements OnInit {
   public registroFiltrabili: any[];
   public codiceProfiloCommittenteFiltrabili: any[];
   public exportCsvInProgress: boolean = false;
+  public exportCsvName: string;
  
   
   
@@ -277,7 +278,10 @@ export class PubblicazioniListComponent implements OnInit {
   *
   */
   private loadConfigurationAndSetItUp(): void {
-   
+    if(this.albo.specifica){ 
+      this.exportCsvName=this.albo.tipo.replace(/\n/g," ") + " " +this.albo.specifica;    
+    }
+    else this.exportCsvName=this.albo.tipo.replace(/\n/g," "); 
     let colsToUse;  
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:

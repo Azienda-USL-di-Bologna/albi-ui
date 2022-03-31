@@ -65,12 +65,12 @@
           optionLabel="nomeAllegato"
           (onChange)="allegatoSelected($event)">
         </p-dropdown>
-        <img *ngIf="!noAnteprima" src="assets/images/fullscreen-symbol.svg" (click)="fullscreen($event)" alt="fullscreen"/>
+        <img *ngIf="!noAnteprima && !rowChanged" src="assets/images/fullscreen-symbol.svg" (click)="fullscreen($event)" alt="fullscreen"/>
     </div>
   </div>
   <div class="d-flex flex-grow-1">
       <div class="preview-inner">
-          <iframe *ngIf="!noAnteprima" 
+          <iframe *ngIf="!noAnteprima && !rowChanged" 
             #anteprima id="anteprima" 
             frameborder="0" 
             allowfullscreen 

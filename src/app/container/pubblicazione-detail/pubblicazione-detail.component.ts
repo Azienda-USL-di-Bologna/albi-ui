@@ -20,6 +20,7 @@ export class PubblicazioneDetailComponent implements OnInit {
   }
   @Input() set pubElement(value: Pubblicazione) {
     this._pubElement = value;
+    this.publicazioneChanged();
   }
 
   @Output('closeRightPanel') closeRightPanel = new EventEmitter();
@@ -27,31 +28,36 @@ export class PubblicazioneDetailComponent implements OnInit {
   public allegati: Allegato[];
   allegatoSelezionato: any;
   public noAnteprima: boolean = false;
+  public rowChanged: boolean;
   @ViewChild("anteprima") private anteprima: ElementRef;
  
   constructor(
     private allegatoService: AllegatoService    
   ) { }
   
-  ngOnInit(): void {
-    if(this.pubElement.allegatiList.length !=0){
-      this.allegatoSelezionato = this.pubElement.allegatiList[0];
+  ngOnInit(): void { 
+  }
+  public publicazioneChanged(){
+    this.rowChanged=true;
+    console.log(this.pubElement.allegatiList)
+    if(this.pubElement.allegatiList.length!=0){
+      this.allegatoSelezionato=this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }
   }
-
-  public downloadAllegati(allegatiEl: Allegato){
-   // console.log(allegatiEl);
-  }
+  //public downloadAllegati(allegatiEl: Allegato){
+  // console.log(allegatiEl);
+  //  }
 
   public allegatoSelected(event: any) {
-    //console.log("string",event);
+    console.log("string",event);
     if (event && event.value) {
       this.allegatoSelezionato = event.value;
       this.setAnteprimaUrl();
     } else {
       this.allegatoSelezionato = null;
     }
+
   }
 
   fullscreen(event: any) {
@@ -65,6 +71,7 @@ export class PubblicazioneDetailComponent implements OnInit {
     /* if ( this.attivitaSelezionata.idApplicazione.id === "dete" && this.attivitaSelezionata.descrizione === "Bozza" ) {
       this.noAnteprima = true;
     } else { */
+      this.rowChanged=false;
       this.noAnteprima = false;
       this.allegatoService
         .downloadAllegatoFile(this.allegatoSelezionato)
@@ -79,6 +86,8 @@ export class PubblicazioneDetailComponent implements OnInit {
         );
    /*  } */
   }
+
+
 
 
 }
