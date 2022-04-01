@@ -1,4 +1,4 @@
-import { Input } from '@angular/core';
+import { Input, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../albi-constants';
@@ -9,6 +9,8 @@ import { Azienda } from '../entities/Azienda';
 import { Pubblicazione } from '../entities/Pubblicazione';
 import { ParametersLoadService } from '../services/parameters-load.service';
 import { Parameters } from '../utilities/parameters';
+import { Table } from 'primeng/table';
+import { PubblicazioniListComponent } from './pubblicazioni-list/pubblicazioni-list.component';
 
 @Component({
   selector: 'app-container',
@@ -19,13 +21,15 @@ export class ContainerComponent implements OnInit {
 
   public azienda: Azienda;
   public logoImg: any;
-  public boh;  
   public showRightSide: boolean = false;
+  public rowUnselected: boolean = false;
+  public exportCsvInProgress2: boolean = false;
   public pubblicazioneElement: Pubblicazione;
   public parameters: Parameters;
 
-  @Input('albo') albo: Albo;
 
+  @Input('albo') albo: Albo;
+  @ViewChild('list') listComponent: PubblicazioniListComponent;   
 
   constructor(
     private aziendaService: AziendaService, 
@@ -47,18 +51,22 @@ export class ContainerComponent implements OnInit {
 
     this.parametersLoadService.parametersEvent.subscribe((parameters:Parameters)=>{
       this.parameters=parameters;
-    })
-
+    }) 
   }
-
   
   manageRowSelected(event){
     if(this.parameters.showDetails && JSON.parse(this.parameters.showDetails)===true){
       this.showRightSide=event.showPanel;
       this.pubblicazioneElement=event.rowSelected;
-    }
-    console.log(this.pubblicazioneElement);
-
+      //If we close right side of spliter this will unselect the row
+      if(!event.rowSelected){
+        this.listComponent.clearSelectedRow();         
+      }
+    }  
+    //console.log(this.pubblicazioneElement);
+  }
+  showSpinningClass(event){
+    this.exportCsvInProgress2=event.showSpinning;
   }
 }
 

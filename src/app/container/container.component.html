@@ -4,10 +4,36 @@
       [attr.alt]="'Logo aziendale ' + azienda.nome"  
       class="logo-img-albi  m-2" >
   </div>
-  <h2 class=" text-green-albi m-2" >{{albo.tipo + (albo.specifica != null ? " " + albo.specifica : "") + " On Line " }}</h2>
+  <div class=" text-green-albi m-2">
+    <div>{{albo.tipo.replace('_'," ") + (albo.specifica != null ? " " + albo.specifica : "") + " On Line " }}</div>
+    <!-- PROGRESS SPINNER -->
+    <span>
+      <span *ngIf="exportCsvInProgress2" >
+        <p-progressSpinner 
+          [style]="{width: '1em', height: '1em', marginRight: '7px'}"
+          strokeWidth="8" 
+          fill="#FFFFFF" 
+          animationDuration=".5s">
+        </p-progressSpinner>
+      </span>
+      <!-- BOTTONE ESPORTA -->
+      <button
+        type="button" 
+        pButton 
+        pRipple 
+        icon="pi pi-file-o" 
+        label="Esporta"
+        (click)="listComponent.exportCSV2()"          
+        pTooltip="CSV"
+        aria-label="Scarica il csv della tabella"
+        tooltipPosition="bottom">
+      </button>
+    </span>
+  </div>  
 </header>
 <div style="height:2px; background-color: #048d4f9c;" ></div>
 <div style="height:10px; background-color: #ffffff;" ></div>
+
 
 <p-splitter 
   styleClass="splitter-pubblicazioni"
@@ -15,11 +41,18 @@
   [minSizes]="[50,30]"
   [ngClass]="{ hiderightside: !showRightSide }">
   <ng-template pTemplate>
-   
-      <app-pubblicazioni-list class="pubblicazioni-list" [azienda]="azienda" [albo]="albo" (showRightPanel)="manageRowSelected($event)"></app-pubblicazioni-list>
-  
+    <app-pubblicazioni-list #list 
+      class="pubblicazioni-list" 
+      [azienda]="azienda" [albo]="albo" 
+      (showRightPanel)="manageRowSelected($event)" 
+      (showSpinning)="  showSpinningClass($event)">
+    </app-pubblicazioni-list>
   </ng-template>
   <ng-template pTemplate>
-    <app-pubblicazione-detail *ngIf="showRightSide" [pubElement]="pubblicazioneElement" [albo]="albo" ></app-pubblicazione-detail>
+    <app-pubblicazione-detail *ngIf="showRightSide"
+     [pubElement]="pubblicazioneElement" 
+     [albo]="albo" 
+     (closeRightPanel)="manageRowSelected({showPanel: false, rowSelected: null})" >
+    </app-pubblicazione-detail>
   </ng-template>
 </p-splitter>

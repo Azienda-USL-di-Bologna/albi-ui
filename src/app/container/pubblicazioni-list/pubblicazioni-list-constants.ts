@@ -1,5 +1,6 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
 import { ColonnaBds } from "@bds/primeng-plugin";
+import { Registro } from "src/app/entities/TipoDocumento";
 
 
 
@@ -8,7 +9,7 @@ export const cols: ColonnaBds[] = [
     field: "oggetto",
     header: "Oggetto",
     filterField: "oggetto",
-    // sortField: "idAzienda.nome",
+    //sortField: "oggetto",
     style: {},
     headerClass: ["header-column", "oggetto-column"],
     filterClass: ["filter-column", "oggetto-column"],
@@ -21,14 +22,14 @@ export const cols: ColonnaBds[] = [
   {
     field: "datiPubblicazione",
     header: "Dati Pubblicazione",
-    filterField: "datiPubblicazione",
-    // sortField: "idAzienda.nome",
+    filterField: "numeroPubblicazione",
+    // sortField: ["numeroPubblicazione","annoPubblicazione"]
     style: {},
     headerClass: ["header-column", "dati-pubblicazione-column"],
     filterClass: ["filter-column", "dati-pubblicazione-column"],
     bodyClass: ["dati-pubblicazione-column"],
-    fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equalsIgnoreCase,
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },
@@ -65,6 +66,7 @@ export const cols: ColonnaBds[] = [
     header: "Anno pubblicazione",
     filterField: "annoPubblicazione",
     // sortField: ["annoProposta", "numeroProposta"],
+    sortField:"annoPubblicazione",
     style: {},
     headerClass: ["header-column", "anno-pubblicazione-column"],
     filterClass: ["filter-column", "anno-pubblicazione-column"],
@@ -92,7 +94,7 @@ export const cols: ColonnaBds[] = [
     field: "dataEsecutivita",
     header: "Data Esecutività",
     filterField: "dataEsecutivita",
-    // sortField: "tipiDocumentiList.dataEsecutivita",
+    sortField: "tipiDocumentiList.dataEsecutivita",
     style: {},
     headerClass: ["header-column", "data-esecutivita-column"],
     filterClass: ["filter-column", "data-esecutivita-column"],
@@ -105,22 +107,22 @@ export const cols: ColonnaBds[] = [
   {
     field: "datiRegistro",
     header: "Dati Registro",
-    filterField: "datiRegistrazio",
+    filterField: "tipiDocumentiList.numeroRegistro",
     // sortField: "datiRegistrazio",
     style: {},
     headerClass: ["header-column", "dati-registro-column"],
     filterClass: ["filter-column", "dati-registro-column"],
     bodyClass: ["dati-registro-column"],
-    fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.containsIgnoreCase,
+    fieldType: "number",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },
   {
     field: "dataAdozione",
     header: "Data Adozione",
-    filterField: "dataAdozione",
-    // sortField: "dataPubblicazione",
+    filterField: "tipiDocumentiList.dataAdozione",
+    sortField: "tipiDocumentiList.dataAdozione",
     style: {},
     headerClass: ["header-column", "data-adozione-column"],
     filterClass: ["filter-column", "data-adozione-column"],
@@ -161,14 +163,29 @@ export const cols: ColonnaBds[] = [
   {
     field: "registro",
     header: "Registro",
-    filterField: "registro",
+    filterField: "tipiDocumentiList.codiceRegistro",
+    sortField: "tipiDocumentiList.registro",
     // sortField: "stato",
     style: {},
     headerClass: ["header-column", "registro-column"],
     filterClass: ["filter-column", "registro-column"],
     bodyClass: ["registro-column"],
+    fieldType: "object",
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
+    field: "codiceProfiloCommittente",
+    header: "Codice",
+    filterField: "pubblicazioneCommittente.codiceProfiloCommittente",
+    //sortField: "stato",
+    style: {},
+    headerClass: ["header-column", "codiceProfiloCommittente-column"],
+    filterClass: ["filter-column", "codiceProfiloCommittente-column"],
+    bodyClass: ["codiceProfiloCommittente-column"],
     fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equals,
+    filterMatchMode: FILTER_TYPES.string.contains,
     useFilterMatchMode: true,
     default: true
   },
@@ -189,8 +206,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "numeroRegistro",
     header: "Numero registro",
-    filterField: "numeroRegistro",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.numeroRegistro",
+    sortField:"tipiDocumentiList.numeroRegistro",
     style: {},
     headerClass: ["header-column", "numero-registro-column"],
     filterClass: ["filter-column", "numero-registro-column"],
@@ -203,8 +220,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "annoRegistro",
     header: "Anno registro",
-    filterField: "annoRegistro",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.annoRegistro",
+    sortField: "tipiDocumentiList.annoRegistro",
     style: {},
     headerClass: ["header-column", "anno-registro-column"],
     filterClass: ["filter-column", "anno-registro-column"],
@@ -217,8 +234,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataRegistrazione",
     header: "Data registrazione",
-    filterField: "dataRegistrazione",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.dataRegistro",
+    sortField: "tipiDocumentiList.dataRegistro",
     style: {},
     headerClass: ["header-column", "data-registrazione-column"],
     filterClass: ["filter-column", "data-registrazione-column"],
@@ -231,7 +248,7 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataInizioPubblicazione",
     header: "Data pubblicazione",
-    filterField: "dataInizioPubblicazione",
+    filterField: "periodoPubblicazioneList.dataDal",
     sortField: "periodoPubblicazioneList.dataDal",
     style: {},
     headerClass: ["header-column", "data-pubblicazione-column"],
@@ -287,7 +304,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataFinePubblicazione",
     header: "Data fine pubblicazione",
-    filterField: "dataFinePubblicazione",
+    filterField: "periodoPubblicazioneList.dataAl",
+    sortField: "periodoPubblicazioneList.dataAl",
     style: {},
     headerClass: ["header-column", "data-fine-pubblicazione-column"],
     filterClass: ["filter-column", "data-fine-pubblicazione-column"],
@@ -323,8 +341,19 @@ export const profiloCommittenteFieldsCols: string[] = [
   "registro",
   "numeroRegistro",
   "annoRegistro",
-  // Data registrazione ?
-  // Data pubblicazione ?
+  "dataRegistrazione",
+  "dataInizioPubblicazione", 
+  "oggetto",
+  "articolazione",
+  "dataUltimaModifica"
+]
+export const profiloCommittenteFieldsEsitiCols: string[] = [
+  "registro",
+  "numeroRegistro",
+  "annoRegistro",
+  "dataRegistrazione",
+  "dataInizioPubblicazione",
+  "codiceProfiloCommittente", 
   "oggetto",
   "articolazione",
   "dataUltimaModifica"
@@ -344,10 +373,173 @@ export const registroAccessiFieldsCols: string[] = [
 ]
 
 
-/**Serviva per i tab */
-// export interface PubblicazioniListModeItem {
-//   label: string;
-//   title: string;
-//   routerLink: string[];
-//   queryParams: any;
-// }
+export const registroFields = [
+  { value: "", nome: "TUTTI"},
+  { value: [Registro.PG], nome: "Protocollo generale"},
+  { value: [Registro.DELI], nome: "Deliberazioni"},
+  { value: [Registro.DETE], nome: "Determinazioni"}
+]
+
+
+export const codiceProfiloCommittenteFields = [
+  { value: [""], nome: "TUTTI"},
+  { value: ["esito_di_procedura_soprasoglia_dete","esito_di_procedura_cumulativa_soprasoglia_dete"], nome: "Soprasoglia"},
+  { value: ["esito_di_procedura_sottosoglia_dete","esito_di_procedura_cumulativa_sottosoglia_dete"], nome: "Sottosoglia"},
+  { value: [
+    "esito_di_procedura_cumulativo",
+    "esito_di_procedura_40000_dete",
+    "esito_di_procedura_cumulativa_40000_dete",
+    "esito_di_procedura_procton"
+    ],
+     nome: "<40 mila euro"}
+]
+
+
+export const colsCSV: any[] = [
+  {
+   
+    field: (x)=>{
+      // var dom = new DOMParser().parseFromString(x.oggetto, 'text/html')
+      // return  dom.body.innerText.replace(/\n/g," ");
+      const tmp = document.createElement('DIV');
+      tmp.innerHTML = x.oggetto;
+      return (tmp.textContent || tmp.innerText || '').replace(/[\n,]/g," ");
+    },
+    header: "Oggetto",
+    fieldType: "string",
+    fieldId: "oggetto"
+  },
+  {
+    field: "datiPubblicazioneVisualizzazione",
+    header: "Dati Pubblicazione",
+    fieldType: "number",
+    fieldId: "datiPubblicazione"
+  },
+  {
+    field: "articolazione",
+    header: "Articolazione",
+    fieldType: "string",
+    fieldId: "articolazione"
+  },
+  {
+    field: "numeroPubblicazione",
+    header: "Numero pubblicazione",
+    fieldType: "number",
+    fieldId: "numeroPubblicazione"
+  },
+  {
+    field: "annoPubblicazione",
+    header: "Anno pubblicazione",
+    fieldType: "number",
+    fieldId: "annoPubblicazione"
+  },
+  {
+    field: (doc) => {
+      return doc.dataInserimento ? dateFormatter(doc.dataInserimento) : "";
+    },
+    header: "Data Inserimento",
+    fieldType:  "date",
+    fieldId: "dataInserimento"
+  },
+  {
+    field: (doc) => {
+      return doc.dataEsecutivitaVisualizzazione ? dateFormatter(doc.dataEsecutivitaVisualizzazione) : "";
+    },
+    header: "Data Esecutività",
+    fieldType: "date",
+    fieldId: "dataEsecutivita"
+  },
+  {
+    field: "datiRegistroVisualizzazione",
+    header: "Dati Registro",
+    fieldType: "number",
+    fieldId: "datiRegistro"
+  },
+  { 
+    field: (doc) => {
+      return doc.dataAdozioneVisualizzazione ? dateFormatter(doc.dataAdozioneVisualizzazione) : "";
+    },
+    header: "Data Adozione",
+    fieldType: "date",
+    fieldId: "dataAdozione"
+  },
+  {
+    field: "provvedimento.tipoProvvedimento",
+    header: "Tipo Provvedimento",
+    fieldType: "string",
+    fieldId: "tipoProvvedimento"
+  },
+  { 
+    field: (doc) => {
+      return doc.dataUltimaModifica ? dateFormatter(doc.dataUltimaModifica) : "";
+    },
+    header: "Data Ultima Modifica",
+    fieldType:  "date",
+    fieldId: "dataUltimaModifica"
+  },
+  {
+    field: "registroVisualizzazione",
+    header: "Registro", 
+    fieldType: "object",
+    fieldId: "registro"
+  },
+  {
+    field: "codiceProfiloCommittenteVisualizzazione",
+    header: "Codice",
+    fieldType: "string",
+    fieldId: "codiceProfiloCommittente"
+  },
+  {
+    field: "esecutivitaVisualizzazione",
+    header: "Esecutività", 
+    fieldType: "string", 
+    fieldId: "esecutivita"
+  },
+  {
+    field: "numeroRegistroVisualizzazione",
+    header: "Numero registro", 
+    fieldType: "string", 
+    fieldId: "numeroRegistro"
+  },
+  {
+    field: "annoRegistroVisualizzazione",
+    header: "Anno registro", 
+    fieldType: "string", 
+    fieldId: "annoRegistro"
+  },
+  { 
+    field: (doc) => {
+      return doc.dataRegistrazioneVisualizzazione ? dateFormatter(doc.dataRegistrazioneVisualizzazione) : "";
+    },
+    header: "Data registrazione", 
+    fieldType:  "date",
+    fieldId: "dataRegistrazione"
+  },
+  {
+    field: (doc) => {
+      return doc.dataInizioPubblicazioneVisualizzazione ? dateFormatter(doc.dataInizioPubblicazioneVisualizzazione) : "";
+    },
+    header: "Data pubblicazione", 
+    fieldType:  "date",
+    fieldId: "dataInizioPubblicazione"
+  },
+  {
+    field: "controinteressati",
+    header: "Controintestatari", 
+    fieldType: "number", 
+    fieldId: "controinteressati"
+  }, 
+  {
+    field: (doc) => {
+      return doc.dataFinePubblicazioneVisualizzazione ? dateFormatter(doc.dataFinePubblicazioneVisualizzazione) : "";
+    },
+    header: "Data fine pubblicazione", 
+    fieldType: "date",
+    fieldId: "dataFinePubblicazione" 
+  } 
+]
+
+function dateFormatter(date: Date) {
+  return date.getDate().toString().padStart(2, '0') + "/" + (date.getMonth() + 1).toString().padStart(2, '0') + "/" + date.getFullYear()
+}
+

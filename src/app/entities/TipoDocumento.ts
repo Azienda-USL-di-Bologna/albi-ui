@@ -27,11 +27,13 @@ export class TipoDocumento implements NextSdrEntity {
     };
 }
 
+
 export enum Registro {
-    PICO, 
-    DETE, 
-    DELI,
-    REGISTRO_ACCESSI
+    PG = "PG",
+  DETE = "DETE",
+  DELI = "DELI",
+  REGISTRO_ACCESSI = "REGISTRO_ACCESSI",
+  
 }
 export enum Documento {
     PROTOCOLLO_USCITA, 

@@ -1,13 +1,21 @@
 import { Pubblicazione } from "src/app/entities/Pubblicazione";
+import { codiceProfiloCommittenteFields } from "./pubblicazioni-list-constants";
 
 export class ExtendedPubblicazione extends Pubblicazione {
   private _datiPubblicazioneVisualizzazione: string;
   private _datiRegistroVisualizzazione: string;
   private _esecutivitaVisualizzazione: string;
+  private _registroVisualizzazione: string;
   private _dataEsecutivitaVisualizzazione: Date;
   private _dataFinePubblicazioneVisualizzazione: Date;
   private _dataInizioPubblicazioneVisualizzazione: Date;
   private _dataAdozioneVisualizzazione: Date;
+  private _dataRegistrazioneVisualizzazione: Date;
+  private _numeroRegistroVisualizzazione: string;
+  private _annoRegistroVisualizzazione: string;
+  private _codiceProfiloCommittenteVisualizzazione: string;
+  
+  
 
   constructor() { super(); }
 
@@ -56,6 +64,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataEsecutivitaVisualizzazione(dataEsecutivitaVisualizzazione: Date) {
+    this._dataEsecutivitaVisualizzazione = null;
     if (this.tipiDocumentiList) {
       this._dataEsecutivitaVisualizzazione = this.tipiDocumentiList[0].dataEsecutivita;
     }
@@ -66,7 +75,8 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataInizioPubblicazioneVisualizzazione(dataInizioPubblicazioneVisualizzazione: Date) {
-    if (this.periodoPubblicazioneList) {
+    this._dataInizioPubblicazioneVisualizzazione= null;
+    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
       this._dataInizioPubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataDal;
     }
   }
@@ -76,7 +86,8 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataFinePubblicazioneVisualizzazione(dataFinePubblicazioneVisualizzazione: Date) {
-    if (this.periodoPubblicazioneList) {
+    this._dataFinePubblicazioneVisualizzazione= null;
+    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
       this._dataFinePubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataAl;
     }
   }
@@ -86,11 +97,75 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataAdozioneVisualizzazione(dataAdozioneVisualizzazione: Date) {
+    this._dataAdozioneVisualizzazione = null;
     if (this.tipiDocumentiList) {
       this._dataAdozioneVisualizzazione = this.tipiDocumentiList[0].dataAdozione;
     }
   }
 
+  public get registroVisualizzazione(): string {
+    return this._registroVisualizzazione;
+  }
+
+  public set registroVisualizzazione(registroVisualizzazione: string) {
+    this._registroVisualizzazione = "";
+    if (this.tipiDocumentiList) {
+      this._registroVisualizzazione = this.tipiDocumentiList[0].registro.toString();
+    }
+  }
+
+  public get numeroRegistroVisualizzazione(): string {
+    return this._numeroRegistroVisualizzazione;
+  }
+
+  public set numeroRegistroVisualizzazione(numeroRegistroVisualizzazione: string) {
+    if (this.tipiDocumentiList) {
+      const pad: string = "0000000";
+      this._numeroRegistroVisualizzazione = pad.substring(0, pad.length - this.tipiDocumentiList[0].numeroRegistro.toString().length) + this.tipiDocumentiList[0].numeroRegistro;
+    }
+  }
+
+  public get annoRegistroVisualizzazione(): string {
+    return this._annoRegistroVisualizzazione;
+  }
+
+  public set annoRegistroVisualizzazione(annoRegistroVisualizzazione: string) {
+    this._annoRegistroVisualizzazione="";
+    if (this.tipiDocumentiList) {
+      this._annoRegistroVisualizzazione = this.tipiDocumentiList[0].annoRegistro.toString();
+    }
+  }
+
+  public get dataRegistrazioneVisualizzazione(): Date {
+    return this._dataRegistrazioneVisualizzazione;
+  }
+
+  public set dataRegistrazioneVisualizzazione(dataRegistrazioneVisualizzazione: Date) {
+    this._dataRegistrazioneVisualizzazione=null;
+    if (this.tipiDocumentiList) {
+      this._dataRegistrazioneVisualizzazione = this.tipiDocumentiList[0].dataRegistro;
+    }
+  }
+
+  
+  public get codiceProfiloCommittenteVisualizzazione(): string {
+    return this._codiceProfiloCommittenteVisualizzazione;
+  }
+
+  public set codiceProfiloCommittenteVisualizzazione(codiceProfiloCommittenteVisualizzazione: string) {
+    if (this.pubblicazioneCommittente) {
+      codiceProfiloCommittenteFields.forEach(element => {
+        element.value
+        element.value.forEach(x =>{          
+          if(x===this.pubblicazioneCommittente.codiceProfiloCommittente){
+             this._codiceProfiloCommittenteVisualizzazione=element.nome;
+          }
+        })
+          
+      });
+      
+    }
+  }
 
 
 }
