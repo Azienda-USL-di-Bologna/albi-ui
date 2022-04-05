@@ -1,6 +1,8 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
 import { ColonnaBds } from "@bds/primeng-plugin";
 import { Registro } from "src/app/entities/TipoDocumento";
+import { CodiceName, CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommittente";
+import { Utils } from "src/app/utilities/utils";
 
 
 
@@ -176,20 +178,6 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
-    field: "codiceProfiloCommittente",
-    header: "Codice",
-    filterField: "pubblicazioneCommittente.codiceProfiloCommittente",
-    //sortField: "stato",
-    style: {},
-    headerClass: ["header-column", "codiceProfiloCommittente-column"],
-    filterClass: ["filter-column", "codiceProfiloCommittente-column"],
-    bodyClass: ["codiceProfiloCommittente-column"],
-    fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.contains,
-    useFilterMatchMode: true,
-    default: true
-  },
-  {
     field: "esecutivita",
     header: "Esecutività",
     filterField: "esecutivita",
@@ -347,17 +335,6 @@ export const profiloCommittenteFieldsCols: string[] = [
   "articolazione",
   "dataUltimaModifica"
 ]
-export const profiloCommittenteFieldsEsitiCols: string[] = [
-  "registro",
-  "numeroRegistro",
-  "annoRegistro",
-  "dataRegistrazione",
-  "dataInizioPubblicazione",
-  "codiceProfiloCommittente", 
-  "oggetto",
-  "articolazione",
-  "dataUltimaModifica"
-]
 export const registroAccessiFieldsCols: string[] = [
   // Id pubblicazione ?
   "tipoProvvedimento",
@@ -370,28 +347,6 @@ export const registroAccessiFieldsCols: string[] = [
   // Provvedimento finale
   // Del
   "motivazione"
-]
-
-
-export const registroFields = [
-  { value: "", nome: "TUTTI"},
-  { value: [Registro.PG], nome: "Protocollo generale"},
-  { value: [Registro.DELI], nome: "Deliberazioni"},
-  { value: [Registro.DETE], nome: "Determinazioni"}
-]
-
-
-export const codiceProfiloCommittenteFields = [
-  { value: [""], nome: "TUTTI"},
-  { value: ["esito_di_procedura_soprasoglia_dete","esito_di_procedura_cumulativa_soprasoglia_dete"], nome: "Soprasoglia"},
-  { value: ["esito_di_procedura_sottosoglia_dete","esito_di_procedura_cumulativa_sottosoglia_dete"], nome: "Sottosoglia"},
-  { value: [
-    "esito_di_procedura_cumulativo",
-    "esito_di_procedura_40000_dete",
-    "esito_di_procedura_cumulativa_40000_dete",
-    "esito_di_procedura_procton"
-    ],
-     nome: "<40 mila euro"}
 ]
 
 
@@ -435,7 +390,7 @@ export const colsCSV: any[] = [
   },
   {
     field: (doc) => {
-      return doc.dataInserimento ? dateFormatter(doc.dataInserimento) : "";
+      return doc.dataInserimento ? Utils.dateFormatter(doc.dataInserimento) : "";
     },
     header: "Data Inserimento",
     fieldType:  "date",
@@ -443,7 +398,7 @@ export const colsCSV: any[] = [
   },
   {
     field: (doc) => {
-      return doc.dataEsecutivitaVisualizzazione ? dateFormatter(doc.dataEsecutivitaVisualizzazione) : "";
+      return doc.dataEsecutivitaVisualizzazione ? Utils.dateFormatter(doc.dataEsecutivitaVisualizzazione) : "";
     },
     header: "Data Esecutività",
     fieldType: "date",
@@ -457,7 +412,7 @@ export const colsCSV: any[] = [
   },
   { 
     field: (doc) => {
-      return doc.dataAdozioneVisualizzazione ? dateFormatter(doc.dataAdozioneVisualizzazione) : "";
+      return doc.dataAdozioneVisualizzazione ? Utils.dateFormatter(doc.dataAdozioneVisualizzazione) : "";
     },
     header: "Data Adozione",
     fieldType: "date",
@@ -471,7 +426,7 @@ export const colsCSV: any[] = [
   },
   { 
     field: (doc) => {
-      return doc.dataUltimaModifica ? dateFormatter(doc.dataUltimaModifica) : "";
+      return doc.dataUltimaModifica ? Utils.dateFormatter(doc.dataUltimaModifica) : "";
     },
     header: "Data Ultima Modifica",
     fieldType:  "date",
@@ -482,12 +437,6 @@ export const colsCSV: any[] = [
     header: "Registro", 
     fieldType: "object",
     fieldId: "registro"
-  },
-  {
-    field: "codiceProfiloCommittenteVisualizzazione",
-    header: "Codice",
-    fieldType: "string",
-    fieldId: "codiceProfiloCommittente"
   },
   {
     field: "esecutivitaVisualizzazione",
@@ -509,7 +458,7 @@ export const colsCSV: any[] = [
   },
   { 
     field: (doc) => {
-      return doc.dataRegistrazioneVisualizzazione ? dateFormatter(doc.dataRegistrazioneVisualizzazione) : "";
+      return doc.dataRegistrazioneVisualizzazione ? Utils.dateFormatter(doc.dataRegistrazioneVisualizzazione) : "";
     },
     header: "Data registrazione", 
     fieldType:  "date",
@@ -517,7 +466,7 @@ export const colsCSV: any[] = [
   },
   {
     field: (doc) => {
-      return doc.dataInizioPubblicazioneVisualizzazione ? dateFormatter(doc.dataInizioPubblicazioneVisualizzazione) : "";
+      return doc.dataInizioPubblicazioneVisualizzazione ? Utils.dateFormatter(doc.dataInizioPubblicazioneVisualizzazione) : "";
     },
     header: "Data pubblicazione", 
     fieldType:  "date",
@@ -531,7 +480,7 @@ export const colsCSV: any[] = [
   }, 
   {
     field: (doc) => {
-      return doc.dataFinePubblicazioneVisualizzazione ? dateFormatter(doc.dataFinePubblicazioneVisualizzazione) : "";
+      return doc.dataFinePubblicazioneVisualizzazione ? Utils.dateFormatter(doc.dataFinePubblicazioneVisualizzazione) : "";
     },
     header: "Data fine pubblicazione", 
     fieldType: "date",
@@ -539,7 +488,39 @@ export const colsCSV: any[] = [
   } 
 ]
 
-function dateFormatter(date: Date) {
-  return date.getDate().toString().padStart(2, '0') + "/" + (date.getMonth() + 1).toString().padStart(2, '0') + "/" + date.getFullYear()
-}
+export const registroFields = [
+  { value: "", nome: "TUTTI"},
+  { value: [Registro.PG], nome: "Protocollo generale"},
+  { value: [Registro.DELI], nome: "Deliberazioni"},
+  { value: [Registro.DETE], nome: "Determinazioni"}
+]
+
+
+
+export const codiceEsitiFields = [
+  { 
+    value: [ 
+      CodiceProfiloCommittente.Esito_di_procedura_soprasoglia_dete,
+      CodiceProfiloCommittente.Esito_di_procedura_cumulativa_soprasoglia_dete,
+    ],
+    nome: CodiceName.Soprasoglia
+  },
+  { 
+    value: [
+      CodiceProfiloCommittente.Esito_di_procedura_sottosoglia_dete,
+      CodiceProfiloCommittente.Esito_di_procedura_cumulativa_sottosoglia_dete
+    ],
+    nome: CodiceName.Sottosoglia
+  },
+  { 
+    value: [
+    CodiceProfiloCommittente.Esito_di_procedura_cumulativo,
+    CodiceProfiloCommittente.Esito_di_procedura_40000_dete,
+    CodiceProfiloCommittente.Esito_di_procedura_cumulativa_40000_dete,
+    CodiceProfiloCommittente.Esito_di_procedura_procton
+    ],
+     nome: CodiceName.MilaEuro
+  }
+]
+
 

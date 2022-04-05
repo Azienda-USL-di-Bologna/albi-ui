@@ -1,3 +1,11 @@
+<div class="generic-caption-table-row">
+  <div class="left-content">
+    <div class="p-d-flex"> 
+      <!-- ELENCO TAB -->
+     
+    </div>
+  </div>
+ </div>
 <p-table #dt 
   ariaLabel="Tabella pubblicazioni" 
   [value]="pubblicazioni" 
@@ -26,13 +34,23 @@
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
   (onRowUnselect)="onRowSelected(false,$event.data)"
-  [exportFilename]="exportCsvName">
-  <!-- la caption non è necessaria -->
-  <!-- <ng-template pTemplate="caption">
+  [exportFilename]="exportCsvName"> 
+
+  
+  <!-- Caption for Esiti only -->
+  <ng-template pTemplate="caption" *ngIf="showCaption">
     <div class="caption-row">
       <div class="left-content">
         <div class="p-d-flex">
-          <span class="p-input-icon-left p-ml-auto">
+          <p-selectButton 
+            class="tabs"
+            [options]="selectCodiceEsitiItems" 
+            [(ngModel)]="selectedCodiceEsiti"  
+            optionLabel="nome"
+            (onOptionClick)="myDatatableReset(); onSelectButtonItemSelection($event);" 
+          >
+          </p-selectButton>
+          <!-- <span class="p-input-icon-left p-ml-auto">
             <i class="pi pi-search"></i>
             <input #inputGobalFilter pInputText 
               type="text" 
@@ -55,29 +73,11 @@
             aria-label="Svuota i filtri"
             (click)="clear()"
             >
-          </button>
+          </button> -->
         </div>
       </div>
-      <div class="right-content">
-        <p-multiSelect 
-          [options]="cols" 
-          [(ngModel)]="selectedColumns" 
-          optionLabel="header" 
-          optionDisabled="selectionDisabled"
-          [showHeader]="false"
-          selectedItemsLabel="{0} colonne selezionate"
-          [style]="{minWidth: '250px', maxWidth: '250px'}" 
-          placeholder="Scegli le colonne da visualizzare"
-          aria-label="Scegli le colonne da visualizzare">
-          <ng-template let-column pTemplate="item"  >
-            <div class="column-item">
-              <span >{{column.header}}</span>
-            </div>
-          </ng-template>
-        </p-multiSelect> 
-      </div>
     </div>
-  </ng-template> -->
+  </ng-template>
  --------------------------------
 
   <!-- HEADER & ORDINAMENTO -->
@@ -446,35 +446,15 @@
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-dropdown #dropdownRegistro             
               [options]="registroFiltrabili" 
-              [ngModel]="value"              
+              [(ngModel)]="selectedRegistro"         
               optionValue="value"
               optionLabel="nome"
               (onChange)="filter($event.value)" 
-              appendTo="body"
-             >
+              appendTo="body">
             </p-dropdown>
           </ng-template>
         </p-columnFilter>
-      </div> 
-      <div *ngSwitchCase="'codiceProfiloCommittente'" class="search-wrapper">
-        <p-columnFilter #colfilterCodice
-          [field]="col.filterField" 
-          matchMode="in"
-          [showMenu]="false"
-          [showClearButton]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-dropdown #dropdownCodice            
-              [options]="codiceProfiloCommittenteFiltrabili" 
-              [ngModel]="value" 
-              (onChange)="filter($event.value)" 
-              optionValue="value"
-              optionLabel="nome"
-              appendTo="body"
-             >
-            </p-dropdown>
-          </ng-template>
-        </p-columnFilter>
-      </div> 
+      </div>  
       <div *ngSwitchCase="'numeroRegistro'" class="search-wrapper">
         <p-columnFilter #colfilterNumeroRegistro
           type="numeric"

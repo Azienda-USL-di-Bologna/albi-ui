@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceProfiloCommittenteFields, cols, colsCSV, profiloCommittenteFieldsCols, profiloCommittenteFieldsEsitiCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
@@ -17,6 +17,7 @@ import { Calendar } from 'primeng/calendar';
 import { Esecutivita } from 'src/app/entities/TipoDocumento';
 import { AutoComplete } from 'primeng/autocomplete';
 import { ElementRef } from '@angular/core'; 
+import { element } from 'protractor';
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -38,9 +39,12 @@ export class PubblicazioniListComponent implements OnInit {
   public filtriPuliti: boolean = true;
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
-  public registroFiltrabili: any[];
-  public codiceProfiloCommittenteFiltrabili: any[];
+  public registroFiltrabili = registroFields;
+  public selectedRegistro: any = registroFields[0];
+  public selectCodiceEsitiItems = codiceEsitiFields;
+  public selectedCodiceEsiti= this.selectCodiceEsitiItems[0];
   public exportCsvInProgress: boolean = false;
+  public showCaption: boolean = false;
   public exportCsvName: string;
  
   
@@ -61,7 +65,7 @@ export class PubblicazioniListComponent implements OnInit {
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;       
   @ViewChild("dt") public dataTable: Table;
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
-  @ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
+  //@ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
 
   constructor(private pubblicazioniListService: PubblicazioniListService,
     private messageService: MessageService,
@@ -180,8 +184,6 @@ export class PubblicazioniListComponent implements OnInit {
       pubblicazione.registroVisualizzazione=null;
       pubblicazione.annoRegistroVisualizzazione=null;
       pubblicazione.numeroRegistroVisualizzazione=null;
-      pubblicazione.codiceProfiloCommittenteVisualizzazione=null;
-      
 
     });
     return extendedPubblicazione;
@@ -251,7 +253,7 @@ export class PubblicazioniListComponent implements OnInit {
  * @param table
  */
     public clear(): void {
-    this.inputGobalFilter.nativeElement.value = "";
+    //this.inputGobalFilter.nativeElement.value = "";
     if (this.autocompleteEsecutivita) this.autocompleteEsecutivita.writeValue(null);
 
     this.myDatatableReset();
@@ -262,7 +264,6 @@ export class PubblicazioniListComponent implements OnInit {
  * Quindi il reset me lo faccio io a mano.
  */
   public myDatatableReset() {
-    this.filtriPuliti = true;
     for (const key in this.dataTable.filters) {
       (this.dataTable.filters as any)[key]["value"] = null;
     }
@@ -278,10 +279,7 @@ export class PubblicazioniListComponent implements OnInit {
   *
   */
   private loadConfigurationAndSetItUp(): void {
-    if(this.albo.specifica){ 
-      this.exportCsvName=this.albo.tipo.replace(/\n/g," ") + " " +this.albo.specifica;    
-    }
-    else this.exportCsvName=this.albo.tipo.replace(/\n/g," "); 
+    this.nomeOfCsvFile();
     let colsToUse;  
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
@@ -294,16 +292,12 @@ export class PubblicazioniListComponent implements OnInit {
         this.initialSortField = "dataInserimento";
         this.projectionToUse = "PubblicazioneWithAllegatiListAndProvvedimentoAndTipiDocumentiList";
         break;
-      case TipiTabellaAlbi.PROFILO_COMMITTENTE:
-        this.registroFiltrabili = registroFields;        
+      case TipiTabellaAlbi.PROFILO_COMMITTENTE:    
         this.initialSortField = "periodoPubblicazioneList.dataDal"; 
-         if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
-          this.codiceProfiloCommittenteFiltrabili = codiceProfiloCommittenteFields;
-          this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
-          colsToUse = profiloCommittenteFieldsEsitiCols;
-        }else{
-          this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
-          colsToUse = profiloCommittenteFieldsCols;
+        this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
+        colsToUse = profiloCommittenteFieldsCols;
+        if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
+          this.showCaption=true;
         }
         break;
       case TipiTabellaAlbi.REGISTRO_ACCESSI:
@@ -337,6 +331,11 @@ export class PubblicazioniListComponent implements OnInit {
       filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.string.equals, this.albo.specifica));      
       //filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
     }
+    if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
+      this.selectedCodiceEsiti.value.forEach(element => {
+        filterAndSort.addFilter(new FilterDefinition("pubblicazioneCommittente.codiceProfiloCommittente", FILTER_TYPES.string.contains,element));   
+      })      
+    }
 
     return filterAndSort;
   }
@@ -354,10 +353,12 @@ export class PubblicazioniListComponent implements OnInit {
     }
   }
 
+  //method when detail pubblicazione is closed from X
   clearSelectedRow(): void {
     this.selectedPubblicazione = null;
   }
 
+  //method to download the csv file
   public exportCSV2() {
     this.showSpinning.emit({showSpinning: true})
     this.exportCsvInProgress = true;
@@ -395,5 +396,19 @@ export class PubblicazioniListComponent implements OnInit {
           this.exportCsvInProgress = false;
         }
       );
+  }
+
+  //method to get the name of csv doc which is downloaded
+  public nomeOfCsvFile() {
+    if(this.albo.specifica){ 
+      this.exportCsvName=this.albo.tipo.replace(/\n/g," ") + " " +this.albo.specifica;    
+    }
+    else this.exportCsvName=this.albo.tipo.replace(/\n/g," "); 
+  }
+
+  //method to change bettwen different tabs of profilo-committente esiti
+  public onSelectButtonItemSelection(event: any): void {
+    this.selectedCodiceEsiti = event.option
+    this.loadData();
   }
 }
