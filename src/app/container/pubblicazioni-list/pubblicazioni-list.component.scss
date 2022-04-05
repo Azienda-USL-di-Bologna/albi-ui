@@ -73,6 +73,54 @@
       
   //   }
   // }
+  
+    /* CAPTION */
+  .caption-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    .left-content {
+      height: 33px;
+      .tabs { 
+        .p-selectbutton {
+          flex-wrap: nowrap;
+          .p-button {
+            border: 1px solid #9da3a9 !important;;
+            color: #333333;
+            background-color: #f4f4f4 !important;
+            &:hover {
+              color: #333333;
+              background-color: #048d4f9c !important;
+              border-color: #048d4f9c !important;
+            }
+          }
+          .p-highlight {
+            color: white;
+            background-color: #40845a !important;
+          }
+        }
+      }
+      .p-d-flex {
+        display: flex;
+      }
+      @media screen and (max-width: 1280px) {
+        font-size: 10pt;
+       .p-buttonselect {
+          font-size: 10pt;
+          .p-selectbutton {
+            display: flex;
+            font-size: small;
+            flex-wrap: nowrap;
+            align-self: center;
+            font-size: 10pt;
+          }
+        }
+      }
+    }
+  }
+
+
   .p-datatable-thead {
     overflow: initial !important;
     /* HEADER */
@@ -249,8 +297,7 @@
     max-width: 150px;
   }
 
-  .registro-column,
-  .codiceProfiloCommittente-column,
+  .registro-column, 
   .numero-registro-column,
   .anno-registro-column{
     min-width: 110px;
@@ -334,6 +381,10 @@ and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
   &:hover {
     color: transparent;
   }
+}
+
+::ng-deep .p-datatable-header {
+  padding: 0px 10px !important;
 }
 
 
