@@ -1,4 +1,3 @@
- 
 <div class="esiti-caption-row" *ngIf="showEsitiCaption"> 
   <p-selectButton 
     class="tabs"
@@ -10,35 +9,33 @@
   </p-selectButton>
 </div> 
 <p-table #dt 
-  ariaLabel="Tabella pubblicazioni" 
-  [value]="pubblicazioni" 
+  ariaLabel="Tabella pubblicazioni"   
+  styleClass="p-table-albi-pubblicazioni-list"
   dataKey="id" 
+  [value]="pubblicazioni" 
   [columns]="cols"
   [sortField]="initialSortField"
   [sortOrder]="-1"
   [defaultSortOrder]="-1"
   [reorderableColumns]="false"
   [rows]="rowsNumber" 
-  scrollHeight="100%"
-  scrollDirection="both"
+  scrollHeight="flex"
   [scrollable]="true" 
   [virtualScroll]="true" 
   [virtualScrollDelay]="150"
   [virtualRowHeight]="85" 
   [lazy]="true" 
-  [lazyLoadOnInit]="false" 
+  [lazyLoadOnInit]="true" 
   [totalRecords]="totalRecords"
   (onLazyLoad)="onLazyLoad($event)" 
   [loading]="loading" 
-  styleClass="p-table-albi-pubblicazioni-list"
   [ngClass]="{'table-zero-rows': totalRecords === 0}"
-  tableStyleClass="pubblicazionilist-table-body"
+  tableStyleClass="pubblicazionilist-table-body"  
   selectionMode="single"
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
   (onRowUnselect)="onRowSelected(false,$event.data)"
   [exportFilename]="exportCsvName"> 
-
  
  --------------------------------
 

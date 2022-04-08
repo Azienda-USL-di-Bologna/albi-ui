@@ -1,61 +1,60 @@
 :host {
-    height: 100%;
-  }
+  height: 100% !important; 
+}
 ::ng-deep .p-table-albi-pubblicazioni-list {
-  .p-datatable-thead {
-    overflow: initial !important;
-    /* HEADER */
-    .header-row {
-      height: 41px;
-      .header-column {
-        padding: 2px 13px;
-        .header-box {
-          display: flex;
-          justify-content: space-between;
-          color: black;
-          &:hover {
-            color:#048d4f9c;
-          }
-        }
-        
-      }
-    }
-    /* FILTER */
-    .filter-row {
-      @media screen and (max-width: 1280px) {
-        font-size: 11pt;
-      }
-      .filter-column {
-        font-size: 12px;
-        padding: 1px;
-        border: transparent;
-        
-        .p-inputnumber-buttons-stacked .p-inputnumber-input {
-          border-radius: 3px;
-        }
-        .p-inputnumber-button-group {
-          display: none;
-        }
-        .p-dropdown-label, 
-        .p-multiselect-label,
-        p-calendar .p-inputtext {
-          font-size: 12px;
-          text-align: center;
-        }
-        .p-inputtext {
-          font-size: 12px;
-        }
-        .p-calendar {
-          input {
-            font-size: 12px;
-            text-align: center;
-          }
+.pubblicazionilist-table-body {
+  overflow: initial !important;
+  /* HEADER */
+  .header-row {
+    height: 41px;
+    .header-column {
+      padding: 2px 13px;
+      .header-box {
+        display: flex;
+        justify-content: space-between;
+        color: black;
+        &:hover {
+          color:#048d4f9c;
         }
       }
+      
     }
   }
 
-  
+  /* FILTER */
+  .filter-row {
+    @media screen and (max-width: 1280px) {
+      font-size: 11pt;
+    }
+    .filter-column {
+      padding: 1px;
+      border: transparent;
+      div:first-child {
+        width: 100%;
+      }
+      .p-inputnumber-buttons-stacked .p-inputnumber-input {
+        border-radius: 3px;
+      }
+      .p-inputnumber-button-group {
+        display: none;
+      }
+      .p-dropdown-label, 
+      .p-multiselect-label,
+      p-calendar .p-inputtext {
+        font-size: 12px;
+        text-align: center;
+      }
+      .p-inputtext {
+        font-size: 12px;
+      }
+      .p-calendar {
+        input {
+          font-size: 12px;
+          text-align: center;
+        }
+      }
+    }
+  }  
   .search-wrapper {
     display: flex;
     width: 100%;
@@ -76,8 +75,7 @@
           text-align: center;
         }
       }
-    }
-    
+    }      
     .close-icon {
       align-self: center;
       font-size: 15px;
@@ -89,220 +87,190 @@
       cursor: pointer;
     }
   }
-  
 
   /* BODY */
-  .pubblicazionilist-table-body {
+  .p-datatable-tbody > tr > td {
     height: 100%;
-    width: 100%;
-    table-layout: unset;
-    overflow-x: scroll;
-    .p-datatable-tbody > tr > td {
-      height: 100%;
-      padding: 0;
+    padding: 0;
+    div {
+      height: 85px;
+      padding: 9px 13px;
+    }
+    &:not(.scrollable-column) {
       div {
-        height: 85px;
-        padding: 9px 13px;
+        display: flex;
+        align-items: center;
+        margin: auto;
       }
-      &:not(.scrollable-column) {
-        div {
-          display: flex;
-          align-items: center;
-          margin: auto;
+    }
+    &.scrollable-column {
+      div {
+        overflow: hidden;
+        word-wrap: break-word;
+        word-break: break-word;
+        &:hover {
+          overflow-y: scroll;
+          overflow-y: overlay;
         }
       }
-      &.scrollable-column {
-        div {
-          overflow: hidden;
-          word-wrap: break-word;
-          word-break: break-word;
-          &:hover {
-            overflow-y: scroll;
-            overflow-y: overlay;
-          }
-        }
-      } 
-      &.data-creazione-column,
-      &.data-registrazione-column {
-        div {
-          justify-content: center;
-        }
+    } 
+    &.data-creazione-column,
+    &.data-registrazione-column {
+      div {
+        justify-content: center;
       }
     }
   }
+}
 
-  .cdk-virtual-scroll-viewport {
-    overflow: scroll !important; // Questo lo prende firefox
-    overflow: overlay !important; // Questo lo prende chrome
-  }
+.cdk-virtual-scroll-viewport {
+  overflow: scroll !important; // Questo lo prende firefox
+  overflow: overlay !important; // Questo lo prende chrome
+}
 
-  /* HEADER, FILTER E BODY */
-  .row-height {
-    height: 90px;
-    max-height: 90px;
-    font-size: 13px;
-  }
+/* HEADER, FILTER E BODY */
+.row-height {
+  height: 90px;
+  max-height: 90px;
+  font-size: 13px;
+}
 
-  .articolazione-column {
-    max-width: 220px;
-    min-width: 220px;
-    cursor: pointer;
-    
-    .articolazione-content {
-      align-items: normal !important;
-      overflow-y: auto;
-      width: 100%;
-    }
+.articolazione-column {
+  max-width: 220px;
+  min-width: 220px;
+  cursor: pointer;    
+  .articolazione-content {
+    align-items: normal !important;
+    overflow-y: auto;
+    width: 100%;
   }
-  
-  .tipo-provvedimento-column {
-    min-width: 210px;
-    max-width: 210px;
-  }
+}
 
-  .esecutivita-column,
-  .dati-pubblicazione-column,
-  .dati-registro-column{
-    min-width: 130px;
-    max-width: 130px;
-  }
-  
-  .data-registrazione-column, 
-  .data-inserimento-column,
-  .data-adozione-column,
-  .data-esecutivita-column,
-  .data-pubblicazione-column,  
-  .data-ultima-modifica-column,
-  .data-fine-pubblicazione-column  {
-    min-width: 150px;
-    max-width: 150px;
-  }
+.tipo-provvedimento-column {
+  min-width: 210px;
+  max-width: 210px;
+}
 
-  .registro-column, 
-  .numero-registro-column,
-  .anno-registro-column{
-    min-width: 110px;
-    max-width: 110px;
+.esecutivita-column,
+.dati-pubblicazione-column,
+.dati-registro-column{
+  min-width: 130px;
+  max-width: 130px;
+}
 
-  }
+.data-registrazione-column, 
+.data-inserimento-column,
+.data-adozione-column,
+.data-esecutivita-column,
+.data-pubblicazione-column,  
+.data-ultima-modifica-column,
+.data-fine-pubblicazione-column  {
+  min-width: 150px;
+  max-width: 150px;
+}
 
-  .oggetto-column {
-    // max-width: 350px;
-    min-width: 350px;
-    // max-width: 800px;
-    font-weight: 600;
-    flex: 1 1 0 !important;
-    .oggetto-content {
-      align-items: normal !important;
-      overflow-y: auto;
-      width: 100%;
-    }
+.registro-column, 
+.numero-registro-column,
+.anno-registro-column{
+  min-width: 110px;
+  max-width: 110px;
+
+}
+
+.oggetto-column {
+  // max-width: 350px;
+  min-width: 350px;
+  // max-width: 800px;
+  font-weight: 600;
+  flex: 1 1 0 !important;
+  .oggetto-content {
+    align-items: normal !important;
+    overflow-y: auto;
+    width: 100%;
   }
+}
 
 
 
 }
 
 ::ng-deep .esiti-caption-row {
-  display: flex; 
-  width: 100%;
-  height: 33px;
-  padding: 0px 10px;
-  background-color: #f4f4f4 !important;
-  .tabs { 
-    .p-selectbutton {
-      flex-wrap: nowrap;
-      .p-button {
-        border: 1px solid #9da3a9 !important;;
+display: flex; 
+width: 100%;
+height: 33px;
+padding: 0px 10px;
+background-color: #f4f4f4 !important;
+.tabs { 
+  .p-selectbutton {
+    flex-wrap: nowrap;
+    .p-button {
+      border: 1px solid #9da3a9 !important;;
+      color: #333333;
+      background-color: #f4f4f4 !important;
+      &:hover {
         color: #333333;
-        background-color: #f4f4f4 !important;
-        &:hover {
-          color: #333333;
-          background-color: #048d4f9c !important;
-          border-color: #048d4f9c !important;
-        }
-      }
-      .p-highlight {
-        color: white;
-        background-color: #40845a !important;
-      
+        background-color: #048d4f9c !important;
+        border-color: #048d4f9c !important;
       }
     }
-    @media screen and (max-width: 1280px) {
+    .p-highlight {
+      color: white;
+      background-color: #40845a !important;
+    
+    }
+  }
+  @media screen and (max-width: 1280px) {
+    font-size: 10pt;
+   .p-buttonselect {
       font-size: 10pt;
-     .p-buttonselect {
+      .p-selectbutton {
+        display: flex;
+        font-size: small;
+        flex-wrap: nowrap;
+        align-self: center;
         font-size: 10pt;
-        .p-selectbutton {
-          display: flex;
-          font-size: small;
-          flex-wrap: nowrap;
-          align-self: center;
-          font-size: 10pt;
-        }
       }
     }
   }
 }
+}
 
-  
+
 ::ng-deep .table-zero-rows {
-  .p-datatable-scrollable-header {
-    overflow: scroll !important;
-  }
+.p-datatable-scrollable-header {
+  overflow: scroll !important;
+}
 }
 
-::ng-deep .p-datatable .p-sortable-column.p-highlight{
-  background-color: #f4f4f4 !important;
-  color: black;
-  .p-sortable-column-icon {
-    color: black;
-    &:hover {
-    color:#048d4f9c;
-    }
-  } 
-  &:hover {
-    color:#048d4f9c;
-  }
-} 
 
-@supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
-and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
-  .scrollbar-overlay-placeholder-column { 
-    padding: 5px !important;
-    border: none !important;
-  } 
-}
-  
-  /* EFFETTO CARICAMENTO RIGHE */
+
+// @supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
+// and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
+//   .scrollbar-overlay-placeholder-column { 
+//     padding: 5px !important;
+//     border: none !important;
+//   } 
+// }
+
+/* EFFETTO CARICAMENTO RIGHE */
 .loading-cell {
-  padding: 0.571rem 0.857rem !important;
-  .loading-text {
-    display: block;
-    background-color: #f1f1f1;
-    min-height: 19px;
-    animation: pulse 1s infinite ease-in-out;
-    text-indent: -99999px;
-    overflow: hidden;
-  }
+padding: 0.571rem 0.857rem !important;
+.loading-text {
+  display: block;
+  background-color: #f1f1f1;
+  min-height: 19px;
+  animation: pulse 1s infinite ease-in-out;
+  text-indent: -99999px;
+  overflow: hidden;
 }
-  
-  
+}
+
+
 .calendar-filter-footer-button-container {
-  display: flex;
-  justify-content: space-around;
-  // background-color: rgba(93, 190, 90, 0.562) !important;
+display: flex;
+justify-content: space-around;
+// background-color: rgba(93, 190, 90, 0.562) !important;
 
 }
 
-
-
-::ng-deep .p-column-filter-clear-button {
-  color: transparent;
-  &:before {
-    color: transparent;
-  }
-  &:hover {
-    color: transparent;
-  }
-}
 
