@@ -44,7 +44,7 @@ export class PubblicazioniListComponent implements OnInit {
   public selectCodiceEsitiItems = codiceEsitiFields;
   public selectedCodiceEsiti= this.selectCodiceEsitiItems[0];
   public exportCsvInProgress: boolean = false;
-  public showCaption: boolean = false;
+  public showEsitiCaption: boolean = false;
   public exportCsvName: string;
  
   
@@ -297,7 +297,7 @@ export class PubblicazioniListComponent implements OnInit {
         this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
         colsToUse = profiloCommittenteFieldsCols;
         if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
-          this.showCaption=true;
+          this.showEsitiCaption=true;
         }
         break;
       case TipiTabellaAlbi.REGISTRO_ACCESSI:

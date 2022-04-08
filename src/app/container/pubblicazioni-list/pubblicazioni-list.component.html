@@ -1,11 +1,14 @@
-<div class="generic-caption-table-row">
-  <div class="left-content">
-    <div class="p-d-flex"> 
-      <!-- ELENCO TAB -->
-     
-    </div>
-  </div>
- </div>
+ 
+<div class="esiti-caption-row" *ngIf="showEsitiCaption"> 
+  <p-selectButton 
+    class="tabs"
+    [options]="selectCodiceEsitiItems" 
+    [(ngModel)]="selectedCodiceEsiti"  
+    optionLabel="nome"
+    (onOptionClick)="myDatatableReset(); onSelectButtonItemSelection($event);" 
+  >
+  </p-selectButton>
+</div> 
 <p-table #dt 
   ariaLabel="Tabella pubblicazioni" 
   [value]="pubblicazioni" 
@@ -36,48 +39,7 @@
   (onRowUnselect)="onRowSelected(false,$event.data)"
   [exportFilename]="exportCsvName"> 
 
-  
-  <!-- Caption for Esiti only -->
-  <ng-template pTemplate="caption" *ngIf="showCaption">
-    <div class="caption-row">
-      <div class="left-content">
-        <div class="p-d-flex">
-          <p-selectButton 
-            class="tabs"
-            [options]="selectCodiceEsitiItems" 
-            [(ngModel)]="selectedCodiceEsiti"  
-            optionLabel="nome"
-            (onOptionClick)="myDatatableReset(); onSelectButtonItemSelection($event);" 
-          >
-          </p-selectButton>
-          <!-- <span class="p-input-icon-left p-ml-auto">
-            <i class="pi pi-search"></i>
-            <input #inputGobalFilter pInputText 
-              type="text" 
-              (input)="removeSort(); applyFilterGlobal($event, 'equals')"
-              placeholder="Ricerca.. " />
-          </span>
-          <button pButton 
-            class="p-button-outlined refresh-button" 
-            icon="pi pi-filter" 
-            pTooltip="Applica i filtri. Aggiorna"
-            tooltipPosition="bottom"
-            aria-label="Applica i filtri"
-            >
-          </button>
-          <button pButton 
-            class="p-button-outlined alarm-button" 
-            icon="pi pi-filter-slash" 
-            pTooltip="Svuota i filtri"
-            tooltipPosition="bottom"
-            aria-label="Svuota i filtri"
-            (click)="clear()"
-            >
-          </button> -->
-        </div>
-      </div>
-    </div>
-  </ng-template>
+ 
  --------------------------------
 
   <!-- HEADER & ORDINAMENTO -->
