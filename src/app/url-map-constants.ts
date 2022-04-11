@@ -10,7 +10,7 @@ export const URL_BACKEND = {
 }
 
 export const URL_MAP = {
-    "http://localhost:4200/" :  {
+    "http://localhost:4200" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,

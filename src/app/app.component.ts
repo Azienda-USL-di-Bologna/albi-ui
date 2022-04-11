@@ -4,6 +4,7 @@ import { Albo } from './albi-constants';
 import { URL_MAP } from './url-map-constants';
 import { ParametersLoadService } from './services/parameters-load.service';
 
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -12,19 +13,35 @@ import { ParametersLoadService } from './services/parameters-load.service';
 export class AppComponent implements OnInit {
   title = 'albi-ui';
   public albo: Albo;
+  public displayErrorPage: boolean = false;
 
   constructor(private parametersLoadService: ParametersLoadService) {
 
   }
 
   ngOnInit(): void {
-    const urlAlbo = window.location.href;
-    if(URL_MAP[urlAlbo]!=undefined){      
-      console.log(URL_MAP[urlAlbo]);
+    window.addEventListener('popstate', function (event) { 
+      window.location.reload(); 
+    });
+    let urlAlbo = window.location.href;
+    urlAlbo = this.cleasingUrl(urlAlbo);
+    if(URL_MAP[urlAlbo]!=undefined){ 
+      this.displayErrorPage = false;
       this.albo = URL_MAP[urlAlbo];
-    } 
-    this.parametersLoadService.loadParameters(this.albo);   
+      this.parametersLoadService.loadParameters(this.albo);
+    } else {
+      this.displayErrorPage = true; 
+    }
+       
   }
 
+
+
+  public cleasingUrl(urlDaModificare: string): string {
+    // urlDaModificare = urlDaModificare.replace("http:\/\/", "https:\/\/");
+    urlDaModificare = urlDaModificare.replace(/\/+$/gm, "")
+    urlDaModificare = urlDaModificare.replace(/(\w)(#\/)/gm, "$1/#/")
+    return urlDaModificare;
+  }
 
 }
