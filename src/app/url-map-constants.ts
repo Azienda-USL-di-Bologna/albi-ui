@@ -69,7 +69,7 @@ export const URL_MAP = {
 
 
     //GDML URL
-    "https://gdml.internal.ausl.bologna.it/albi/" :  {
+    "https://gdml.internal.ausl.bologna.it/albi" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
@@ -128,7 +128,7 @@ export const URL_MAP = {
 
 
     //AUSLBO TEST URL
-    "https://arena.internal.ausl.bologna.it/albi/albo/" : {
+    "https://arena.internal.ausl.bologna.it/albi/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.TEST,
@@ -178,7 +178,7 @@ export const URL_MAP = {
     }as Albo,
 
      //AOSPBO TEST URL
-     "https://babeltest-aospbo.avec.emr.it/albo/" : {
+     "https://babeltest-aospbo.avec.emr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.TEST,
@@ -428,7 +428,7 @@ export const URL_MAP = {
     }as Albo,
 
     //AUSLPR TEST URL
-    "http://babel-test.ausl.pr.it/albo/" : {
+    "http://babel-test.ausl.pr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.TEST,
