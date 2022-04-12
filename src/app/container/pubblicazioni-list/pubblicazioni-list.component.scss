@@ -2,24 +2,24 @@
   height: 100% !important; 
 }
 ::ng-deep .p-table-albi-pubblicazioni-list {
-.pubblicazionilist-table-body {
-  overflow: initial !important;
-  /* HEADER */
-  .header-row {
-    height: 41px;
-    .header-column {
-      padding: 2px 13px;
-      .header-box {
-        display: flex;
-        justify-content: space-between;
-        color: black;
-        &:hover {
-          color:#048d4f9c;
+  .pubblicazionilist-table-body {
+    overflow: initial !important;
+
+    .header-row {
+      height: 41px;
+      .header-column {
+        padding: 2px 13px;
+        .header-box {
+          display: flex;
+          justify-content: space-between;
+          color: black;
+          &:hover {
+            color:#048d4f9c;
+          }
         }
+        
       }
-      
     }
-  }
 
   /* FILTER */
   .filter-row {
@@ -89,7 +89,7 @@
   }
 
   /* BODY */
-  .p-datatable-tbody > tr > td {
+   .p-datatable-tbody > tr > td{
     height: 100%;
     padding: 0;
     div {
@@ -273,4 +273,22 @@ justify-content: space-around;
 
 }
 
-
+/*To everride the header highlight*/
+::ng-deep body p-table {
+  .p-datatable {
+    .p-datatable-wrapper {
+      .cdk-virtual-scroll-viewport {
+        .cdk-virtual-scroll-content-wrapper {
+          table {
+            .p-datatable-thead>tr>th {
+              &.p-highlight {
+                background-color: #c6c6c6  !important;
+                color: #ffffff;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

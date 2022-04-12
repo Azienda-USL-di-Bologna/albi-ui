@@ -2,9 +2,9 @@
   <div class="logo-container-albi">
     <img src="{{ logoImg }}"  
       [attr.alt]="'Logo aziendale ' + azienda.nome"  
-      class="logo-img-albi  m-2" >
+      class="logo-img-albi" >
   </div>
-  <div class=" text-green-albi m-2">
+  <div class=" text-green-albi">
     <div>{{albo.tipo.replace('_'," ") + (albo.specifica != null ? " " + albo.specifica : "") + " On Line " | titlecase }}</div>
     <!-- PROGRESS SPINNER -->
     <span>

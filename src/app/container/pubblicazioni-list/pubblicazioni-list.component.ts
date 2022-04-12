@@ -127,30 +127,31 @@ export class PubblicazioniListComponent implements OnInit {
       this.projectionToUse,
       filtersAndSorts,
       buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
-      this.pageConf).subscribe((data: any) => {
-        //console.log(data);
-        this.totalRecords = data.page.totalElements;
-        this.loading = false;
+      this.pageConf).subscribe({
+        next:(data: any) => {
+          //console.log(data);
+          this.totalRecords = data.page.totalElements;
+          this.loading = false;
 
-        if (this.resetPubblicazioniArrayLenght) {
-          /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
-            in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
-            ps:a quanto pare la proprietà totalRecords non è sufficiente. */
-          this.resetPubblicazioniArrayLenght = false;
-          this.dataTable.resetScrollTop();
-          this.pubblicazioni = Array.from({ length: this.totalRecords });
-        }
-        if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
-          /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
-          Se entro qui probabilmente ho fatto una ricerca */
-          Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(data.results)]);
-        } else {
-          Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
-        }
-        this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
-        console.log(this.pubblicazioni)
+          if (this.resetPubblicazioniArrayLenght) {
+            /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
+              in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
+              ps:a quanto pare la proprietà totalRecords non è sufficiente. */
+            this.resetPubblicazioniArrayLenght = false;
+            this.dataTable.resetScrollTop();
+            this.pubblicazioni = Array.from({ length: this.totalRecords });
+          }
+          if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
+            /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
+            Se entro qui probabilmente ho fatto una ricerca */
+            Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(data.results)]);
+          } else {
+            Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
+          }
+          this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
+          console.log(this.pubblicazioni)
       },
-        err => {
+        error: ()=> {
           this.messageService.add({
             severity: "warn",
             key: "pubblicazioniListToast",
@@ -158,7 +159,7 @@ export class PubblicazioniListComponent implements OnInit {
             detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
           });
         }
-      );
+      });
   }
 
   
