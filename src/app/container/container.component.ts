@@ -39,13 +39,16 @@ export class ContainerComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.aziendaService.getByIdHttpCall(this.albo.azienda).subscribe((data: Azienda) => {
-      this.azienda = data;
-      this.logoImg = this.azienda.logo;
-    },
-      err => {
+    this.aziendaService.getByIdHttpCall(this.albo.azienda).subscribe({
+      next: (data: Azienda) => {
+        console.log(data);
+        this.azienda = data;
+        this.logoImg = this.azienda.logo;
+      },
+      error: (e) => {
+        console.log(e);
       }
-    );
+    });
     // this.azienda = this.albo.azienda;
     // console.log(this.azienda);
 

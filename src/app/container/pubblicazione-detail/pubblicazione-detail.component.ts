@@ -75,15 +75,15 @@ export class PubblicazioneDetailComponent implements OnInit {
       this.noAnteprima = false;
       this.allegatoService
         .downloadAllegatoFile(this.allegatoSelezionato)
-        .subscribe(
-          file => {
+        .subscribe({
+          next: (file) => {
             //console.log(file);
             this.anteprima.nativeElement.src = URL.createObjectURL(file);
           },
-          err => {
+          error: () => {
             this.noAnteprima = true;
           }
-        );
+        });
    /*  } */
   }
 

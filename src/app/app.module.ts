@@ -19,18 +19,21 @@ import { PrimeNgModule } from './primeng.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { PubblicazioneDetailComponent } from './container/pubblicazione-detail/pubblicazione-detail.component';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { Router,NavigationEnd  } from '@angular/router';
 
 @NgModule({
   declarations: [
     AppComponent,
     PubblicazioniListComponent,
     ContainerComponent,
-    PubblicazioneDetailComponent
+    PubblicazioneDetailComponent,
+    PageNotFoundComponent
   ],
   imports: [
     BrowserAnimationsModule,
     BrowserModule,
-    AppRoutingModule,
+    // AppRoutingModule,
     TableModule,
     ToastModule,
     ConfirmPopupModule,

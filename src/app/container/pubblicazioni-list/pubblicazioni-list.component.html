@@ -1,83 +1,42 @@
+<div class="esiti-caption-row" *ngIf="showEsitiCaption"> 
+  <p-selectButton 
+    class="tabs"
+    [options]="selectCodiceEsitiItems" 
+    [(ngModel)]="selectedCodiceEsiti"  
+    optionLabel="nome"
+    (onOptionClick)="myDatatableReset(); onSelectButtonItemSelection($event);" 
+  >
+  </p-selectButton>
+</div> 
 <p-table #dt 
-  ariaLabel="Tabella pubblicazioni" 
-  [value]="pubblicazioni" 
+  ariaLabel="Tabella pubblicazioni"   
+  styleClass="p-table-albi-pubblicazioni-list"
   dataKey="id" 
+  [value]="pubblicazioni" 
   [columns]="cols"
   [sortField]="initialSortField"
   [sortOrder]="-1"
   [defaultSortOrder]="-1"
   [reorderableColumns]="false"
   [rows]="rowsNumber" 
-  scrollHeight="100%"
-  scrollDirection="both"
+  scrollHeight="flex"
   [scrollable]="true" 
   [virtualScroll]="true" 
   [virtualScrollDelay]="150"
   [virtualRowHeight]="85" 
   [lazy]="true" 
-  [lazyLoadOnInit]="false" 
+  [lazyLoadOnInit]="true" 
   [totalRecords]="totalRecords"
   (onLazyLoad)="onLazyLoad($event)" 
   [loading]="loading" 
-  styleClass="p-table-albi-pubblicazioni-list"
   [ngClass]="{'table-zero-rows': totalRecords === 0}"
-  tableStyleClass="pubblicazionilist-table-body"
+  tableStyleClass="pubblicazionilist-table-body"  
   selectionMode="single"
   [(selection)]="selectedPubblicazione"
   (onRowSelect)="onRowSelected(true,$event.data)"
   (onRowUnselect)="onRowSelected(false,$event.data)"
-  [exportFilename]="exportCsvName">
-  <!-- la caption non è necessaria -->
-  <!-- <ng-template pTemplate="caption">
-    <div class="caption-row">
-      <div class="left-content">
-        <div class="p-d-flex">
-          <span class="p-input-icon-left p-ml-auto">
-            <i class="pi pi-search"></i>
-            <input #inputGobalFilter pInputText 
-              type="text" 
-              (input)="removeSort(); applyFilterGlobal($event, 'equals')"
-              placeholder="Ricerca.. " />
-          </span>
-          <button pButton 
-            class="p-button-outlined refresh-button" 
-            icon="pi pi-filter" 
-            pTooltip="Applica i filtri. Aggiorna"
-            tooltipPosition="bottom"
-            aria-label="Applica i filtri"
-            >
-          </button>
-          <button pButton 
-            class="p-button-outlined alarm-button" 
-            icon="pi pi-filter-slash" 
-            pTooltip="Svuota i filtri"
-            tooltipPosition="bottom"
-            aria-label="Svuota i filtri"
-            (click)="clear()"
-            >
-          </button>
-        </div>
-      </div>
-      <div class="right-content">
-        <p-multiSelect 
-          [options]="cols" 
-          [(ngModel)]="selectedColumns" 
-          optionLabel="header" 
-          optionDisabled="selectionDisabled"
-          [showHeader]="false"
-          selectedItemsLabel="{0} colonne selezionate"
-          [style]="{minWidth: '250px', maxWidth: '250px'}" 
-          placeholder="Scegli le colonne da visualizzare"
-          aria-label="Scegli le colonne da visualizzare">
-          <ng-template let-column pTemplate="item"  >
-            <div class="column-item">
-              <span >{{column.header}}</span>
-            </div>
-          </ng-template>
-        </p-multiSelect> 
-      </div>
-    </div>
-  </ng-template> -->
+  [exportFilename]="exportCsvName"> 
+ 
  --------------------------------
 
   <!-- HEADER & ORDINAMENTO -->
@@ -440,41 +399,21 @@
       <div *ngSwitchCase="'registro'" class="search-wrapper">
         <p-columnFilter #colfilterRegistro
           [field]="col.filterField" 
-           matchMode="in"
+           matchMode="is"
           [showMenu]="false"
           [showClearButton]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-dropdown #dropdownRegistro             
               [options]="registroFiltrabili" 
-              [ngModel]="value"              
+              [ngModel]="value"         
               optionValue="value"
               optionLabel="nome"
               (onChange)="filter($event.value)" 
-              appendTo="body"
-             >
+              appendTo="body">
             </p-dropdown>
           </ng-template>
         </p-columnFilter>
-      </div> 
-      <div *ngSwitchCase="'codiceProfiloCommittente'" class="search-wrapper">
-        <p-columnFilter #colfilterCodice
-          [field]="col.filterField" 
-          matchMode="in"
-          [showMenu]="false"
-          [showClearButton]="false">
-          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
-            <p-dropdown #dropdownCodice            
-              [options]="codiceProfiloCommittenteFiltrabili" 
-              [ngModel]="value" 
-              (onChange)="filter($event.value)" 
-              optionValue="value"
-              optionLabel="nome"
-              appendTo="body"
-             >
-            </p-dropdown>
-          </ng-template>
-        </p-columnFilter>
-      </div> 
+      </div>  
       <div *ngSwitchCase="'numeroRegistro'" class="search-wrapper">
         <p-columnFilter #colfilterNumeroRegistro
           type="numeric"
