@@ -399,13 +399,13 @@
       <div *ngSwitchCase="'registro'" class="search-wrapper">
         <p-columnFilter #colfilterRegistro
           [field]="col.filterField" 
-           matchMode="in"
+           matchMode="is"
           [showMenu]="false"
           [showClearButton]="false">
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-dropdown #dropdownRegistro             
               [options]="registroFiltrabili" 
-              [(ngModel)]="selectedRegistro"         
+              [ngModel]="value"         
               optionValue="value"
               optionLabel="nome"
               (onChange)="filter($event.value)" 

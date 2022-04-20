@@ -13,11 +13,9 @@ import { Pubblicazione } from 'src/app/entities/Pubblicazione';
 import { ViewChildren } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Calendar } from 'primeng/calendar';
-import { Esecutivita } from 'src/app/entities/TipoDocumento';
-import { AutoComplete } from 'primeng/autocomplete';
-import { ElementRef } from '@angular/core'; 
-import { element } from 'protractor';
+import { Calendar } from 'primeng/calendar'; 
+import { AutoComplete } from 'primeng/autocomplete'; 
+import { Dropdown } from 'primeng/dropdown';
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -39,8 +37,7 @@ export class PubblicazioniListComponent implements OnInit {
   public filtriPuliti: boolean = true;
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
-  public registroFiltrabili = registroFields;
-  public selectedRegistro: any = registroFields[0];
+  public registroFiltrabili: ValueAndNomeObj[]= registroFields;  
   public selectCodiceEsitiItems = codiceEsitiFields;
   public selectedCodiceEsiti= this.selectCodiceEsitiItems[0];
   public exportCsvInProgress: boolean = false;
@@ -63,7 +60,7 @@ export class PubblicazioniListComponent implements OnInit {
 
   
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;       
-  @ViewChild("dt") public dataTable: Table;
+  @ViewChild("dt") public dataTable: Table; 
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
   //@ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
 
@@ -412,4 +409,12 @@ export class PubblicazioniListComponent implements OnInit {
     this.selectedCodiceEsiti = event.option
     this.loadData();
   }
+
+
+}
+
+
+export interface ValueAndNomeObj {
+  value: string;
+  nome: string;
 }

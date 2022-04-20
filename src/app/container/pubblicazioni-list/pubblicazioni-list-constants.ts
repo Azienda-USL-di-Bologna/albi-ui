@@ -166,8 +166,7 @@ export const cols: ColonnaBds[] = [
     field: "registro",
     header: "Registro",
     filterField: "tipiDocumentiList.codiceRegistro",
-    sortField: "tipiDocumentiList.registro",
-    // sortField: "stato",
+    sortField: "tipiDocumentiList.registro", 
     style: {},
     headerClass: ["header-column", "registro-column"],
     filterClass: ["filter-column", "registro-column"],
@@ -490,9 +489,9 @@ export const colsCSV: any[] = [
 
 export const registroFields = [
   { value: "", nome: "TUTTI"},
-  { value: [Registro.PG], nome: "Protocollo generale"},
-  { value: [Registro.DELI], nome: "Deliberazioni"},
-  { value: [Registro.DETE], nome: "Determinazioni"}
+  { value: Registro.PG, nome: "Protocollo generale"},
+  { value: Registro.DELI, nome: "Deliberazioni"},
+  { value: Registro.DETE, nome: "Determinazioni"}
 ]
 
 
