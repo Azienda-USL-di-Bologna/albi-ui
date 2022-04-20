@@ -247,6 +247,20 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
+    field: "dataPubblicazioneProfCom",
+    header: "Data pubblicazione",
+    filterField: "dataInserimento",
+    sortField: "dataInserimento",
+    style: {},
+    headerClass: ["header-column", "data-inserimento-column"],
+    filterClass: ["filter-column", "data-inserimento-column"],
+    bodyClass: ["data-inserimento-column"],
+    fieldType: NextSDRDateTypes.ZonedDateTime,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
+    useFilterMatchMode: true,
+    default: true
+  },
+  {
     field: "controinteressati",
     header: "Controintestatari",
     filterField: "controinteressati",
@@ -329,7 +343,7 @@ export const profiloCommittenteFieldsCols: string[] = [
   "numeroRegistro",
   "annoRegistro",
   "dataRegistrazione",
-  "dataInizioPubblicazione", 
+  "dataPubblicazioneProfCom", 
   "oggetto",
   "articolazione",
   "dataUltimaModifica"
@@ -462,6 +476,14 @@ export const colsCSV: any[] = [
     header: "Data registrazione", 
     fieldType:  "date",
     fieldId: "dataRegistrazione"
+  },
+  {
+    field: (doc) => {
+      return doc.dataInserimento ? Utils.dateFormatter(doc.dataInserimento) : "";
+    },
+    header: "Data pubblicazione", 
+    fieldType:  "date",
+    fieldId: "dataPubblicazioneProfCom"
   },
   {
     field: (doc) => {

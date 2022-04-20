@@ -1,8 +1,8 @@
 :host{
   height: 100%;
-  width: 100%;
+  width: 100%; 
 }
-.content-right{
+.detail-content{
   padding: 0px 10px;
   width: 100%;
   display: flex;
@@ -20,18 +20,28 @@
 .d-flex{
   display: flex;
 }
+.albii {
+  counter-increment: my-awesome-counter;
+}
+.albii:before {
+  content: "Section " counter(my-awesome-counter) ". ";
+}
+.general-field:nth-of-type(odd) {
+  background: #f2f2f2;
+}
 .general-field {
   display: flex;
   label {
-    width: 165px;
+    min-width: 140px;
+    max-width: 140px;
     text-align: right;
     color: #223446;
-    display: flex;
-    align-items: center;
     justify-content: flex-end;
     font-size: 0.8rem;
   }
-  label + div {
+  label + div {    
+    display: flex;
+    align-items: center;
     font-weight: 500;
     color: #223446;
     font-size: 0.8rem;

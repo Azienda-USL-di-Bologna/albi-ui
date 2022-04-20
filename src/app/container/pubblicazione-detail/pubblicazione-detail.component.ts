@@ -3,6 +3,7 @@ import { Albo } from 'src/app/albi-constants';
 import { Allegato } from 'src/app/entities/Allegato';
 import { Pubblicazione } from 'src/app/entities/Pubblicazione';
 import { AllegatoService } from 'src/app/services/allegato.service';
+import { profComFields } from './pubblicazione-detail-constants';
 
 @Component({
   selector: 'app-pubblicazione-detail',
@@ -10,10 +11,7 @@ import { AllegatoService } from 'src/app/services/allegato.service';
   styleUrls: ['./pubblicazione-detail.component.scss']
 })
 export class PubblicazioneDetailComponent implements OnInit {
-
-  // @Input('pubElement') pubElement: Pubblicazione; 
-  @Input('albo') albo: Albo;
-
+ 
   _pubElement: Pubblicazione;
   get pubElement(): Pubblicazione {
     return this._pubElement;
@@ -21,15 +19,17 @@ export class PubblicazioneDetailComponent implements OnInit {
   @Input() set pubElement(value: Pubblicazione) {
     this._pubElement = value;
     this.publicazioneChanged();
-  }
+  }  
+  @Input('albo') albo: Albo;
+  @Output('closeRightPanel') closeRightPanel = new EventEmitter();  
+  @ViewChild("anteprima") private anteprima: ElementRef;
 
-  @Output('closeRightPanel') closeRightPanel = new EventEmitter();
 
   public allegati: Allegato[];
   allegatoSelezionato: any;
   public noAnteprima: boolean = false;
   public rowChanged: boolean;
-  @ViewChild("anteprima") private anteprima: ElementRef;
+  public profComFields = profComFields;
  
   constructor(
     private allegatoService: AllegatoService    
@@ -39,7 +39,6 @@ export class PubblicazioneDetailComponent implements OnInit {
   }
   public publicazioneChanged(){
     this.rowChanged=true;
-    console.log(this.pubElement.allegatiList)
     if(this.pubElement.allegatiList.length!=0){
       this.allegatoSelezionato=this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
@@ -87,7 +86,6 @@ export class PubblicazioneDetailComponent implements OnInit {
    /*  } */
   }
 
-
-
-
 }
+
+
