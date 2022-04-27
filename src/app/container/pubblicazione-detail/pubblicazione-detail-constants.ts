@@ -51,7 +51,7 @@ export const profComFields = [
     },
     {
       field: "importo",
-      header: "Importo",
+      header: "Importo senza IVA",
       type: "string"
     },    
     {
@@ -81,13 +81,47 @@ export const profComFields = [
     },
     {
       field: "checkFornitoreRequisitiGenerali",
-      header: "Fornitore Requisiti Generali",
-      type: "string"
+      header: "Il fornitore è in possesso dei requisiti di carattere generale",
+      type: "boolean"
     },
     {
       field: "checkFornitoreRequisitiProfessionali",
-      header: "Fornitore Requisiti Professionali",
-      type: "string"
+      header: "Il fornitore è in possesso dei requisiti tecnico professionali",
+      type: "boolean"
     },
   
+  ]
+
+  export const alboFields = [
+    {
+      field: "_datiPubblicazioneVisualizzazione",
+      header: "Pubblicazione N.",
+      type: "header"
+    },
+    {
+      field: "articolazione",
+      header: "Articolazione",
+      type: "string-1"
+    },
+    {
+      field: "dataInizioPubblicazioneVisualizzazione",
+      field2: "dataFinePubblicazioneVisualizzazione",
+      header: "Data Pubblicazione",
+      type: "date-2"
+    },
+    {
+      field: "dataEsecutivitaVisualizzazione",
+      header: "Dati Esecutivita",
+      type: "date-1"
+    },
+    {
+      field: "datiRegistroVisualizzazione",
+      header: "Dati Registro",
+      type: "string-1"
+    },
+    {
+      field: "dontKnow",
+      header: "Dati Documento",
+      type: "dontKnow"
+    },
   ]
