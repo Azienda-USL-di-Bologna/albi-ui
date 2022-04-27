@@ -26,7 +26,7 @@ export const profComFields = [
     },
     {
       field: "cig",
-      header: "CIG",
+      header: "CIG Accordo quadro",
       type: "string"
     },
     {
@@ -51,7 +51,7 @@ export const profComFields = [
     },
     {
       field: "importo",
-      header: "Importo senza IVA",
+      header: "Importo",
       type: "string"
     },    
     {

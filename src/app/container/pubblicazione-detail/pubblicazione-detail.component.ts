@@ -60,11 +60,11 @@ export class PubblicazioneDetailComponent implements OnInit {
   public checkAndUpdateFieldsToUse() {
     if (this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === CodiceProfiloCommittente.Esito_di_procedura_procton ||
       this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === 'nota_a_contrarre_procton') {
-      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG Accordo quadro';
-      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo';
-    } else {
       this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG';
       this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo senza IVA';
+    } else {
+      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG Accordo quadro';
+      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo';
     }
   }
   /* 
