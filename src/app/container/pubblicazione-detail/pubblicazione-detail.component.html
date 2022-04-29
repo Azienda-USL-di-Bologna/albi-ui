@@ -1,6 +1,6 @@
-<div class="p-md-5 p-sm-12 content-right" #rightSide>
+<div class="detail-content" #rightSide>
   <!-- DETAIL FOR PUBBLICAZIONE -->
-  <div aria-label="Anteprima della pubblicazione" class="info-doc-wrapper">
+  <div aria-label="Anteprima della pubblicazione">
     <div *ngIf="pubElement.oggetto" class="div-info-doc" attr.aria-label="pubblicazione oggetto {{pubElement.oggetto}}">
         <strong [innerHTML]="pubElement.oggetto">{{pubElement.oggetto}}</strong>
         <div >
@@ -8,32 +8,47 @@
         </div>
     </div>
     <div *ngIf="!pubElement.oggetto" class="div-info-doc">
-        <strong>Nessuna pubblicazione selezionata.</strong>
+        <strong>[Oggetto non assegnato]</strong>
     </div>
     <p-accordion [multiple]="true" #accordionDetail>
       <p-accordionTab header="Dettagli pubblicazione" aria-controls="sect1">
         <div *ngIf="pubElement" id="sect1">
-          <h3>Pubblicazione N.{{pubElement._datiPubblicazioneVisualizzazione}}</h3>
-          <div *ngIf="pubElement.articolazione !== null" class="general-field">
-            <label>Articolazione</label>
-            <div >{{pubElement.articolazione}}</div>
-          </div>
-          <div class="general-field">
-            <label>Data Pubblicazione</label>
-            <div >Dal: {{pubElement.dataInizioPubblicazioneVisualizzazione | date:'dd/MM/yyyy'}} Al: {{pubElement.dataFinePubblicazioneVisualizzazione | date:'dd/MM/yyyy'}}</div>
-          </div>
-          <div class="general-field">
-            <label>Data Esecutivita</label>
-            <div>{{pubElement.dataEsecutivitaVisualizzazione | date:'dd/MM/yyyy' }}</div>
-          </div>
-          <div class="general-field">
-            <label>Dati Registro</label>
-            <div>{{pubElement.datiRegistroVisualizzazione}}</div>
-          </div>
-          <div class="general-field">
-            <label>Dati Documento</label>
-            <div>  </div>
-          </div>              
+          <ng-template ngFor let-row [ngForOf]="fieldsToUse">            
+            <div *ngIf="pubElement[row.field] !== null && row.type=='header'" class="general-field">
+              <h3>{{row.header}}{{pubElement[row.field]}}</h3>
+            </div>
+            <div *ngIf="(pubElement?.pubblicazioneCommittente && pubElement.pubblicazioneCommittente[row.field] !== null) && row.type=='string'" class="general-field">
+              <label>{{row.header}}</label>
+              <div>{{pubElement.pubblicazioneCommittente[row.field]}}</div>
+            </div>
+            <div *ngIf="(pubElement?.pubblicazioneCommittente && pubElement.pubblicazioneCommittente[row.field] !== null) && row.type=='date'" class="general-field">
+              <label>{{row.header}}</label>
+              <div>{{pubElement.pubblicazioneCommittente[row.field] | date:'dd/MM/yyyy'}}</div>
+            </div>
+            <div *ngIf="(pubElement?.pubblicazioneCommittente && pubElement.pubblicazioneCommittente[row.field] !== null) && row.type=='boolean'" class="general-field">
+              <label>{{row.header}}</label>
+              <div *ngIf="pubElement.pubblicazioneCommittente[row.field]; else elseBlock">Si</div>
+              <ng-template #elseBlock>
+                <div>Non richiesto</div>
+              </ng-template>
+            </div>
+            <div *ngIf="pubElement[row.field] !== null && row.type=='string-1'" class="general-field">
+              <label>{{row.header}}</label>
+              <div>{{pubElement[row.field]}}</div>
+            </div>
+            <div *ngIf="pubElement[row.field] !== null && row.type=='date-1'" class="general-field">
+              <label>{{row.header}}</label>
+              <div>{{pubElement[row.field] | date:'dd/MM/yyyy'}}</div>
+            </div>
+            <div *ngIf="pubElement[row.field] !== null && row.type=='date-2'" class="general-field">
+              <label>{{row.header}}</label> 
+              <div>Dal: {{pubElement[row.field] | date:'dd/MM/yyyy'}} Al: {{pubElement[row.field2] | date:'dd/MM/yyyy'}}</div>
+            </div>
+            <div *ngIf="pubElement[row.field] !== null && row.type=='dontKnow'" class="general-field">
+              <label>{{row.header}}</label> 
+              <div> </div>
+            </div>
+          </ng-template>
         </div>
         <div *ngIf="!pubElement">
             Non sono presenti dettagli da visualizzare.

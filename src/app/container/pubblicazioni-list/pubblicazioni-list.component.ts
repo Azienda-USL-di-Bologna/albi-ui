@@ -291,7 +291,7 @@ export class PubblicazioniListComponent implements OnInit {
         this.projectionToUse = "PubblicazioneWithAllegatiListAndProvvedimentoAndTipiDocumentiList";
         break;
       case TipiTabellaAlbi.PROFILO_COMMITTENTE:    
-        this.initialSortField = "periodoPubblicazioneList.dataDal"; 
+        this.initialSortField = null; 
         this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
         colsToUse = profiloCommittenteFieldsCols;
         if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){

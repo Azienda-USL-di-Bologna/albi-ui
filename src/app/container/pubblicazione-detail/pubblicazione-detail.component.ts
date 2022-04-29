@@ -1,8 +1,10 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { Albo } from 'src/app/albi-constants';
+import { Albo, TipiTabellaAlbi } from 'src/app/albi-constants';
 import { Allegato } from 'src/app/entities/Allegato';
 import { Pubblicazione } from 'src/app/entities/Pubblicazione';
+import { CodiceProfiloCommittente } from 'src/app/entities/PubblicazioneCommittente';
 import { AllegatoService } from 'src/app/services/allegato.service';
+import { alboFields, profComFields } from './pubblicazione-detail-constants';
 
 @Component({
   selector: 'app-pubblicazione-detail',
@@ -11,9 +13,6 @@ import { AllegatoService } from 'src/app/services/allegato.service';
 })
 export class PubblicazioneDetailComponent implements OnInit {
 
-  // @Input('pubElement') pubElement: Pubblicazione; 
-  @Input('albo') albo: Albo;
-
   _pubElement: Pubblicazione;
   get pubElement(): Pubblicazione {
     return this._pubElement;
@@ -21,43 +20,77 @@ export class PubblicazioneDetailComponent implements OnInit {
   @Input() set pubElement(value: Pubblicazione) {
     this._pubElement = value;
     this.publicazioneChanged();
+    if (this.fieldsToUse && this._pubElement.pubblicazioneCommittente) {
+      this.checkAndUpdateFieldsToUse();
+    }
   }
-
+  @Input('albo') albo: Albo;
   @Output('closeRightPanel') closeRightPanel = new EventEmitter();
+  @ViewChild("anteprima") private anteprima: ElementRef;
+
 
   public allegati: Allegato[];
   allegatoSelezionato: any;
   public noAnteprima: boolean = false;
   public rowChanged: boolean;
-  @ViewChild("anteprima") private anteprima: ElementRef;
- 
+  public fieldsToUse: any[];
+
   constructor(
-    private allegatoService: AllegatoService    
+    private allegatoService: AllegatoService
   ) { }
-  
-  ngOnInit(): void { 
+
+  ngOnInit(): void {
+    this.loadFieldsToUse();
   }
-  public publicazioneChanged(){
-    this.rowChanged=true;
-    console.log(this.pubElement.allegatiList)
-    if(this.pubElement.allegatiList.length!=0){
-      this.allegatoSelezionato=this.pubElement.allegatiList[0];
+  public loadFieldsToUse() {
+    switch (this.albo.tipo) {
+      case TipiTabellaAlbi.ALBO:
+        this.fieldsToUse = alboFields;
+        break;
+      case TipiTabellaAlbi.PROFILO_COMMITTENTE:
+        this.fieldsToUse = profComFields;
+        this.checkAndUpdateFieldsToUse();
+        break;
+    }
+  }
+  /* 
+    This is from the Old ALBO don't know which fields should take the neccessery names; 
+    Cambio le etichette per questi due campi se la pubblicazione viene da Pico
+  */
+  public checkAndUpdateFieldsToUse() {
+    if (this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === CodiceProfiloCommittente.Esito_di_procedura_procton ||
+      this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === 'nota_a_contrarre_procton') {
+      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG';
+      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo senza IVA';
+    } else {
+      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG Accordo quadro';
+      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo';
+    }
+  }
+  /* 
+    Function to initialize Anteprima when the row is selected/changed
+  */
+  public publicazioneChanged() {
+    this.rowChanged = true;
+    if (this.pubElement.allegatiList.length != 0) {
+      this.allegatoSelezionato = this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }
   }
+  //function that might be used in future!
   //public downloadAllegati(allegatiEl: Allegato){
   // console.log(allegatiEl);
   //  }
 
+  //function to display the allegato when selected
   public allegatoSelected(event: any) {
-    console.log("string",event);
+    console.log("string", event);
     if (event && event.value) {
       this.allegatoSelezionato = event.value;
       this.setAnteprimaUrl();
     } else {
       this.allegatoSelezionato = null;
     }
-
   }
 
   fullscreen(event: any) {
@@ -71,23 +104,22 @@ export class PubblicazioneDetailComponent implements OnInit {
     /* if ( this.attivitaSelezionata.idApplicazione.id === "dete" && this.attivitaSelezionata.descrizione === "Bozza" ) {
       this.noAnteprima = true;
     } else { */
-      this.rowChanged=false;
-      this.noAnteprima = false;
-      this.allegatoService
-        .downloadAllegatoFile(this.allegatoSelezionato)
-        .subscribe({
-          next: (file) => {
-            //console.log(file);
-            this.anteprima.nativeElement.src = URL.createObjectURL(file);
-          },
-          error: () => {
-            this.noAnteprima = true;
-          }
-        });
-   /*  } */
+    this.rowChanged = false;
+    this.noAnteprima = false;
+    this.allegatoService
+      .downloadAllegatoFile(this.allegatoSelezionato)
+      .subscribe({
+        next: (file) => {
+          //console.log(file);
+          this.anteprima.nativeElement.src = URL.createObjectURL(file);
+        },
+        error: () => {
+          this.noAnteprima = true;
+        }
+      });
+    /*  } */
   }
 
-
-
-
 }
+
+
