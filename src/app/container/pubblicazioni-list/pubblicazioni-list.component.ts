@@ -144,7 +144,7 @@ export class PubblicazioniListComponent implements OnInit {
             Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
           }
           this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
-          console.log(this.pubblicazioni)
+          //console.log(this.pubblicazioni)
       },
         error: ()=> {
           this.messageService.add({
@@ -339,8 +339,7 @@ export class PubblicazioniListComponent implements OnInit {
     //this is only for Registro Accessi if the user since tipo Documenti is an array and for filtering are nedded 2 conditions same time 
     //this case is managed bu backend interceptor
     //todo maybe is better to create tscol in db 
-    if(this.albo.tipo==TipiTabellaAlbi.REGISTRO_ACCESSI){
-      console.log(this.storedLazyLoadEvent);
+    if(this.albo.tipo==TipiTabellaAlbi.REGISTRO_ACCESSI){ 
       if(this.storedLazyLoadEvent.filters.provvedimentoFinale.value){
         filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinale',this.storedLazyLoadEvent.filters.provvedimentoFinale.value.toString()));
       }
