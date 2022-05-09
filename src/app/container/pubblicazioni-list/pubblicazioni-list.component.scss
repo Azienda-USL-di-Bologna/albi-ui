@@ -104,6 +104,7 @@
       p-columnfilter {
         display: flex;
         width: 100%;
+        .p-multiselect,
         .p-inputtext {
           border: none !important;
         }
