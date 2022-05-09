@@ -41,7 +41,7 @@ export class ContainerComponent implements OnInit {
   ngOnInit(): void {
     this.aziendaService.getByIdHttpCall(this.albo.azienda).subscribe({
       next: (data: Azienda) => {
-        console.log(data);
+        //console.log(data);
         this.azienda = data;
         this.logoImg = this.azienda.logo;
       },

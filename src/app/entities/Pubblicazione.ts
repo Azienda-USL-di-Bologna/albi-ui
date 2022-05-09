@@ -16,8 +16,8 @@ export class Pubblicazione implements NextSdrEntity {
     annoPubblicazione: number;
     dataInserimento: Date;
     dataUltimaModifica: Date;
-    tipologiaAlbo: SottotipologiaAlbo;
-    sottoTipologiaAlbo: TipologiaAlbo;
+    tipologiaAlbo: TipologiaAlbo;
+    sottoTipologiaAlbo: SottotipologiaAlbo;
     idApplicazione: Applicazione;
     idProvvedimento: Provvedimento;
     idAzienda: Azienda;
@@ -34,10 +34,10 @@ export class Pubblicazione implements NextSdrEntity {
     };
 }
 export enum TipologiaAlbo {
-	ALBO,
-    PROFILO_COMMITTENTE,
-	REGISTRO_ACCESSI,
-	PROVVEDIMENTI
+	ALBO = "ALBO",
+    PROFILO_COMMITTENTE = "PROFILO_COMMITTENTE" ,
+	REGISTRO_ACCESSI = "REGISTRO_ACCESSI",
+	PROVVEDIMENTI = "PROVVEDIMENTI"
 }
     
 export enum SottotipologiaAlbo {

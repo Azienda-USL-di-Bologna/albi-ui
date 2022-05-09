@@ -1,4 +1,5 @@
-import { Pubblicazione } from "src/app/entities/Pubblicazione"; 
+import { Pubblicazione, TipologiaAlbo } from "src/app/entities/Pubblicazione";
+import { Relazione } from "src/app/entities/TipoDocumento";
 
 export class ExtendedPubblicazione extends Pubblicazione {
   private _datiPubblicazioneVisualizzazione: string;
@@ -11,9 +12,12 @@ export class ExtendedPubblicazione extends Pubblicazione {
   private _dataAdozioneVisualizzazione: Date;
   private _dataRegistrazioneVisualizzazione: Date;
   private _numeroRegistroVisualizzazione: string;
-  private _annoRegistroVisualizzazione: string; 
-  
-  
+  private _annoRegistroVisualizzazione: string;
+  private _attoDiIniziativaVisualizzazione: string;
+  private _provvedimentoFinaleVisualizzazione: string;
+  private _dataChiusuraVisualizzazione: Date;
+  private _dataIniziativaVisualizzazione: Date;
+
 
   constructor() { super(); }
 
@@ -23,27 +27,20 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set datiPubblicazioneVisualizzazione(datiPubblicazioneVisualizzazione: string) {
     this._datiPubblicazioneVisualizzazione = this.numeroPubblicazione + "/" + this.annoPubblicazione;
-    if (datiPubblicazioneVisualizzazione) {
-      const pad: string = "0000000";
-      this._datiPubblicazioneVisualizzazione = this.numeroPubblicazione + "/" + this.annoPubblicazione;
-    }
   }
 
   public get datiRegistroVisualizzazione(): string {
     return this._datiRegistroVisualizzazione;
   }
 
-  public set datiRegistroVisualizzazione(datiPubblicazioneVisualizzazione: string) {
-    if(this.tipiDocumentiList) {
+  public set datiRegistroVisualizzazione(datiRegistroVisualizzazione: string) {
+    if (this.tipiDocumentiList) {
       const pad: string = "0000000";
-    this._datiRegistroVisualizzazione =
-      this.tipiDocumentiList[0].registro + " " +
-      pad.substring(0, pad.length - this.tipiDocumentiList[0].numeroRegistro.toString().length) + this.tipiDocumentiList[0].numeroRegistro +
-      "/" +
-      this.tipiDocumentiList[0].annoRegistro;
+      this._datiRegistroVisualizzazione =
+        this.tipiDocumentiList[0].registro + " " +
+        pad.substring(0, pad.length - this.tipiDocumentiList[0].numeroRegistro.toString().length) + this.tipiDocumentiList[0].numeroRegistro +
+        "/" + this.tipiDocumentiList[0].annoRegistro;
     }
-    
-
   }
 
   public get esecutivitaVisualizzazione(): string {
@@ -73,8 +70,8 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataInizioPubblicazioneVisualizzazione(dataInizioPubblicazioneVisualizzazione: Date) {
-    this._dataInizioPubblicazioneVisualizzazione= null;
-    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
+    this._dataInizioPubblicazioneVisualizzazione = null;
+    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length != 0) {
       this._dataInizioPubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataDal;
     }
   }
@@ -84,8 +81,8 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataFinePubblicazioneVisualizzazione(dataFinePubblicazioneVisualizzazione: Date) {
-    this._dataFinePubblicazioneVisualizzazione= null;
-    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length!=0) {
+    this._dataFinePubblicazioneVisualizzazione = null;
+    if (this.periodoPubblicazioneList && this.periodoPubblicazioneList.length != 0) {
       this._dataFinePubblicazioneVisualizzazione = this.periodoPubblicazioneList[0].dataAl;
     }
   }
@@ -128,7 +125,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set annoRegistroVisualizzazione(annoRegistroVisualizzazione: string) {
-    this._annoRegistroVisualizzazione="";
+    this._annoRegistroVisualizzazione = "";
     if (this.tipiDocumentiList) {
       this._annoRegistroVisualizzazione = this.tipiDocumentiList[0].annoRegistro.toString();
     }
@@ -139,11 +136,61 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set dataRegistrazioneVisualizzazione(dataRegistrazioneVisualizzazione: Date) {
-    this._dataRegistrazioneVisualizzazione=null;
+    this._dataRegistrazioneVisualizzazione = null;
     if (this.tipiDocumentiList) {
       this._dataRegistrazioneVisualizzazione = this.tipiDocumentiList[0].dataRegistro;
     }
   }
 
+  public get attoDiIniziativaVisualizzazione(): string {
+    return this._attoDiIniziativaVisualizzazione;
+  }
+
+  public set attoDiIniziativaVisualizzazione(attoDiIniziativaVisualizzazione: string) {
+    this._attoDiIniziativaVisualizzazione = null;
+    if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo.REGISTRO_ACCESSI) {
+      const tipiDocumentiListIniziale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE])
+      const pad: string = "0000000";
+      this._attoDiIniziativaVisualizzazione = tipiDocumentiListIniziale.registro + " " +
+        pad.substring(0, pad.length - tipiDocumentiListIniziale.numeroRegistro.toString().length) +
+        tipiDocumentiListIniziale.numeroRegistro + "/" + tipiDocumentiListIniziale.annoRegistro;
+    }
+  }
+  public get provvedimentoFinaleVisualizzazione(): string {
+    return this._provvedimentoFinaleVisualizzazione;
+  }
+
+  public set provvedimentoFinaleVisualizzazione(provvedimentoFinaleVisualizzazione: string) {
+    this._provvedimentoFinaleVisualizzazione = null;
+    if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo.REGISTRO_ACCESSI) {
+      const tipiDocumentiListIniziale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE])
+      const pad: string = "0000000";
+      this._provvedimentoFinaleVisualizzazione = tipiDocumentiListIniziale.registro + " " +
+        pad.substring(0, pad.length - tipiDocumentiListIniziale.numeroRegistro.toString().length) +
+        tipiDocumentiListIniziale.numeroRegistro + "/" + tipiDocumentiListIniziale.annoRegistro;
+    }
+  }
+
+  public get dataIniziativaVisualizzazione(): Date {
+    return this._dataIniziativaVisualizzazione;
+  }
+
+  public set dataIniziativaVisualizzazione(dataIniziativaVisualizzazione: Date) {
+    this._dataIniziativaVisualizzazione = null;
+    if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo[TipologiaAlbo.REGISTRO_ACCESSI]) {
+      this._dataIniziativaVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE]).dataRegistro;
+    }
+  }
+
+  public get dataChiusuraVisualizzazione(): Date {
+    return this._dataChiusuraVisualizzazione;
+  }
+
+  public set dataChiusuraVisualizzazione(dataChiusuraVisualizzazione: Date) {
+    this._dataChiusuraVisualizzazione = null;
+    if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo[TipologiaAlbo.REGISTRO_ACCESSI]) {
+      this._dataChiusuraVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE]).dataRegistro;
+    }
+  }
 
 }

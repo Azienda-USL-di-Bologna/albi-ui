@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
+import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts, ColonnaBds, CsvExtractor } from "@bds/primeng-plugin";
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../../albi-constants';
@@ -16,6 +16,8 @@ import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar'; 
 import { AutoComplete } from 'primeng/autocomplete'; 
 import { Dropdown } from 'primeng/dropdown';
+import { Relazione } from 'src/app/entities/TipoDocumento';
+import { Utils } from 'src/app/utilities/utils';
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -38,13 +40,15 @@ export class PubblicazioniListComponent implements OnInit {
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
   public registroFiltrabili: ValueAndNomeObj[]= registroFields;  
+  public selectedRegistroFiltrabili: ValueAndNomeObj= registroFields[0];  
+  public esitoFiltrabili: ValueAndNomeObj[]= esitoFields;    
   public selectCodiceEsitiItems = codiceEsitiFields;
   public selectedCodiceEsiti= this.selectCodiceEsitiItems[0];
   public exportCsvInProgress: boolean = false;
   public showEsitiCaption: boolean = false;
   public exportCsvName: string;
  
-  
+
   
 
   private storedLazyLoadEvent: LazyLoadEvent;
@@ -62,16 +66,12 @@ export class PubblicazioniListComponent implements OnInit {
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;       
   @ViewChild("dt") public dataTable: Table; 
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
-  //@ViewChild("inputGobalFilter") public inputGobalFilter: ElementRef;
 
   constructor(private pubblicazioniListService: PubblicazioniListService,
     private messageService: MessageService,
     private datepipe: DatePipe
-  ) { }
-  // private route: ActivatedRoute,
-  // private router: Router
-  ngOnInit(): void {
-    // this.router.navigate([], { relativeTo: this.route});
+  ) { } 
+  ngOnInit(): void { 
     this.loadConfigurationAndSetItUp();
   }
 
@@ -96,8 +96,7 @@ export class PubblicazioniListComponent implements OnInit {
       event.rows = event.rows * 2;
       //this.resetPubblicazioniArrayLenght = true;
     }
-
-    console.log(`Chiedo ${this.pageConf.conf.limit} righe con offset di ${this.pageConf.conf.offset}`);
+    //console.log(`Chiedo ${this.pageConf.conf.limit} righe con offset di ${this.pageConf.conf.offset}`);
     this.storedLazyLoadEvent = event;
     this.loadData();
   }
@@ -110,7 +109,6 @@ export class PubblicazioniListComponent implements OnInit {
   private loadData(): void {
     // console.log(this.storedLazyLoadEvent)    
     this.loading = true;
-
     this.pageConf.conf = {
       limit: this.storedLazyLoadEvent.rows,
       offset: this.storedLazyLoadEvent.first
@@ -181,7 +179,11 @@ export class PubblicazioniListComponent implements OnInit {
       pubblicazione.dataRegistrazioneVisualizzazione=null;
       pubblicazione.registroVisualizzazione=null;
       pubblicazione.annoRegistroVisualizzazione=null;
-      pubblicazione.numeroRegistroVisualizzazione=null;
+      pubblicazione.numeroRegistroVisualizzazione=null;   
+      pubblicazione.attoDiIniziativaVisualizzazione=null;
+      pubblicazione.dataIniziativaVisualizzazione=null;
+      pubblicazione.dataChiusuraVisualizzazione=null;
+      pubblicazione.provvedimentoFinaleVisualizzazione=null;
 
     });
     return extendedPubblicazione;
@@ -301,8 +303,8 @@ export class PubblicazioniListComponent implements OnInit {
       case TipiTabellaAlbi.REGISTRO_ACCESSI:
         colsToUse = registroAccessiFieldsCols;
         //todo change in the next RM-s
-        this.initialSortField = "dataInserimento";
-        this.projectionToUse = "PubblicazioneWithProvvedimentoAndTipiDocumentiList";
+        this.initialSortField = null;
+        this.projectionToUse = "PubblicazioneWithRegistroAccessiAndTipiDocumentiList";
         break;
     }
 
@@ -310,7 +312,7 @@ export class PubblicazioniListComponent implements OnInit {
     colsToUse.forEach(x => {
       this.cols.push(cols.find(y => y.field == x))
     });
-    console.log('le colonne sono ', this.cols);
+//    console.log('le colonne sono ', this.cols);
 
   }
 
@@ -325,7 +327,7 @@ export class PubblicazioniListComponent implements OnInit {
     const filterAndSort = new FiltersAndSorts();    
     filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));    
     filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
-    if(this.albo.tipo != TipiTabellaAlbi.ALBO){
+    if(this.albo.tipo == TipiTabellaAlbi.PROFILO_COMMITTENTE || this.albo.tipo == TipiTabellaAlbi.PROVVEDIMENTI){
       filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.string.equals, this.albo.specifica));      
       //filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
     }
@@ -333,6 +335,30 @@ export class PubblicazioniListComponent implements OnInit {
       this.selectedCodiceEsiti.value.forEach(element => {
         filterAndSort.addFilter(new FilterDefinition("pubblicazioneCommittente.codiceProfiloCommittente", FILTER_TYPES.string.contains,element));   
       })      
+    }
+    //this is only for Registro Accessi if the user since tipo Documenti is an array and for filtering are nedded 2 conditions same time 
+    //this case is managed bu backend interceptor
+    //todo maybe is better to create tscol in db 
+    if(this.albo.tipo==TipiTabellaAlbi.REGISTRO_ACCESSI){
+      console.log(this.storedLazyLoadEvent);
+      if(this.storedLazyLoadEvent.filters.provvedimentoFinale.value){
+        filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinale',this.storedLazyLoadEvent.filters.provvedimentoFinale.value.toString()));
+      }
+      if(this.storedLazyLoadEvent.filters.attoDiIniziativa.value){
+        filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneIniziale',this.storedLazyLoadEvent.filters.attoDiIniziativa.value.toString()));
+      }
+      if(this.storedLazyLoadEvent.filters.dataIniziativa.value){             
+        filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneInizialeDate0',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataIniziativa.value[0], "yyyy-MM-dd'T'HH:mm:ss Z")));
+        if(this.storedLazyLoadEvent.filters.dataIniziativa.value[1]){
+          filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneInizialeDate1',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataIniziativa.value[1], "yyyy-MM-dd'T'HH:mm:ss Z")));
+        }
+      }
+      if(this.storedLazyLoadEvent.filters.dataChiusura.value){
+        filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinaleDate0',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataChiusura.value[0], "yyyy-MM-dd'T'HH:mm:ss Z")));
+        if(this.storedLazyLoadEvent.filters.dataChiusura.value[1]){
+          filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinaleDate1',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataChiusura.value[1], "yyyy-MM-dd'T'HH:mm:ss Z")));
+        }
+      }
     }
 
     return filterAndSort;

@@ -86,11 +86,15 @@
             text-align: center;
           }
         }
+        .p-checkbox{
+          justify-content: center;
+        }
       }
     }  
     .search-wrapper {
       display: flex;
       width: 100%;
+      height: 100%;
       background-color: white;
       border: 1px solid #a6a6a6;
       border-radius: 3px;
@@ -98,6 +102,7 @@
         width: 100%;
       }
       p-columnfilter {
+        display: flex;
         width: 100%;
         .p-inputtext {
           border: none !important;
@@ -125,9 +130,11 @@
     .p-datatable-tbody > tr > td{
       height: 100%;
       padding: 0;
-      div {
-        height: 85px;
-        padding: 9px 13px;
+      &:not(.p-checkbox,.p-checkbox-box) {
+        div {
+          height: 85px;
+          padding: 9px 13px;
+        }
       }
       &:not(.scrollable-column) {
         div {
@@ -168,10 +175,12 @@
     font-size: 13px;
   }
 
+  .motivazione-column,
   .articolazione-column {
     max-width: 220px;
     min-width: 220px;
-    cursor: pointer;    
+    cursor: pointer; 
+    .motivazione-content,   
     .articolazione-content {
       align-items: normal !important;
       overflow-y: auto;
@@ -179,11 +188,12 @@
     }
   }
 
+  
   .tipo-provvedimento-column {
     min-width: 210px;
     max-width: 210px;
   }
-
+  
   .esecutivita-column,
   .dati-pubblicazione-column,
   .dati-registro-column{
@@ -191,6 +201,14 @@
     max-width: 130px;
   }
 
+  .dataIniziativa-column,
+  .dataChiusura-column,
+  .tipoProcedimento-column,
+  .esito-column,
+  .controinteressati-column,
+  .attoDiIniziativa-column,
+  .provvedimentoFinale-column,
+  .articolazione2-column,
   .data-registrazione-column, 
   .data-inserimento-column,
   .data-adozione-column,
@@ -198,8 +216,8 @@
   .data-pubblicazione-column,  
   .data-ultima-modifica-column,
   .data-fine-pubblicazione-column  {
-    min-width: 150px;
-    max-width: 150px;
+    min-width: 160px;
+    max-width: 160px;
   }
 
   .registro-column, 

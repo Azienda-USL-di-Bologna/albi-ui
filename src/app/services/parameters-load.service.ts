@@ -24,7 +24,7 @@ export class ParametersLoadService extends NextSDREntityProvider{
     filterAndSort.addAdditionalData(new AdditionalDataDefinition("azienda", alboSelected.azienda));
     const parameters: Parameters={} as Parameters;
     this.getData(null,filterAndSort,null,null).subscribe((res: any) =>{
-      console.log(res);
+      //console.log(res);
       res.results.forEach(parametroAziende =>{
         parameters[parametroAziende.nome]=parametroAziende.valore
       });

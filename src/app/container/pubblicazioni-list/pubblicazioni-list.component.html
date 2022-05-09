@@ -404,11 +404,12 @@
           <ng-template pTemplate="filter" let-value let-filter="filterCallback">
             <p-dropdown #dropdownRegistro             
               [options]="registroFiltrabili" 
-              [ngModel]="value"         
+              [(ngModel)]="selectedRegistroFiltrabili.value"         
               optionValue="value"
               optionLabel="nome"
               (onChange)="filter($event.value)" 
-              appendTo="body">
+              appendTo="body"
+              placeholder="Select Registro">
             </p-dropdown>
           </ng-template>
         </p-columnFilter>
@@ -522,6 +523,203 @@
         </p-columnFilter>
       </div>
 
+      <!-- Extra fields for Registro Accessi -->
+      <div *ngSwitchCase="'tipoProcedimento'" class="search-wrapper">
+        <p-columnFilter #colfilterTipoProcedimento
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder=""
+          [showClearButton]="false">
+        </p-columnFilter>
+        <button *ngIf="colfilterTipoProcedimento.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterTipoProcedimento.clearFilter()">
+          close
+        </button>
+      </div> 
+      <div *ngSwitchCase="'articolazione2'" class="search-wrapper">
+        <p-columnFilter #colfilterArticolazione2
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder=""
+          [showClearButton]="false">
+        </p-columnFilter>
+        <button *ngIf="colfilterArticolazione2.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterArticolazione2.clearFilter()">
+          close
+        </button>
+      </div> 
+      <!-- Todo fix this -->
+      <div *ngSwitchCase="'attoDiIniziativa'" class="search-wrapper">
+        <p-columnFilter #colfilterAttoDiIniziativa
+          type="numeric"  
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          pTooltip="Inserire solo numeri"
+          [showClearButton]="false">
+        </p-columnFilter>
+        <button *ngIf="colfilterAttoDiIniziativa.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterAttoDiIniziativa.clearFilter()">
+          close
+        </button>
+      </div> 
+      <!-- Todo fix this -->
+      <div *ngSwitchCase="'dataIniziativa'" class="search-wrapper">
+        <p-columnFilter #colfilterDataIniziativa
+        [field]="col.filterField" 
+        type="date" 
+        matchMode="is" 
+        [showMenu]="false"
+        [showClearButton]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarDataIniziativa
+            inputId="calendarFine" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassima"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarDataIniziativa, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarDataIniziativa, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarDataIniziativa, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
+        </p-columnFilter>
+      </div>
+      <div *ngSwitchCase="'controinteressati'" class="search-wrapper">
+        <p-columnFilter #colfiltercontrointeressati
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [showClearButton]="false"
+          type="boolean"  
+        >
+        </p-columnFilter>
+      </div>  
+      <div *ngSwitchCase="'esito'" class="search-wrapper">
+        <p-columnFilter #colfilterEsito
+          [field]="col.filterField" 
+           matchMode="in"
+          [showMenu]="false"
+          [showClearButton]="false">
+          <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-multiSelect
+            [showHeader]="false" 
+            [ngModel]="value" 
+            [options]="esitoFiltrabili" 
+            optionValue="value" 
+            optionLabel="nome" 
+            (onChange)="filter($event.value)" 
+            appendTo="body"
+            >
+            <ng-template let-option pTemplate="item">
+              <div  >
+                <span  >{{option.nome}}</span>
+              </div>
+            </ng-template>
+          </p-multiSelect>
+          </ng-template>
+        </p-columnFilter>
+      </div>  
+      <!-- Todo fix this -->
+      <div *ngSwitchCase="'provvedimentoFinale'" class="search-wrapper">
+        <p-columnFilter #colfilterProvvedimentoFinale
+          type="numeric"  
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          pTooltip="Inserire solo numeri"
+          [showClearButton]="false">
+        </p-columnFilter>
+        <button *ngIf="colfilterProvvedimentoFinale.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterProvvedimentoFinale.clearFilter()">
+          close
+        </button>
+      </div> 
+      <!-- Todo fix this -->
+      <div *ngSwitchCase="'dataChiusura'" class="search-wrapper">
+        <p-columnFilter #colfilterDataChiusura
+        [field]="col.filterField" 
+        type="date" 
+        matchMode="is" 
+        [showMenu]="false"
+        [showClearButton]="false">
+        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+            <p-calendar #calendarDataChiusura
+            inputId="calendarFine" 
+            [ngModel]="value" 
+            [yearNavigator]="true" 
+            [monthNavigator]="true"
+            yearRange="2000:2030"
+            [minDate]="dataMinima"
+            [maxDate]="dataMassima"
+            dataType="date" 
+            dateFormat="dd/mm/yy"
+            [showIcon]="false"
+            [showButtonBar]="false"
+            selectionMode="range"
+            [readonlyInput]="true"
+            appendTo="body">
+            <ng-template pTemplate="footer" class="calendar-filter-footer-button">
+                <div class="calendar-filter-footer-button-container">
+                <p-button (click)="handleCalendarButtonEvent(calendarDataChiusura, 'doFilter', $event, filter)">Conferma
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarDataChiusura, 'setToday', $event, filter)">Oggi
+                </p-button>
+                <p-button (click)="handleCalendarButtonEvent(calendarDataChiusura, 'clear', $event, filter)">Svuota
+                </p-button>
+                </div>
+            </ng-template>
+            </p-calendar>
+        </ng-template>
+        </p-columnFilter>
+      </div>
+      <div *ngSwitchCase="'motivazione'" class="search-wrapper">
+        <p-columnFilter #colfilterMotivazione
+          [field]="col.filterField" 
+          [matchMode]="col.filterMatchMode" 
+          [showMenu]="false"
+          [useGrouping]="false"
+          placeholder=""
+          [showClearButton]="false">
+        </p-columnFilter>
+        <button *ngIf="colfilterMotivazione.hasFilter()"
+          class="material-icons close-icon" 
+          type="reset"
+          (click)="colfilterMotivazione.clearFilter()">
+          close
+        </button>
+      </div> 
+
     </th>
   </tr> 
   </ng-template>
@@ -588,6 +786,34 @@
         </div>
         <div *ngSwitchCase="'dataPubblicazioneProfCom'">
           {{rowData.dataInserimento | date:'dd/MM/yyyy'}}
+        </div>
+         <!-- Extra fields for Registro Accessi-->
+        <div *ngSwitchCase="'tipoProcedimento'">
+          {{rowData.registroAccessi.tipoProcedimento}}
+        </div>
+        <div *ngSwitchCase="'articolazione2'" class="articolazione2-content">
+          {{rowData.articolazione}}
+        </div>
+        <div *ngSwitchCase="'attoDiIniziativa'">
+          {{rowData.attoDiIniziativaVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'dataIniziativa'">
+          {{rowData.dataIniziativaVisualizzazione | date:'dd/MM/yyyy'}}
+        </div>
+        <div *ngSwitchCase="'controinteressati'"> 
+          <i class="pi" [ngClass]="{'true-icon pi-check':  rowData.registroAccessi.controinteressati, 'false-icon pi-times': ! rowData.registroAccessi.controinteressati}"></i>
+        </div>
+        <div *ngSwitchCase="'esito'">
+          {{rowData.registroAccessi.esito}}
+        </div>
+        <div *ngSwitchCase="'provvedimentoFinale'">
+          {{rowData.provvedimentoFinaleVisualizzazione}}
+        </div>
+        <div *ngSwitchCase="'dataChiusura'">
+          {{rowData.dataChiusuraVisualizzazione | date:'dd/MM/yyyy'}}
+        </div>
+        <div *ngSwitchCase="'motivazione'" [pTooltip]="rowData.registroAccessi.motivazione"  class="motivazione-content" tooltipPosition="left">
+          {{rowData.registroAccessi.motivazione}}
         </div>
       </td>
     </tr>
