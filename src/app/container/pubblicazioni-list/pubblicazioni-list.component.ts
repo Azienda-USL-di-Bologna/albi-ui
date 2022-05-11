@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
 import { Subscription } from 'rxjs';
@@ -42,6 +42,7 @@ export class PubblicazioniListComponent implements OnInit {
   public registroFiltrabili: ValueAndNomeObj[]= registroFields;  
   public selectedRegistroFiltrabili: ValueAndNomeObj= registroFields[0];  
   public esitoFiltrabili: ValueAndNomeObj[]= esitoFields;    
+  public esecutivitaFiltrabili: ValueAndNomeObj[]= esecutivitaFields;    
   public selectCodiceEsitiItems = codiceEsitiFields;
   public selectedCodiceEsiti= this.selectCodiceEsitiItems[0];
   public exportCsvInProgress: boolean = false;
@@ -53,8 +54,7 @@ export class PubblicazioniListComponent implements OnInit {
 
   private storedLazyLoadEvent: LazyLoadEvent;
   private pageConf: PagingConf = { mode: "LIMIT_OFFSET_NO_COUNT", conf: { limit: 0, offset: 0 } };
-
-  public filteredEsecutivita: any[];
+ 
 
   @Output() showRightPanel = new EventEmitter<{showPanel: boolean, rowSelected: Pubblicazione }>();
   @Output() showSpinning = new EventEmitter<{showSpinning: boolean}>();

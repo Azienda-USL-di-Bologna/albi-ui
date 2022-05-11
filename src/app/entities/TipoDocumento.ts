@@ -49,8 +49,8 @@ export enum Relazione {
 }
 
 export enum Esecutivita {
-	ESECUTIVA,
-	ANNULLATA,
-	NON_ESECUTIVA,
-    IN_ATTESA
+	ESECUTIVA = "ESECUTIVA",
+	ANNULLATA = "ANNULLATA",
+	NON_ESECUTIVA = "NON_ESECUTIVA",
+    IN_ATTESA = "IN_ATTESA"
 };

@@ -44,6 +44,7 @@
         padding: 2px 13px;
         .header-box {
           display: flex;
+          align-items: center;
           justify-content: space-between;
           color: black;
           &:hover {
@@ -196,20 +197,29 @@
   }
   
   .esecutivita-column,
-  .dati-pubblicazione-column,
   .dati-registro-column{
     min-width: 130px;
     max-width: 130px;
   }
+  
+  .articolazione2-column,
+  .tipoProcedimento-column,
+  .dati-pubblicazione-column{
+    min-width: 150px;
+    max-width: 150px;
+    .articolazione2-content {
+      align-items: normal !important;
+      overflow-y: auto;
+      width: 100%;
+    }
+  }
 
   .dataIniziativa-column,
   .dataChiusura-column,
-  .tipoProcedimento-column,
   .esito-column,
   .controinteressati-column,
   .attoDiIniziativa-column,
   .provvedimentoFinale-column,
-  .articolazione2-column,
   .data-registrazione-column, 
   .data-inserimento-column,
   .data-adozione-column,

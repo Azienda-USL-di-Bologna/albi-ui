@@ -1,6 +1,6 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
 import { ColonnaBds } from "@bds/primeng-plugin";
-import { Registro, Relazione } from "src/app/entities/TipoDocumento";
+import { Esecutivita, Registro, Relazione } from "src/app/entities/TipoDocumento";
 import { CodiceName, CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommittente";
 import { Utils } from "src/app/utilities/utils";
 import { EsitoIter } from "src/app/entities/RegistroAccessi";
@@ -12,7 +12,7 @@ export const cols: ColonnaBds[] = [
     field: "oggetto",
     header: "Oggetto",
     filterField: "oggetto",
-    //sortField: "oggetto",
+    sortField: "oggetto",
     style: {},
     headerClass: ["header-column", "oggetto-column"],
     filterClass: ["filter-column", "oggetto-column"],
@@ -26,7 +26,7 @@ export const cols: ColonnaBds[] = [
     field: "datiPubblicazione",
     header: "Dati Pubblicazione",
     filterField: "numeroPubblicazione",
-    // sortField: ["numeroPubblicazione","annoPubblicazione"]
+    sortField: ["numeroPubblicazione","annoPubblicazione"],
     style: {},
     headerClass: ["header-column", "dati-pubblicazione-column"],
     filterClass: ["filter-column", "dati-pubblicazione-column"],
@@ -40,7 +40,7 @@ export const cols: ColonnaBds[] = [
     field: "articolazione",
     header: "Articolazione",
     filterField: "articolazione",
-    // sortField: "tipologia",
+    sortField: "articolazione",
     style: {},
     headerClass: ["header-column", "articolazione-column"],
     filterClass: ["filter-column", "articolazione-column"],
@@ -96,7 +96,7 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataEsecutivita",
     header: "Data Esecutività",
-    filterField: "dataEsecutivita",
+    filterField: "tipiDocumentiList.dataEsecutivita",
     sortField: "tipiDocumentiList.dataEsecutivita",
     style: {},
     headerClass: ["header-column", "data-esecutivita-column"],
@@ -111,7 +111,7 @@ export const cols: ColonnaBds[] = [
     field: "datiRegistro",
     header: "Dati Registro",
     filterField: "tipiDocumentiList.numeroRegistro",
-    // sortField: "datiRegistrazio",
+    sortField: "tipiDocumentiList.numeroRegistro",
     style: {},
     headerClass: ["header-column", "dati-registro-column"],
     filterClass: ["filter-column", "dati-registro-column"],
@@ -138,8 +138,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "tipoProvvedimento",
     header: "Tipo Provvedimento",
-    filterField: "tipoProvvedimento",
-    // sortField: "oggetto",
+    filterField: "provvedimento.tipoProvvedimento",
+    sortField: "provvedimento.tipoProvvedimento",
     style: {},
     headerClass: ["header-column", "tipo-provvedimento-column"],
     filterClass: ["filter-column", "tipo-provvedimento-column"],
@@ -153,7 +153,7 @@ export const cols: ColonnaBds[] = [
     field: "dataUltimaModifica",
     header: "Data Ultima Modifica",
     filterField: "dataUltimaModifica",
-    // sortField: "stato",
+    sortField: "dataUltimaModifica",
     style: {},
     headerClass: ["header-column", "data-ultima-modifica-column"],
     filterClass: ["filter-column", "data-ultima-modifica-column"],
@@ -180,14 +180,14 @@ export const cols: ColonnaBds[] = [
   {
     field: "esecutivita",
     header: "Esecutività",
-    filterField: "esecutivita",
-    // sortField: "stato",
+    filterField: "tipiDocumentiList.esecutivita",
+    sortField: "tipiDocumentiList.esecutivita",
     style: {},
     headerClass: ["header-column", "esecutivita-column"],
     filterClass: ["filter-column", "esecutivita-column"],
     bodyClass: ["esecutivita-column"],
     fieldType: "string",
-    filterMatchMode: FILTER_TYPES.string.equals,
+    filterMatchMode: FILTER_TYPES.not_string.equals,
     useFilterMatchMode: true,
     default: true
   },
@@ -279,7 +279,7 @@ export const cols: ColonnaBds[] = [
     field: "tipoProcedimento",
     header: "Tipo Procedimento",
     filterField: "registroAccessi.tipoProcedimento",
-    //sortField: "oggetto",
+    sortField: "registroAccessi.tipoProcedimento",
     style: {},
     headerClass: ["header-column", "tipoProcedimento-column"],
     filterClass: ["filter-column", "tipoProcedimento-column"],
@@ -294,7 +294,7 @@ export const cols: ColonnaBds[] = [
     field: "articolazione2",
     header: "UO Procedente",
     filterField: "articolazione",
-    // sortField: "tipologia",
+    sortField: "articolazione",
     style: {},
     headerClass: ["header-column", "articolazione2-column"],
     filterClass: ["filter-column", "articolazione2-column"],
@@ -307,8 +307,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "attoDiIniziativa",
     header: "Atto di iniziativa",
-    // todo fix filter
     filterField: "attoDiIniziativa",
+    // todo fix sort
     // sortField: "datiRegistrazio",
     style: {},
     headerClass: ["header-column", "attoDiIniziativa-column"],
@@ -322,8 +322,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataIniziativa",
     header: "Data Iniziativa",
-     // todo fix filter
     filterField: "dataIniziativa",
+    // todo fix sort
     //sortField: "",
     style: {},
     headerClass: ["header-column", "dataIniziativa-column"],
@@ -338,7 +338,7 @@ export const cols: ColonnaBds[] = [
     field: "controinteressati",
     header: "Controinteressati",
     filterField: "registroAccessi.controinteressati",
-    // sortField: "stato",
+    // sortField: "registroAccessi.controinteressati",
     style: {},
     headerClass: ["header-column", "controinteressati-column"],
     filterClass: ["filter-column", "controinteressati-column"],
@@ -352,7 +352,7 @@ export const cols: ColonnaBds[] = [
     field: "esito",
     header: "Esito",
     filterField: "registroAccessi.esito",
-    // sortField: "stato",
+    sortField: "registroAccessi.esito",
     style: {},
     headerClass: ["header-column", "esito-column"],
     filterClass: ["filter-column", "esito-column"],
@@ -365,8 +365,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "provvedimentoFinale",
     header: "Provvedimento Finale",
-    //todo fix this filter
     filterField: "provvedimentoFinale",
+    //todo fix this sort
     // sortField: "datiRegistrazio",
     style: {},
     headerClass: ["header-column", "provvedimentoFinale-column"],
@@ -380,8 +380,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataChiusura",
     header: "Data Chiusura",
-    //todo fix this filter
     filterField: "dataChiusura",
+    //todo fix this sort
     //sortField: "",
     style: {},
     headerClass: ["header-column", "dataChiusura-column"],
@@ -397,7 +397,7 @@ export const cols: ColonnaBds[] = [
     header: "Motivazione",
     // todo: need a tscol
     filterField: "registroAccessi.motivazione",
-    // sortField: "stato",
+    sortField: "registroAccessi.motivazione",
     style: {},
     headerClass: ["header-column", "motivazione-column"],
     filterClass: ["filter-column", "motivazione-column"],
@@ -698,6 +698,13 @@ export const esitoFields = [
   { value: EsitoIter.RIFIUTO_PARZIALE, nome: "Rifiuto Parziale" },
   { value: EsitoIter.RIFIUTO_TOTALE, nome: "Rifiuto Totale" },
   { value: EsitoIter.RITIRATO, nome: "Ritirato" },
+]
+
+export const esecutivitaFields = [
+  { value: Esecutivita.ANNULLATA, nome: "Annullata" },
+  { value: Esecutivita.ESECUTIVA, nome: "Esecutiva" },
+  { value: Esecutivita.IN_ATTESA, nome: "In Attesa" },
+  { value: Esecutivita.NON_ESECUTIVA, nome: "Non Esecutiva" },
 ]
 
 
