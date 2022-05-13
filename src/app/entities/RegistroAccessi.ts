@@ -15,8 +15,8 @@ export class RegistroAccessi implements NextSdrEntity {
     };
 }
 export enum EsitoIter {
-    ACCOLTO,
-    RIFIUTO_PARZIALE,
-    RIFIUTO_TOTALE,
-    RITIRATO
+    ACCOLTO = "ACCOLTO",
+    RIFIUTO_PARZIALE = "RIFIUTO_PARZIALE",
+    RIFIUTO_TOTALE = "RIFIUTO_TOTALE",
+    RITIRATO = "RITIRATO"
 }
