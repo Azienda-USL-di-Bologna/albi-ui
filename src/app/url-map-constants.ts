@@ -170,7 +170,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
-    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/registro-accessi" :  {
+    "https://arena.internal.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.TEST,
