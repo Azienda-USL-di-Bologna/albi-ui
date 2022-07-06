@@ -46,6 +46,7 @@ export class PubblicazioneDetailComponent implements OnInit {
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
         this.fieldsToUse = alboFields;
+        this.filterAllegatoFromPeriodo();
         break;
       case TipiTabellaAlbi.PROFILO_COMMITTENTE:
         this.fieldsToUse = profComFields;
@@ -118,6 +119,21 @@ export class PubblicazioneDetailComponent implements OnInit {
         }
       });
     /*  } */
+  }
+
+  public filterAllegatoFromPeriodo(){
+    this.pubElement.allegatiList = this.pubElement.allegatiList.filter(al => {
+      switch(al.tipoAllegato){
+        case "RELATA":
+          if (this.pubElement.periodoPubblicazioneList.find(pr => pr['fk_idRelata'].id === al.id)) {
+            return true;
+          }else{
+            return false;
+          }
+        case "STAMPA_UNICA":
+          return true;
+      }
+    })
   }
 
 }

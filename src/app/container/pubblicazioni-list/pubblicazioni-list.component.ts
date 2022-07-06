@@ -9,7 +9,7 @@ import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';
 import { ViewChild } from '@angular/core';
 import { ColumnFilter, Table } from 'primeng/table';
-import { Pubblicazione } from 'src/app/entities/Pubblicazione'; 
+import { Pubblicazione, TipologiaAlbo } from 'src/app/entities/Pubblicazione'; 
 import { ViewChildren } from '@angular/core';
 import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
@@ -18,6 +18,8 @@ import { AutoComplete } from 'primeng/autocomplete';
 import { Dropdown } from 'primeng/dropdown';
 import { Relazione } from 'src/app/entities/TipoDocumento';
 import { Utils } from 'src/app/utilities/utils';
+import { PubblicazioneAlboAttiva } from 'src/app/entities/PubblicazioneAlboAttiva';
+import { PubblicazioniAlboAttiveListService } from './pubblicazioniAlboAttive-list.service';
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -68,6 +70,7 @@ export class PubblicazioniListComponent implements OnInit {
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
 
   constructor(private pubblicazioniListService: PubblicazioniListService,
+    private pubblicazioniAlboAttiveListService: PubblicazioniAlboAttiveListService,
     private messageService: MessageService,
     private datepipe: DatePipe
   ) { } 
@@ -118,45 +121,103 @@ export class PubblicazioniListComponent implements OnInit {
       this.loadPubblicazioniListSubscription = null;
     }
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
-    this.loadPubblicazioniListSubscription = this.pubblicazioniListService.getData(
-      this.projectionToUse,
-      filtersAndSorts,
-      buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
-      this.pageConf).subscribe({
-        next:(data: any) => {
-          //console.log(data);
-          this.totalRecords = data.page.totalElements;
-          this.loading = false;
-
-          if (this.resetPubblicazioniArrayLenght) {
-            /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
-              in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
-              ps:a quanto pare la proprietà totalRecords non è sufficiente. */
-            this.resetPubblicazioniArrayLenght = false;
-            this.dataTable.resetScrollTop();
-            this.pubblicazioni = Array.from({ length: this.totalRecords });
+    if (this.albo.tipo === TipiTabellaAlbi.ALBO){
+      this.loadPubblicazioniListSubscription = this.pubblicazioniAlboAttiveListService.getData(
+        this.projectionToUse,
+        filtersAndSorts,
+        buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
+        this.pageConf).subscribe({
+          next:(data: any) => {
+            this.loadDataAfterSubscribe(data);
+          },
+          error: ()=> {
+            this.messageService.add({
+              severity: "warn",
+              key: "pubblicazioniListToast",
+              summary: "Attenzione",
+              detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
+            });
           }
-          if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
-            /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
-            Se entro qui probabilmente ho fatto una ricerca */
-            Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(data.results)]);
-          } else {
-            Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(data.results)]);
+        });
+    } else {
+      this.loadPubblicazioniListSubscription = this.pubblicazioniListService.getData(
+        this.projectionToUse,
+        filtersAndSorts,
+        buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
+        this.pageConf).subscribe({
+          next:(data: any) => {
+            this.loadDataAfterSubscribe(data);
+          },
+          error: ()=> {
+            this.messageService.add({
+              severity: "warn",
+              key: "pubblicazioniListToast",
+              summary: "Attenzione",
+              detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
+            });
           }
-          this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
-          //console.log(this.pubblicazioni)
-      },
-        error: ()=> {
-          this.messageService.add({
-            severity: "warn",
-            key: "pubblicazioniListToast",
-            summary: "Attenzione",
-            detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
-          });
-        }
-      });
+        });
+      }
   }
 
+  private loadDataAfterSubscribe(data: any){
+    
+    //console.log(data);
+    this.totalRecords = data.page.totalElements;
+    this.loading = false;
+    var results = data.results;
+    
+    if (this.resetPubblicazioniArrayLenght) {
+      /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
+      in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
+      ps:a quanto pare la proprietà totalRecords non è sufficiente. */
+      this.resetPubblicazioniArrayLenght = false;
+      this.dataTable.resetScrollTop();
+      if (this.albo.tipo === TipiTabellaAlbi.ALBO){
+        results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(results);
+      }
+      this.pubblicazioni = Array.from({ length: this.totalRecords });
+    }
+    if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
+      /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
+      Se entro qui probabilmente ho fatto una ricerca */
+      Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(results)]);
+    } else {
+      Array.prototype.splice.apply(this.pubblicazioni, [this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows, ...this.setCustomProperties(results)]);
+    }
+    this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
+    //console.log(this.pubblicazioni)
+  }
+
+  /**
+   * Converto da PubblicazioneAlboAttiva a Pubblicazione
+   */
+  private convertPubblicazioneAlboAttivaIntoPubblicazione(pubblicazioniAlboAttivaList: any[]): Pubblicazione[]{
+    const pubList: Pubblicazione[] = [];
+    pubblicazioniAlboAttivaList.forEach(pubAA => {
+      const pub: Pubblicazione = new Pubblicazione;
+      pub.allegatiList = pubAA.allegatiList;
+      pub.annoPubblicazione = pubAA.annoPubblicazione;
+      pub.articolazione = pubAA.articolazione;
+      pub.dataInserimento = pubAA.dataInserimento;
+      pub.dataUltimaModifica = pubAA.dataUltimaModifica;
+      pub.id = pubAA.id;
+      pub.idApplicazione = pubAA.fk_idApplicazione;
+      pub.idAzienda = pubAA.fk_idAzienda;
+      pub.idProvvedimento = null;
+      pub.idRegistroAccessi = null;
+      pub.numeroPubblicazione = pubAA.numeroPubblicazione;
+      pub.oggetto = pubAA.oggetto;
+      pub.periodoPubblicazioneList = pubAA.periodoPubblicazioneList;
+      pub.pubblicazioneCommittente = null;
+      pub.sottoTipologiaAlbo = null;
+      pub.tipiDocumentiList = pubAA.tipiDocumentiList;
+      pub.tipologiaAlbo = TipologiaAlbo.ALBO;
+      pub.version = pubAA.version;
+      pubList.push(pub);
+    });
+    return pubList;
+  }
   
 
   /**
@@ -280,12 +341,34 @@ export class PubblicazioniListComponent implements OnInit {
   */
   private loadConfigurationAndSetItUp(): void {
     this.nomeOfCsvFile();
+    var protoCols;
     let colsToUse;  
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
         colsToUse = albiMainFieldsCols;
-        this.initialSortField = "periodoPubblicazioneList.dataDal";
-        this.projectionToUse = "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
+        this.initialSortField = "dataDal";
+        this.projectionToUse = "PubblicazioneAlboAttivaWithAllegatiListAndPeriodoPubblicazioneListAndTipiDocumentiList";
+
+        protoCols = cols.map(x => {
+          // con questo map tolgo il la parte periodoPubblicazioneList da filtro e ordinamento 
+          // cosi che la riceca possa essere eseguita correttamente su pubblicazioniAlboAttive
+          const stringToReplace = "periodoPubblicazioneList.";
+          if (x.filterField.startsWith(stringToReplace)) {
+            x.filterField = x.filterField.replace(stringToReplace,"")
+          }
+          if (typeof(x.sortField) === "string") {
+            if (x.sortField.startsWith(stringToReplace)) {
+              x.sortField = x.sortField.replace(stringToReplace,"")
+            }
+          } else if (typeof(x.sortField) === "object"){
+            x.sortField.forEach(x => {
+              if (x.startsWith(stringToReplace)) {
+                x = x.replace(stringToReplace,"")
+              }
+            })
+          }
+          return x;
+        });
         break;
       case TipiTabellaAlbi.PROVVEDIMENTI:
         colsToUse = provvedimentiFieldsCols;
@@ -310,9 +393,9 @@ export class PubblicazioniListComponent implements OnInit {
 
     this.cols = [];
     colsToUse.forEach(x => {
-      this.cols.push(cols.find(y => y.field == x))
+      this.cols.push(protoCols.find(y => y.field == x))
     });
-//    console.log('le colonne sono ', this.cols);
+    // console.log('le colonne sono ', this.cols);
 
   }
 
@@ -325,7 +408,9 @@ export class PubblicazioniListComponent implements OnInit {
   */
   private buildCustomFilterAndSort(): FiltersAndSorts {
     const filterAndSort = new FiltersAndSorts();    
-    filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));    
+    if (this.albo.tipo !== TipiTabellaAlbi.ALBO) {
+      filterAndSort.addFilter(new FilterDefinition("tipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.tipo));    
+    }
     filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
     if(this.albo.tipo == TipiTabellaAlbi.PROFILO_COMMITTENTE || this.albo.tipo == TipiTabellaAlbi.PROVVEDIMENTI){
       filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.string.equals, this.albo.specifica));      
@@ -336,6 +421,9 @@ export class PubblicazioniListComponent implements OnInit {
         filterAndSort.addFilter(new FilterDefinition("pubblicazioneCommittente.codiceProfiloCommittente", FILTER_TYPES.string.contains,element));   
       })      
     }
+    // if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
+    //   filterAndSort.addAdditionalData(new AdditionalDataDefinition('OperationRequested', "FilterAlbo"));
+    // }
     //this is only for Registro Accessi if the user since tipo Documenti is an array and for filtering are nedded 2 conditions same time 
     //this case is managed bu backend interceptor
     //todo maybe is better to create tscol in db 
