@@ -15,10 +15,6 @@ import { QueryList } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar'; 
 import { AutoComplete } from 'primeng/autocomplete'; 
-import { Dropdown } from 'primeng/dropdown';
-import { Relazione } from 'src/app/entities/TipoDocumento';
-import { Utils } from 'src/app/utilities/utils';
-import { PubblicazioneAlboAttiva } from 'src/app/entities/PubblicazioneAlboAttiva';
 import { PubblicazioniAlboAttiveListService } from './pubblicazioniAlboAttive-list.service';
 @Component({
   selector: 'app-pubblicazioni-list',
