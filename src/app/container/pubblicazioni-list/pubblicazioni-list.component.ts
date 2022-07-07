@@ -169,10 +169,10 @@ export class PubblicazioniListComponent implements OnInit {
       ps:a quanto pare la proprietà totalRecords non è sufficiente. */
       this.resetPubblicazioniArrayLenght = false;
       this.dataTable.resetScrollTop();
-      if (this.albo.tipo === TipiTabellaAlbi.ALBO){
-        results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(results);
-      }
       this.pubblicazioni = Array.from({ length: this.totalRecords });
+    }
+    if (this.albo.tipo === TipiTabellaAlbi.ALBO){
+      results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(results);
     }
     if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
       /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
