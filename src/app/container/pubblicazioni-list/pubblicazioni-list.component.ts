@@ -337,7 +337,7 @@ export class PubblicazioniListComponent implements OnInit {
   */
   private loadConfigurationAndSetItUp(): void {
     this.nomeOfCsvFile();
-    var protoCols;
+    var protoCols = cols;
     let colsToUse;  
     switch (this.albo.tipo) {
       case TipiTabellaAlbi.ALBO:
@@ -409,7 +409,7 @@ export class PubblicazioniListComponent implements OnInit {
     }
     filterAndSort.addFilter(new FilterDefinition("idAzienda.id", FILTER_TYPES.string.equals, this.albo.azienda));
     if(this.albo.tipo == TipiTabellaAlbi.PROFILO_COMMITTENTE || this.albo.tipo == TipiTabellaAlbi.PROVVEDIMENTI){
-      filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.string.equals, this.albo.specifica));      
+      filterAndSort.addFilter(new FilterDefinition("sottoTipologiaAlbo", FILTER_TYPES.not_string.equals, this.albo.specifica));      
       //filterAndSort.addSort(new SortDefinition("dataAl", SORT_MODES.desc));
     }
     if(this.albo.specifica == SpecificheTabellaAlbi.ESITI){
