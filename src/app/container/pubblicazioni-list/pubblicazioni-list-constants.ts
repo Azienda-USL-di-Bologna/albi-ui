@@ -222,8 +222,8 @@ export const cols: ColonnaBds[] = [
   {
     field: "dataRegistrazione",
     header: "Data registrazione",
-    filterField: "tipiDocumentiList.dataRegistro",
-    sortField: "tipiDocumentiList.dataRegistro",
+    filterField: "tipiDocumentiList.dataDocumento",
+    sortField: "tipiDocumentiList.dataDocumento",
     style: {},
     headerClass: ["header-column", "data-registrazione-column"],
     filterClass: ["filter-column", "data-registrazione-column"],

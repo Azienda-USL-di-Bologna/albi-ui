@@ -49,6 +49,15 @@ export const ENTITIES_STRUCTURE: EntitiesStructure = {
             collectionResourceRel: "pubblicazione",
             keyName: "id"
         },
+        pubblicazionealboattiva: {
+            path: "pubblicazionealboattiva",
+            standardProjections: {}
+            ,
+            customProjections: {
+            },
+            collectionResourceRel: "pubblicazionealboattiva",
+            keyName: "id"
+        },
         azienda: {
             path: "azienda",
             standardProjections: {}
