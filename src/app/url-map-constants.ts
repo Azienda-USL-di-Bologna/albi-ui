@@ -177,6 +177,56 @@ export const URL_MAP = {
         azienda: "auslbo",
     }as Albo,
 
+    //AZERO TEST URL
+    "https://albi-test.azero.veneto.it/albi/albo" : {
+        tipo: TipiTabellaAlbi.ALBO,
+        specifica:  null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/albo/index_dirigenti.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.DIRIGENTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/albo/index_politici.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.POLITICI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/profilo-committente/#/atti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/profilo-committente/#/procedure" : {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.PROCEDURE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/profilo-committente/#/esiti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ESITI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/profilo-committente/#/determine" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi-test.azero.veneto.it/albi/registro-accessi" :  {
+        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
+        specifica: null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+
      //AOSPBO TEST URL
      "https://babeltest-aospbo.avec.emr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -827,6 +877,56 @@ export const URL_MAP = {
         azienda: "aospfe",
     }as Albo,
 
+    //AZERO PROD URL
+    "https://albi.azero.veneto.it/albi/albo" : {
+        tipo: TipiTabellaAlbi.ALBO,
+        specifica:  null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/albo/index_dirigenti.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.DIRIGENTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/albo/index_politici.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.POLITICI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/profilo-committente/#/atti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/profilo-committente/#/procedure" : {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.PROCEDURE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/profilo-committente/#/esiti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ESITI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/profilo-committente/#/determine" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/registro-accessi" :  {
+        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
+        specifica: null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+
     //AUSLPR PROD URL
     "http://albonline.ausl.pr.it/" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -876,6 +976,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslpr",
     }as Albo,
+    
         
     //AOSPPR PROD URL
     "http://albonline.ao.pr.it/" : {
