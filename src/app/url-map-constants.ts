@@ -3,63 +3,63 @@ import { albiMainFieldsCols } from "./container/pubblicazioni-list/pubblicazioni
 
 
 export const URL_BACKEND = {
-    LOCALHOST: "https://localhost:10010/albi-api/resources",
-    SVILUPPO: "https://localhost:10010/albi-api/resources",
-    TEST: "https://localhost:10010/albi-api/resources",
-    PROD: "https://localhost:10010/albi-api/resources"
+    LOCALHOST: "http://localhost:10010/albi-api/resources",
+    SVILUPPO: "http://localhost:10010/albi-api/resources",
+    TEST: "http://localhost:10010/albi-api/resources",
+    PROD: "http://localhost:10010/albi-api/resources"
 }
 
 export const URL_MAP = {
-    "https://localhost:4200" :  {
+    "http://localhost:4200" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     } as Albo,
-    "https://localhost:4200/index_dirigenti.html" :  {
+    "http://localhost:4200/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/index_politici.html" : {
+    "http://localhost:4200/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/profilo-committente/#/atti" :  {
+    "http://localhost:4200/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/profilo-committente/#/determine" : {
+    "http://localhost:4200/profilo-committente/#/determine" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/profilo-committente/#/procedure" : {
+    "http://localhost:4200/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/profilo-committente/#/esiti" :  {
+    "http://localhost:4200/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
-    "https://localhost:4200/registro-accessi" :  {
+    "http://localhost:4200/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
