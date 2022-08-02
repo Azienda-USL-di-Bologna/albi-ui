@@ -546,13 +546,13 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aosppr",
     }as Albo,
-    "https://babeltest-auslpr.avec.emr.it/profilo-committente/#/atti" :  {
+    "https://babeltest-aopr.avec.emr.it/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aosppr",
     }as Albo,
-    "https://babeltest-auslpr.avec.emr.it/profilo-committente/#/procedure" : {
+    "https://babeltest-aopr.avec.emr.it/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.TEST,
@@ -564,13 +564,13 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aosppr",
     }as Albo,
-    "https://babeltest-auslpr.avec.emr.it/profilo-committente/#/determine" :  {
+    "https://babeltest-aopr.avec.emr.it/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aosppr",
     }as Albo,
-    "https://babeltest-auslpr.avec.emr.it/registro-accessi" :  {
+    "https://babeltest-aopr.avec.emr.it/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.TEST,
