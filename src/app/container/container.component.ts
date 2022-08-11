@@ -1,15 +1,12 @@
 import { Input, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../albi-constants';
+import { Albo } from '../albi-constants';
 import { AziendaService } from '../services/azienda.service';
-import { URL_MAP } from '../url-map-constants';
 import { MessageService } from 'primeng/api';
 import { Azienda } from '../entities/Azienda';
 import { Pubblicazione } from '../entities/Pubblicazione';
 import { ParametersLoadService } from '../services/parameters-load.service';
 import { Parameters } from '../utilities/parameters';
-import { Table } from 'primeng/table';
 import { PubblicazioniListComponent } from './pubblicazioni-list/pubblicazioni-list.component';
 
 @Component({
