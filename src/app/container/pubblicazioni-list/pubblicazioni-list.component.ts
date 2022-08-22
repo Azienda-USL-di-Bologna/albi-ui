@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
+import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@bds/next-sdr";
+import { ColonnaBds, CsvExtractor } from "@bds/common-tools";
 import { Subscription } from 'rxjs';
-import { buildLazyEventFiltersAndSorts, ColonnaBds, CsvExtractor } from "@bds/primeng-plugin";
+import { buildLazyEventFiltersAndSorts } from "@bds/primeng-plugin";
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../../albi-constants';
 import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';

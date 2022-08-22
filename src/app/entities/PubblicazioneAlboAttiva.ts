@@ -1,4 +1,4 @@
-import { NextSdrEntity,  NextSDRDateTypes, NextSDRDateInformation } from "@nfa/next-sdr";
+import { NextSdrEntity,  NextSDRDateTypes, NextSDRDateInformation } from "@bds/next-sdr";
 import { Allegato } from "./Allegato";
 import { Applicazione } from "./Applicazione";
 import { Azienda } from "./Azienda";

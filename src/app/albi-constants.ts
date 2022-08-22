@@ -1,4 +1,4 @@
-import { EntitiesConfiguration } from "@nfa/next-sdr";
+import { EntitiesConfiguration } from "@bds/next-sdr";
 import { Azienda } from "./entities/Azienda";
 
 
