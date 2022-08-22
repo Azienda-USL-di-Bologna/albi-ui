@@ -1,6 +1,6 @@
-import { FILTER_TYPES, NextSDRDateTypes } from "@nfa/next-sdr";
-import { ColonnaBds } from "@bds/primeng-plugin";
-import { Esecutivita, Registro, Relazione } from "src/app/entities/TipoDocumento";
+import { FILTER_TYPES, NextSDRDateTypes } from "@bds/next-sdr";
+import { ColonnaBds } from "@bds/common-tools";
+import { Esecutivita, Registro } from "src/app/entities/TipoDocumento";
 import { CodiceName, CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommittente";
 import { Utils } from "src/app/utilities/utils";
 import { EsitoIter } from "src/app/entities/RegistroAccessi";

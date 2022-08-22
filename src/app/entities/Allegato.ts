@@ -1,4 +1,4 @@
-import { NextSdrEntity, NextSDRDateInformation } from "@nfa/next-sdr";
+import { NextSdrEntity, NextSDRDateInformation } from "@bds/next-sdr";
 import { Pubblicazione } from "./Pubblicazione";
 
 export class Allegato implements NextSdrEntity {
