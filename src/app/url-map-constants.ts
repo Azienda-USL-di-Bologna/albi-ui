@@ -578,49 +578,49 @@ export const URL_MAP = {
     }as Albo,
 
     //AUSLBO PROD URL
-    "https://albonline.ausl.bologna.it" : {
+    "https://albonline.ausl.bologna.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/index_dirigenti.html" : {
+    "https://trasparenza.ausl.bologna.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/index_politici.html" : {
+    "https://trasparenza.ausl.bologna.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/profilo-committente/#/atti" :  {
+    "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/profilo-committente/#/procedure" : {
+    "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/profilo-committente/#/determine" :  {
+    "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bo.it/pub/registro-accessi" :  {
+    "https://trasparenza.ausl.bo.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
@@ -628,49 +628,49 @@ export const URL_MAP = {
     }as Albo,
 
      //AOSPBO PROD URL
-     "https://albonline.aosp.bo.it" : {
+     "https://albonline.aosp.bo.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/index_dirigenti.html" : {
+    "https://trasparenza.aosp.bo.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/index_politici.html" : {
+    "https://trasparenza.aosp.bo.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/profilo-committente/#/atti" :  {
+    "https://trasparenza.aosp.bo.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/profilo-committente/#/procedure" : {
+    "https://trasparenza.aosp.bo.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza.aosp.bo.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/profilo-committente/#/determine" :  {
+    "https://trasparenza.aosp.bo.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
-    "https://trasparenza.aosp.bo.it/registro-accessi" :  {
+    "https://trasparenza.aosp.bo.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
@@ -678,49 +678,49 @@ export const URL_MAP = {
     }as Albo,
 
     //IOR PROD URL
-    "https://albonline.ior.it" : {
+    "https://albonline.ior.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/index_dirigenti.html" : {
+    "https://trasparenza.ior.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/index_politici.html" : {
+    "https://trasparenza.ior.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/profilo-committente/#/atti" :  {
+    "https://trasparenza.ior.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/profilo-committente/#/procedure" : {
+    "https://trasparenza.ior.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza.ior.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/profilo-committente/#/determine" :  {
+    "https://trasparenza.ior.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-    "https://trasparenza.ior.it/registro-accessi" :  {
+    "https://trasparenza.ior.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
@@ -728,49 +728,49 @@ export const URL_MAP = {
     }as Albo,
      
     //AUSLIM PROD URL
-    "https://albonline.ausl.imola.bo.it" : {
+    "https://albonline.ausl.imola.bo.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/index_dirigenti.html" : {
+    "https://trasparenza.ausl.imola.bo.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/index_politici.html" : {
+    "https://trasparenza.ausl.imola.bo.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/profilo-committente/#/atti" :  {
+    "https://trasparenza.ausl.imola.bo.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/profilo-committente/#/procedure" : {
+    "https://trasparenza.ausl.imola.bo.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza.ausl.imola.bo.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/profilo-committente/#/determine" :  {
+    "https://trasparenza.ausl.imola.bo.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    "https://trasparenza.ausl.imola.bo.it/registro-accessi" :  {
+    "https://trasparenza.ausl.imola.bo.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
@@ -778,49 +778,49 @@ export const URL_MAP = {
     }as Albo,
     
     //AUSLFE PROD URL
-    "https://albonline.ausl.fe.it" : {
+    "https://albonline.ausl.fe.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/index_dirigenti.html" : {
+    "https://trasparenza.ausl.fe.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/index_politici.html" : {
+    "https://trasparenza.ausl.fe.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/profilo-committente/#/atti" :  {
+    "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/profilo-committente/#/procedure" : {
+    "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/profilo-committente/#/determine" :  {
+    "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
-    "https://trasparenza.ausl.fe.it/registro-accessi" :  {
+    "https://trasparenza.ausl.fe.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
@@ -828,55 +828,156 @@ export const URL_MAP = {
     }as Albo,
 
     //AOSPFE PROD URL
-    "https://albonline.ospfe.it" : {
+    "https://albonline.ospfe.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
         specifica:  null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/index_dirigenti.html" : {
+    "https://trasparenza-atti.ospfe.it/albi/index_dirigenti.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/index_politici.html" : {
+    "https://trasparenza-atti.ospfe.it/albi/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/profilo-committente/#/atti" :  {
+    "https://trasparenza-atti.ospfe.it/albi/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/profilo-committente/#/procedure" : {
+    "https://trasparenza-atti.ospfe.it/albi/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/profilo-committente/#/esiti" :  {
+    "https://trasparenza-atti.ospfe.it/albi/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/profilo-committente/#/determine" :  {
+    "https://trasparenza-atti.ospfe.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
-    "https://trasparenza-atti.ospfe.it/registro-accessi" :  {
+    "https://trasparenza-atti.ospfe.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
 
+    //AUSLPR PROD URL
+    "https://albonline.ausl.pr.it/albi" : {
+        tipo: TipiTabellaAlbi.ALBO,
+        specifica:  null,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/index_dirigenti.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.DIRIGENTI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/index_politici.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.POLITICI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/atti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/procedure" : {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.PROCEDURE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/esiti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ESITI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/determine" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/registro-accessi" :  {
+        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
+        specifica: null,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    
+        
+    //AOSPPR PROD URL
+    "https://albonline.ao.pr.it/albi" : {
+        tipo: TipiTabellaAlbi.ALBO,
+        specifica:  null,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/index_dirigenti.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.DIRIGENTI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/index_politici.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.POLITICI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/profilo-committente/#/atti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/profilo-committente/#/procedure" : {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.PROCEDURE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/profilo-committente/#/esiti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ESITI,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/profilo-committente/#/determine" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+    "https://trasparenza.ao.pr.it/albi/registro-accessi" :  {
+        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
+        specifica: null,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
+ 
     //AZERO PROD URL
     "https://albi.azero.veneto.it/albi/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -925,108 +1026,5 @@ export const URL_MAP = {
         specifica: null,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "azero",
-    }as Albo,
-
-    //AUSLPR PROD URL
-    "https://albonline.ausl.pr.it/" : {
-        tipo: TipiTabellaAlbi.ALBO,
-        specifica:  null,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/index_dirigenti.html" : {
-        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
-        specifica: SpecificheTabellaAlbi.DIRIGENTI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/index_politici.html" : {
-        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
-        specifica: SpecificheTabellaAlbi.POLITICI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/profilo-committente/#/atti" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.ATTI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/profilo-committente/#/procedure" : {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.PROCEDURE,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/profilo-committente/#/esiti" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.ESITI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/profilo-committente/#/determine" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.DETERMINE,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    "https://trasparenza.ausl.pr.it/registro-accessi" :  {
-        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
-        specifica: null,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "auslpr",
-    }as Albo,
-    
-        
-    //AOSPPR PROD URL
-    "https://albonline.ao.pr.it/" : {
-        tipo: TipiTabellaAlbi.ALBO,
-        specifica:  null,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/index_dirigenti.html" : {
-        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
-        specifica: SpecificheTabellaAlbi.DIRIGENTI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/index_politici.html" : {
-        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
-        specifica: SpecificheTabellaAlbi.POLITICI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/profilo-committente/#/atti" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.ATTI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/profilo-committente/#/procedure" : {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.PROCEDURE,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/profilo-committente/#/esiti" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.ESITI,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/profilo-committente/#/determine" :  {
-        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
-        specifica:  SpecificheTabellaAlbi.DETERMINE,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
-    }as Albo,
-    "https://trasparenza.ao.pr.it/registro-accessi" :  {
-        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
-        specifica: null,
-        ambiente: AmbientiTabellaAlbi.PROD,
-        azienda: "aosppr",
     }as Albo
-    
-
 }
