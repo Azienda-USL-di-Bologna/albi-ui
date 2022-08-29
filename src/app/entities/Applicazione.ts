@@ -1,4 +1,4 @@
-import { NextSdrEntity, NextSDRDateInformation } from "@nfa/next-sdr";
+import { NextSdrEntity, NextSDRDateInformation } from "@bds/next-sdr";
 
 export class Applicazione implements NextSdrEntity {
     id: number;

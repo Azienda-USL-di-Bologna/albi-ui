@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf, SortDefinition, SORT_MODES } from "@nfa/next-sdr";
+import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@bds/next-sdr";
+import { ColonnaBds, CsvExtractor } from "@bds/common-tools";
 import { Subscription } from 'rxjs';
-import { buildLazyEventFiltersAndSorts, ColonnaBds, CsvExtractor } from "@bds/primeng-plugin";
+import { buildLazyEventFiltersAndSorts } from "@bds/primeng-plugin";
 import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from '../../albi-constants';
 import { ExtendedPubblicazione } from './extended-pubblicazione';
 import { PubblicazioniListService } from './pubblicazioni-list.service';
@@ -117,7 +118,7 @@ export class PubblicazioniListComponent implements OnInit {
       this.loadPubblicazioniListSubscription = null;
     }
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
-    if (this.albo.tipo === TipiTabellaAlbi.ALBO){
+    if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
       this.loadPubblicazioniListSubscription = this.pubblicazioniAlboAttiveListService.getData(
         this.projectionToUse,
         filtersAndSorts,
@@ -161,7 +162,7 @@ export class PubblicazioniListComponent implements OnInit {
     //console.log(data);
     this.totalRecords = data.page.totalElements;
     this.loading = false;
-    var results = data.results;
+    let results = data.results;
     
     if (this.resetPubblicazioniArrayLenght) {
       /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
@@ -479,7 +480,8 @@ export class PubblicazioniListComponent implements OnInit {
       mode: "PAGE_NO_COUNT"
     };
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
-    this.pubblicazioniListService.getData(
+    const serviceToUse = this.albo.tipo === TipiTabellaAlbi.ALBO ? this.pubblicazioniAlboAttiveListService : this.pubblicazioniListService;
+    serviceToUse.getData(
       this.projectionToUse,
       filtersAndSorts,
       buildLazyEventFiltersAndSorts(this.storedLazyLoadEvent, this.cols, this.datepipe),
@@ -487,6 +489,9 @@ export class PubblicazioniListComponent implements OnInit {
       .subscribe(
         res => {
           if (res && res.results) {
+            if (this.albo.tipo === TipiTabellaAlbi.ALBO){
+              res.results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(res.results);
+            }
             tableTemp.value = this.setCustomProperties(res.results);
             console.log(tableTemp.value) 
 

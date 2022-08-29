@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { NextSDREntityProvider } from '@nfa/next-sdr';
+import { NextSDREntityProvider } from '@bds/next-sdr';
 import { HttpClient } from '@angular/common/http';
 import { ENTITIES_STRUCTURE, getInternautaUrl } from '../albi-constants';
 import { DatePipe } from '@angular/common';

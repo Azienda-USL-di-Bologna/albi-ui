@@ -1,4 +1,4 @@
-import { NextSdrEntity, ForeignKey, NextSDRDateTypes, NextSDRDateInformation } from "@nfa/next-sdr";
+import { NextSdrEntity, ForeignKey, NextSDRDateTypes, NextSDRDateInformation } from "@bds/next-sdr";
 import { Allegato } from './Allegato';
 import { Pubblicazione } from "./Pubblicazione";
 

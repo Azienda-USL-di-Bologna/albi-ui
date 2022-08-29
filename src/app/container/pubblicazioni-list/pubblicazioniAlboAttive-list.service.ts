@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { NextSDREntityProvider } from '@nfa/next-sdr';
+import { NextSDREntityProvider } from '@bds/next-sdr';
 import { ENTITIES_STRUCTURE, getInternautaUrl } from '../../albi-constants';
 
 @Injectable({
