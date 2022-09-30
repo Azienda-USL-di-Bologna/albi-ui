@@ -111,7 +111,7 @@ export const profComFields = [
     },
     {
       field: "dataEsecutivitaVisualizzazione",
-      header: "Dati Esecutivita",
+      header: "Dati Esecutività",
       type: "date-1"
     },
     {
