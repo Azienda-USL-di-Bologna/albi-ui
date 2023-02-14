@@ -43,9 +43,10 @@
   <ng-template pTemplate>
     <app-pubblicazioni-list #list 
       class="pubblicazioni-list" 
-      [azienda]="azienda" [albo]="albo" 
+     
+      [albo]="albo" 
       (showRightPanel)="manageRowSelected($event)" 
-      (showSpinning)="  showSpinningClass($event)">
+      (showSpinning)="showSpinningClass($event)"><!--  [azienda]="azienda"  -->
     </app-pubblicazioni-list>
   </ng-template>
   <ng-template pTemplate>
