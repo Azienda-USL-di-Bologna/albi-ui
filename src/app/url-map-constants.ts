@@ -670,7 +670,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
-    "https://trasparenza.ausl.bologna.it/pub/registro-accessi" :  {
+    "https://trasparenza.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.PROD,
