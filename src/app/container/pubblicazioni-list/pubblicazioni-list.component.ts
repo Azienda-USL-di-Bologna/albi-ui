@@ -132,7 +132,7 @@ export class PubblicazioniListComponent implements OnInit {
               severity: "warn",
               key: "pubblicazioniListToast",
               summary: "Attenzione",
-              detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
+              detail: `Si è verificato un errore nel caricamento. Riprovare più tardi.`
             });
           }
         });
@@ -150,7 +150,7 @@ export class PubblicazioniListComponent implements OnInit {
               severity: "warn",
               key: "pubblicazioniListToast",
               summary: "Attenzione",
-              detail: `Si è verificato un errore nel caricamento, contattare Babelcare`
+              detail: `Si è verificato un errore nel caricamento. Riprovare più tardi.`
             });
           }
         });
