@@ -58,7 +58,7 @@ export class PubblicazioniListComponent implements OnInit {
   @Output() showRightPanel = new EventEmitter<{showPanel: boolean, rowSelected: Pubblicazione }>();
   @Output() showSpinning = new EventEmitter<{showSpinning: boolean}>();
  
-  @Input() azienda: string;
+  //@Input() azienda: string;
   @Input() albo: Albo;
 
   
