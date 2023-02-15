@@ -49,6 +49,24 @@
           </button>
         </div>
         <div *ngSwitchCase="'datiRegistro'" class="search-wrapper">
+          <p-columnFilter #colfilterRegistro2
+            field="tipiDocumentiList.codiceRegistro" 
+            matchMode="in" 
+            [showMenu]="false"
+            [showClearButton]="false">
+            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+              <p-dropdown #dropdownRegistro2 
+                [options]="registroFiltrabili2"
+                [(ngModel)]="selectedRegistroFiltrabili2.value"
+                optionValue="value" 
+                optionLabel="nome"
+                [showClear]="true"
+                (onChange)="filter($event.value)" 
+                appendTo="body" 
+                placeholder="Scegli registro">
+              </p-dropdown>
+            </ng-template>
+          </p-columnFilter>
           <p-columnFilter #colfilterDatiRegistro 
             type="numeric" 
             [field]="col.filterField"
