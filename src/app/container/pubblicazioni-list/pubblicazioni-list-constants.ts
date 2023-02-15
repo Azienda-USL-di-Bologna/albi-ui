@@ -665,6 +665,12 @@ export const registroFields = [
   { value: Registro.DELI, nome: "Deliberazioni"},
   { value: Registro.DETE, nome: "Determinazioni"}
 ]
+export const registroFields2 = [
+  /* { value: null, nome: "TUTTI"}, */
+  { value: [Registro.PG], nome: "Protocollo generale"},
+  { value: [Registro.DELI], nome: "Deliberazioni"},
+  { value: [Registro.DETE], nome: "Determinazioni"}
+]
 
 
 

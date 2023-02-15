@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields, registroFields2 } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
 import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@bds/next-sdr";
 import { ColonnaBds, CsvExtractor } from "@bds/common-tools";
@@ -38,8 +38,10 @@ export class PubblicazioniListComponent implements OnInit {
   public filtriPuliti: boolean = true;
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
-  public registroFiltrabili: ValueAndNomeObj[]= registroFields;  
-  public selectedRegistroFiltrabili: ValueAndNomeObj= registroFields[0];  
+  public registroFiltrabili: ValueAndNomeObj[]= registroFields;
+  public selectedRegistroFiltrabili: ValueAndNomeObj= registroFields[0];
+  public registroFiltrabili2: any = registroFields2;
+  public selectedRegistroFiltrabili2: any = { value: null, nome: ""};
   public esitoFiltrabili: ValueAndNomeObj[]= esitoFields;    
   public esecutivitaFiltrabili: ValueAndNomeObj[]= esecutivitaFields;    
   public selectCodiceEsitiItems = codiceEsitiFields;
