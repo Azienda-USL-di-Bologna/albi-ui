@@ -220,10 +220,10 @@ export const cols: ColonnaBds[] = [
     default: true
   },
   {
-    field: "dataRegistrazione",
+    field: "dataRegistro",
     header: "Data registrazione",
-    filterField: "tipiDocumentiList.dataDocumento",
-    sortField: "tipiDocumentiList.dataDocumento",
+    filterField: "tipiDocumentiList.dataRegistro",
+    sortField: "tipiDocumentiList.dataRegistro",
     style: {},
     headerClass: ["header-column", "data-registrazione-column"],
     filterClass: ["filter-column", "data-registrazione-column"],
@@ -434,7 +434,7 @@ export const profiloCommittenteFieldsCols: string[] = [
   "registro",
   "numeroRegistro",
   "annoRegistro",
-  "dataRegistrazione",
+  "dataRegistro",
   "dataPubblicazioneProfCom", 
   "oggetto",
   "articolazione",
@@ -565,7 +565,7 @@ export const colsCSV: any[] = [
     },
     header: "Data registrazione", 
     fieldType:  "date",
-    fieldId: "dataRegistrazione"
+    fieldId: "dataRegistro"
   },
   {
     field: (doc) => {
