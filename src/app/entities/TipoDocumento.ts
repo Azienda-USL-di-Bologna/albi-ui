@@ -8,7 +8,7 @@ export class TipoDocumento implements NextSdrEntity {
     registro: string;
     numeroRegistro: number;
     annoRegistro: number;
-    dataDocumento: Date;
+    dataRegistro: Date;
     codiceRegistro: Registro;
     idDocumento: string;
     tipologia: Documento;
@@ -21,7 +21,7 @@ export class TipoDocumento implements NextSdrEntity {
     version: string;
 
     nextSdrDateInformation : NextSDRDateInformation = {
-        dataDocumento: NextSDRDateTypes.ZonedDateTime,
+        dataRegistro: NextSDRDateTypes.ZonedDateTime,
         dataEsecutivita: NextSDRDateTypes.ZonedDateTime,
         dataAdozione: NextSDRDateTypes.ZonedDateTime
     };

@@ -442,7 +442,7 @@
             close
           </button>
         </div>
-        <div *ngSwitchCase="'dataRegistrazione'" class="search-wrapper">
+        <div *ngSwitchCase="'dataRegistro'" class="search-wrapper">
           <p-columnFilter #colfilterDataRegistrazione [field]="col.filterField" type="date" matchMode="is"
             [showMenu]="false" [showClearButton]="false">
             <ng-template pTemplate="filter" let-value let-filter="filterCallback">
@@ -754,7 +754,7 @@
         <div *ngSwitchCase="'annoRegistro'">
           {{rowData.annoRegistroVisualizzazione}}
         </div>
-        <div *ngSwitchCase="'dataRegistrazione'">
+        <div *ngSwitchCase="'dataRegistro'">
           {{rowData.dataRegistrazioneVisualizzazione | date:'dd/MM/yyyy'}}
         </div>
         <div *ngSwitchCase="'dataPubblicazioneProfCom'">
