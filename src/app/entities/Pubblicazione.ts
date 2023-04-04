@@ -46,6 +46,7 @@ export enum SottotipologiaAlbo {
 	ATTI,
 	PROCEDURE,
     ESITI,
-    DETERMINE
+    DETERMINE,
+    ATTI_DI_ESECUZIONE
 }
     
