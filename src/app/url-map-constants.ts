@@ -59,6 +59,13 @@ export const URL_MAP = {
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
+    "http://localhost:4200/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.SVILUPPO,
+        backend: URL_BACKEND.LOCALHOST,
+        azienda: "auslbo",
+    }as Albo,
     "http://localhost:4200/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -118,6 +125,13 @@ export const URL_MAP = {
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
+    "https://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.SVILUPPO,
+        backend: URL_BACKEND.SVILUPPO,
+        azienda: "auslbo",
+    }as Albo,
     "https://gdml.internal.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -167,6 +181,12 @@ export const URL_MAP = {
     "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "auslbo",
+    }as Albo,
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
@@ -220,6 +240,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "azero",
     }as Albo,
+    "https://albi-test.azero.veneto.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
     "https://albi-test.azero.veneto.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -267,6 +293,12 @@ export const URL_MAP = {
     "https://albi-test.aovr.veneto.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi-test.aovr.veneto.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aouivr",
     }as Albo,
@@ -320,6 +352,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aospbo",
     }as Albo,
+    "https://babeltest-aospbo.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aospbo",
+    }as Albo,
     "https://babeltest-aospbo.avec.emr.it/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -367,6 +405,12 @@ export const URL_MAP = {
     "https://babeltest-ior.avec.emr.it/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "ior",
+    }as Albo,
+    "https://babeltest-ior.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "ior",
     }as Albo,
@@ -420,6 +464,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslim",
     }as Albo,
+    "https://babeltest-auslim.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "auslim",
+    }as Albo,
     "https://babeltest-auslim.avec.emr.it/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -467,6 +517,12 @@ export const URL_MAP = {
     "https://babeltest-auslfe.avec.emr.it/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "auslfe",
+    }as Albo,
+    "https://babeltest-auslfe.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslfe",
     }as Albo,
@@ -520,6 +576,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aospfe",
     }as Albo,
+    "https://babeltest-aospfe.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aospfe",
+    }as Albo,
     "https://babeltest-aospfe.avec.emr.it/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -567,6 +629,12 @@ export const URL_MAP = {
     "https://babel-test.ausl.pr.it/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "auslpr",
+    }as Albo,
+    "https://babel-test.ausl.pr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslpr",
     }as Albo,
@@ -620,6 +688,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aosppr",
     }as Albo,
+    "https://babeltest-aopr.avec.emr.it/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aosppr",
+    }as Albo,
     "https://babeltest-aopr.avec.emr.it/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -667,6 +741,12 @@ export const URL_MAP = {
     "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslbo",
+    }as Albo,
+    "https://trasparenza.ausl.bologna.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslbo",
     }as Albo,
@@ -720,6 +800,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospbo",
     }as Albo,
+    "https://trasparenza.aosp.bo.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aospbo",
+    }as Albo,
     "https://trasparenza.aosp.bo.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -767,6 +853,12 @@ export const URL_MAP = {
     "https://trasparenza.ior.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "ior",
+    }as Albo,
+    "https://trasparenza.ior.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
@@ -820,6 +912,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
+    "https://trasparenza.ausl.imola.bo.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslim",
+    }as Albo,
     "https://trasparenza.ausl.imola.bo.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -867,6 +965,12 @@ export const URL_MAP = {
     "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslfe",
+    }as Albo,
+    "https://trasparenza.ausl.fe.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslfe",
     }as Albo,
@@ -920,6 +1024,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aospfe",
     }as Albo,
+    "https://trasparenza-atti.ospfe.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aospfe",
+    }as Albo,
     "https://trasparenza-atti.ospfe.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -967,6 +1077,12 @@ export const URL_MAP = {
     "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "auslpr",
+    }as Albo,
+    "https://trasparenza.ausl.pr.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslpr",
     }as Albo,
@@ -1021,6 +1137,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aosppr",
     }as Albo,
+    "https://trasparenza.ao.pr.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.PROD,
+        azienda: "aosppr",
+    }as Albo,
     "https://trasparenza.ao.pr.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -1068,6 +1190,12 @@ export const URL_MAP = {
     "https://albi.azero.veneto.it/albi/profilo-committente/#/determine" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "azero",
+    }as Albo,
+    "https://albi.azero.veneto.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "azero",
     }as Albo,
