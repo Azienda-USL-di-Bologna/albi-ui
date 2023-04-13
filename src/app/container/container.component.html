@@ -5,7 +5,7 @@
       class="logo-img-albi" >
   </div>
   <div class=" text-green-albi">
-    <div>{{albo.tipo.replace('_'," ") + (albo.specifica.replace('_'," ")?.replace('_'," ") != null ? " " + albo.specifica.replace('_'," ")?.replace('_'," ") : "") + " On Line " | titlecase }}</div>
+    <div>{{albo.tipo.replace('_'," ") + (albo.specifica.replace('_'," ") != null ? " " + albo.specifica.replace('_'," ").replace('_'," ") : "") + " On Line " | titlecase }}</div>
     <!-- PROGRESS SPINNER -->
     <span>
       <span *ngIf="exportCsvInProgress2" >
