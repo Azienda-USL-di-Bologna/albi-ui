@@ -9,21 +9,21 @@
 
 prp-header {
   div {
-    height: 42px !important;
+    height: 2.625rem !important;
     .logo {
-      height: 36px !important;
+      height: 2.25rem !important;
     }
   }
 }
 .p-datatable-header {
-  padding: 5px 10px !important;
+  padding: 0.313rem 0.6rem !important;
 }
 .p-menuitem-link {
-  padding: 10px 17px !important;
+  padding: 0.6rem 1.063rem !important;
 }
 
 .custom-primary-button {
-  border: 1px solid #203244 !important;
+  border: 0.06rem solid #203244 !important;
   background: #2e4a65 !important;
 }
 .custom-primary-button:hover {
@@ -36,7 +36,7 @@ prp-header {
 
 
 .p-button {
-  border: 1px solid #203244 !important;
+  border: 0.06rem solid #203244 !important;
   background: #2e4a65 !important;
   &:hover {
     border-color: #2e4a65 !important;
@@ -57,8 +57,8 @@ prp-header {
 // CHROME
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
 }
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
@@ -81,6 +81,38 @@ prp-header {
 // Misura temporanea per far andare la accordion dei destinatari.
 p-accordion {
   flex: 1 1 0;
+}
+
+// Responsive
+@media screen and (max-width: 1600px) {
+  html {
+    font-size: 95%;
+  }
+}
+@media screen and (max-width: 1500px) {
+  html {
+    font-size: 90%;
+  }
+}
+@media screen and (max-width: 1400px) {
+  html {
+    font-size: 85%;
+  }
+}
+@media screen and (max-width: 1300px) {
+  html {
+    font-size: 80%;
+  }
+}
+@media screen and (max-width: 1200px) {
+  html {
+    font-size: 75%;
+  }
+}
+@media screen and (max-width: 1100px) {
+  html {
+    font-size: 70%;
+  }
 }
 
 
