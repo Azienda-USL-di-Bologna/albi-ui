@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields, registroFields2 } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@bds/next-sdr";
+import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, SortDefinition, SORT_MODES, PagingConf } from "@bds/next-sdr";
 import { ColonnaBds, CsvExtractor } from "@bds/common-tools";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts } from "@bds/primeng-plugin";
@@ -445,6 +445,17 @@ export class PubblicazioniListComponent implements OnInit {
           filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinaleDate1',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataChiusura.value[1], "yyyy-MM-dd'T'HH:mm:ss Z")));
         }
       }
+    }
+
+    /**
+     * Aggiungo un sort per id alla tabella, in modo che, se viene selezionata
+     * una colonna con valori uguali, a ogni caricamento le righe siano sempre 
+     * ordinate allo stesso modo. Unica eccezzione è quando si filtra per oggetto,
+     * in questo caso il sort non viene inserito per dare priorità all'ordinamento
+     * per Ranking presente in quella colonna.
+     */
+    if(!this.storedLazyLoadEvent.filters.oggetto.value){
+      filterAndSort.addSort(new SortDefinition("id", SORT_MODES.desc));
     }
 
     return filterAndSort;
