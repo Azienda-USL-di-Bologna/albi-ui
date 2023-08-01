@@ -716,7 +716,7 @@
           {{rowData.esecutivitaVisualizzazione}}
         </div>
         <div *ngSwitchCase="'dataEsecutivita'">
-          {{rowData.tipiDocumentiList[0].dataEsecutivita | date:'dd/MM/yyyy'}}
+          {{rowData.tipiDocumentiList && rowData.tipiDocumentiList[0] ? rowData.tipiDocumentiList[0].dataEsecutivita | date:'dd/MM/yyyy' : ''}}
         </div>
         <div *ngSwitchCase="'dataAdozione'">
           {{rowData.dataAdozioneVisualizzazione | date:'dd/MM/yyyy'}}
