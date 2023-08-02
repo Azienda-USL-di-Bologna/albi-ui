@@ -34,7 +34,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set datiRegistroVisualizzazione(datiRegistroVisualizzazione: string) {
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       const pad: string = "0000000";
       this._datiRegistroVisualizzazione =
         this.tipiDocumentiList[0].registro + " " +
@@ -49,7 +49,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set esecutivitaVisualizzazione(esecutivitaVisualizzazione: string) {
     this._esecutivitaVisualizzazione = "";
-    if (this.tipiDocumentiList && this.tipiDocumentiList[0].esecutivita) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0] && this.tipiDocumentiList[0].esecutivita) {
       this._esecutivitaVisualizzazione = this.tipiDocumentiList[0].esecutivita.toString();
     }
   }
@@ -60,7 +60,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set dataEsecutivitaVisualizzazione(dataEsecutivitaVisualizzazione: Date) {
     this._dataEsecutivitaVisualizzazione = null;
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       this._dataEsecutivitaVisualizzazione = this.tipiDocumentiList[0].dataEsecutivita;
     }
   }
@@ -93,7 +93,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set dataAdozioneVisualizzazione(dataAdozioneVisualizzazione: Date) {
     this._dataAdozioneVisualizzazione = null;
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       this._dataAdozioneVisualizzazione = this.tipiDocumentiList[0].dataAdozione;
     }
   }
@@ -104,7 +104,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set registroVisualizzazione(registroVisualizzazione: string) {
     this._registroVisualizzazione = "";
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       this._registroVisualizzazione = this.tipiDocumentiList[0].registro.toString();
     }
   }
@@ -114,7 +114,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   }
 
   public set numeroRegistroVisualizzazione(numeroRegistroVisualizzazione: string) {
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       const pad: string = "0000000";
       this._numeroRegistroVisualizzazione = pad.substring(0, pad.length - this.tipiDocumentiList[0].numeroRegistro.toString().length) + this.tipiDocumentiList[0].numeroRegistro;
     }
@@ -126,7 +126,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set annoRegistroVisualizzazione(annoRegistroVisualizzazione: string) {
     this._annoRegistroVisualizzazione = "";
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       this._annoRegistroVisualizzazione = this.tipiDocumentiList[0].annoRegistro.toString();
     }
   }
@@ -137,7 +137,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
 
   public set dataRegistrazioneVisualizzazione(dataRegistrazioneVisualizzazione: Date) {
     this._dataRegistrazioneVisualizzazione = null;
-    if (this.tipiDocumentiList) {
+    if (this.tipiDocumentiList && this.tipiDocumentiList[0]) {
       this._dataRegistrazioneVisualizzazione = this.tipiDocumentiList[0].dataRegistro;
     }
   }
