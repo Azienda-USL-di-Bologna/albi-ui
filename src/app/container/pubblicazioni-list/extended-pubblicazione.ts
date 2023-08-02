@@ -182,7 +182,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set dataIniziativaVisualizzazione(dataIniziativaVisualizzazione: Date) {
     this._dataIniziativaVisualizzazione = null;
     if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo[TipologiaAlbo.REGISTRO_ACCESSI]) {
-      this._dataIniziativaVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE]).dataRegistro;
+      this._dataIniziativaVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE])?.dataRegistro;
     }
   }
 
@@ -193,7 +193,7 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set dataChiusuraVisualizzazione(dataChiusuraVisualizzazione: Date) {
     this._dataChiusuraVisualizzazione = null;
     if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo[TipologiaAlbo.REGISTRO_ACCESSI]) {
-      this._dataChiusuraVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE]).dataRegistro;
+      this._dataChiusuraVisualizzazione = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE])?.dataRegistro;
     }
   }
 
