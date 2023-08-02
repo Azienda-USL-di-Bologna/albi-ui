@@ -149,11 +149,13 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set attoDiIniziativaVisualizzazione(attoDiIniziativaVisualizzazione: string) {
     this._attoDiIniziativaVisualizzazione = null;
     if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo.REGISTRO_ACCESSI) {
-      const tipiDocumentiListIniziale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE])
-      const pad: string = "0000000";
-      this._attoDiIniziativaVisualizzazione = tipiDocumentiListIniziale.registro + " " +
-        pad.substring(0, pad.length - tipiDocumentiListIniziale.numeroRegistro.toString().length) +
-        tipiDocumentiListIniziale.numeroRegistro + "/" + tipiDocumentiListIniziale.annoRegistro;
+      const tipiDocumentiListIniziale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.INIZIALE]);
+      if (tipiDocumentiListIniziale) {
+        const pad: string = "0000000";
+        this._attoDiIniziativaVisualizzazione = tipiDocumentiListIniziale.registro + " " +
+          pad.substring(0, pad.length - tipiDocumentiListIniziale.numeroRegistro.toString().length) +
+          tipiDocumentiListIniziale.numeroRegistro + "/" + tipiDocumentiListIniziale.annoRegistro;
+      }
     }
   }
   public get provvedimentoFinaleVisualizzazione(): string {
@@ -163,11 +165,13 @@ export class ExtendedPubblicazione extends Pubblicazione {
   public set provvedimentoFinaleVisualizzazione(provvedimentoFinaleVisualizzazione: string) {
     this._provvedimentoFinaleVisualizzazione = null;
     if (this.tipiDocumentiList && this.tipologiaAlbo.toString() == TipologiaAlbo.REGISTRO_ACCESSI) {
-      const tipiDocumentiListIniziale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE])
-      const pad: string = "0000000";
-      this._provvedimentoFinaleVisualizzazione = tipiDocumentiListIniziale.registro + " " +
-        pad.substring(0, pad.length - tipiDocumentiListIniziale.numeroRegistro.toString().length) +
-        tipiDocumentiListIniziale.numeroRegistro + "/" + tipiDocumentiListIniziale.annoRegistro;
+      const tipiDocumentiListFinale = this.tipiDocumentiList.find(y => y.tipoRelazione.toString() == Relazione[Relazione.FINALE]);
+      if (tipiDocumentiListFinale) {
+        const pad: string = "0000000";
+        this._provvedimentoFinaleVisualizzazione = tipiDocumentiListFinale.registro + " " +
+          pad.substring(0, pad.length - tipiDocumentiListFinale.numeroRegistro.toString().length) +
+          tipiDocumentiListFinale.numeroRegistro + "/" + tipiDocumentiListFinale.annoRegistro;
+      }
     }
   }
 
