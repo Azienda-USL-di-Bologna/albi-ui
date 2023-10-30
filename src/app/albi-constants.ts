@@ -18,7 +18,8 @@ export enum SpecificheTabellaAlbi {
     PROCEDURE = "PROCEDURE",
     ESITI = "ESITI",
     DETERMINE = "DETERMINE",
-    ATTI_DI_ESECUZIONE = "ATTI_DI_ESECUZIONE"
+    ATTI_DI_ESECUZIONE = "ATTI_DI_ESECUZIONE",
+    LEGGE190 = "LEGGE190"
 }
 
 export enum AmbientiTabellaAlbi {
