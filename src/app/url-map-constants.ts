@@ -211,70 +211,70 @@ export const URL_MAP = {
         azienda: "auslbo",
     }as Albo,
 
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr" :  {
         tipo: TipiTabellaAlbi.ALBO,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     } as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/index_dirigenti.html" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/index_dirigenti.html" :  {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.DIRIGENTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/index_politici.html" : {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/index_politici.html" : {
         tipo: TipiTabellaAlbi.PROVVEDIMENTI,
         specifica: SpecificheTabellaAlbi.POLITICI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/profilo-committente/#/atti" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/atti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/profilo-committente/#/determine" : {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/determine" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.DETERMINE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/profilo-committente/#/procedure" : {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/procedure" : {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.PROCEDURE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/profilo-committente/#/esiti" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/esiti" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ESITI,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/profilo-committente/#/atti-di-esecuzione" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/atti-di-esecuzione" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/profilo-committente/#/legge190" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/profilo-committente/#/legge190" :  {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.LEGGE190,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
         backend: URL_BACKEND.LOCALHOST,
         azienda: "aouivr",
     }as Albo,
-    "https://gdml.internal.ausl.bologna.it/aouivr/albi/registro-accessi" :  {
+    "https://gdml.internal.ausl.bologna.it/albi/aouivr/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
