@@ -1,10 +1,11 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { Albo, TipiTabellaAlbi } from 'src/app/albi-constants';
+import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from 'src/app/albi-constants';
 import { Allegato } from 'src/app/entities/Allegato';
 import { Pubblicazione } from 'src/app/entities/Pubblicazione';
 import { CodiceProfiloCommittente } from 'src/app/entities/PubblicazioneCommittente';
 import { AllegatoService } from 'src/app/services/allegato.service';
-import { alboFields, profComFields } from './pubblicazione-detail-constants';
+import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFields } from './pubblicazione-detail-constants';
+import { ExtendedPubblicazione } from '../pubblicazioni-list/extended-pubblicazione';
 
 @Component({
   selector: 'app-pubblicazione-detail',
@@ -13,6 +14,7 @@ import { alboFields, profComFields } from './pubblicazione-detail-constants';
 })
 export class PubblicazioneDetailComponent implements OnInit {
 
+  @Input('albo') albo: Albo;
   _pubElement: Pubblicazione;
   get pubElement(): Pubblicazione {
     return this._pubElement;
@@ -20,11 +22,10 @@ export class PubblicazioneDetailComponent implements OnInit {
   @Input() set pubElement(value: Pubblicazione) {
     this._pubElement = value;
     this.publicazioneChanged();
-    if (this.fieldsToUse && this._pubElement.pubblicazioneCommittente) {
+    if (this.fieldsToUse && this._pubElement.pubblicazioneCommittente && this.albo.specifica !== SpecificheTabellaAlbi.LEGGE190) {
       this.checkAndUpdateFieldsToUse();
     }
   }
-  @Input('albo') albo: Albo;
   @Output('closeRightPanel') closeRightPanel = new EventEmitter();
   @ViewChild("anteprima") private anteprima: ElementRef;
 
@@ -49,8 +50,20 @@ export class PubblicazioneDetailComponent implements OnInit {
         this.filterAllegatoFromPeriodo();
         break;
       case TipiTabellaAlbi.PROFILO_COMMITTENTE:
-        this.fieldsToUse = profComFields;
-        this.checkAndUpdateFieldsToUse();
+        if (this.albo.specifica === SpecificheTabellaAlbi.LEGGE190) {
+          this.fieldsToUse = profComLegge190Fields;
+        } else {
+          this.fieldsToUse = profComFields;
+          this.checkAndUpdateFieldsToUse();
+        }
+        break;
+      case TipiTabellaAlbi.PROVVEDIMENTI:
+        if (this.albo.azienda === 'aouivr') {
+          this.fieldsToUse = provvedimentoAOVRFields;
+          console.log(this.fieldsToUse);
+          console.log(this.pubElement);
+          this.filterAllegatoFromPeriodo();
+        }
         break;
     }
   }
@@ -74,6 +87,15 @@ export class PubblicazioneDetailComponent implements OnInit {
   public publicazioneChanged() {
     this.rowChanged = true;
     if (this.pubElement.allegatiList.length != 0) {
+        this.pubElement.allegatiList.sort((a, b) => {
+          if (a.tipoAllegato === "LEGGE190" && b.tipoAllegato !== "LEGGE190") {
+            return -1;
+          } else if (a.tipoAllegato !== "LEGGE190" && b.tipoAllegato === "LEGGE190") {
+            return 1;
+          } else {
+            return a.tipoAllegato.localeCompare(b.tipoAllegato);
+          }
+        });
       this.allegatoSelezionato = this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }
@@ -131,6 +153,8 @@ export class PubblicazioneDetailComponent implements OnInit {
             return false;
           }
         case "STAMPA_UNICA":
+          return true;
+        case "LEGGE190":
           return true;
       }
     })
