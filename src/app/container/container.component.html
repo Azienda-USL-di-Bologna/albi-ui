@@ -5,7 +5,9 @@
       class="logo-img-albi" >
   </div>
   <div class=" text-green-albi">
-    <div>{{albo.tipo.replace('_'," ") + (albo.specifica != null   ? " " + albo.specifica.replace('_'," ").replace('_'," ") : "") + " On Line " | titlecase }}</div>
+    <div *ngIf="albo.specifica !== 'LEGGE190' && !(albo.tipo === 'PROVVEDIMENTI' && albo.azienda === 'aouivr')">{{albo.tipo.replace('_'," ") + (albo.specifica != null   ? " " + albo.specifica.replace('_'," ").replace('_'," ") : "") + " On Line " | titlecase }}</div>
+    <div *ngIf="albo.tipo === 'PROVVEDIMENTI' && albo.azienda === 'aouivr'">{{ "Provvedimenti " + (albo.specifica != null   ? (albo.specifica === "DIRIGENTI" ? " dirigenti amministrativi": " organi indirizzo politico" ) : "") + " On Line " }}</div>
+    <div *ngIf="albo.specifica === 'LEGGE190'">{{(albo.specifica != null   ? " " + albo.specifica.replace('_'," ").replace('_'," ") : "") + " On Line " | titlecase }}</div>
     <!-- PROGRESS SPINNER -->
     <span>
       <span *ngIf="exportCsvInProgress2" >
