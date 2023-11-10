@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols, registroFields, registroFields2 } from './pubblicazioni-list-constants';
+import { albiMainFieldsCols, codiceEsitiFields, cols, colsCSV, esecutivitaFields, esitoFields, profiloCommittenteFieldsCols, provvedimentiFieldsCols, registroAccessiFieldsCols } from './pubblicazioni-list-constants';
 import { LazyLoadEvent, MessageService } from 'primeng/api';
-import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, PagingConf } from "@bds/next-sdr";
+import { AdditionalDataDefinition, FilterDefinition, FiltersAndSorts, FILTER_TYPES, SortDefinition, SORT_MODES, PagingConf } from "@bds/next-sdr";
 import { ColonnaBds, CsvExtractor } from "@bds/common-tools";
 import { Subscription } from 'rxjs';
 import { buildLazyEventFiltersAndSorts } from "@bds/primeng-plugin";
@@ -17,6 +17,8 @@ import { DatePipe } from '@angular/common';
 import { Calendar } from 'primeng/calendar'; 
 import { AutoComplete } from 'primeng/autocomplete'; 
 import { PubblicazioniAlboAttiveListService } from './pubblicazioniAlboAttive-list.service';
+
+
 @Component({
   selector: 'app-pubblicazioni-list',
   templateUrl: './pubblicazioni-list.component.html',
@@ -38,9 +40,9 @@ export class PubblicazioniListComponent implements OnInit {
   public filtriPuliti: boolean = true;
   public projectionToUse: string;
   public selectedPubblicazione: Pubblicazione;
-  public registroFiltrabili: ValueAndNomeObj[]= registroFields;
-  public selectedRegistroFiltrabili: ValueAndNomeObj= registroFields[0];
-  public registroFiltrabili2: any = registroFields2;
+  public registroFiltrabili: any = [{ value: "", nome: "TUTTI"}];
+  public selectedRegistroFiltrabili: any = this.registroFiltrabili[0];
+  public registroFiltrabili2: any = [];
   public selectedRegistroFiltrabili2: any = { value: null, nome: ""};
   public esitoFiltrabili: ValueAndNomeObj[]= esitoFields;    
   public esecutivitaFiltrabili: ValueAndNomeObj[]= esecutivitaFields;    
@@ -49,10 +51,11 @@ export class PubblicazioniListComponent implements OnInit {
   public exportCsvInProgress: boolean = false;
   public showEsitiCaption: boolean = false;
   public exportCsvName: string;
- 
+
+
 
   
-
+ 
   private storedLazyLoadEvent: LazyLoadEvent;
   private pageConf: PagingConf = { mode: "LIMIT_OFFSET_NO_COUNT", conf: { limit: 0, offset: 0 } };
  
@@ -62,19 +65,48 @@ export class PubblicazioniListComponent implements OnInit {
  
   //@Input() azienda: string;
   @Input() albo: Albo;
-
-  
+ 
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;       
   @ViewChild("dt") public dataTable: Table; 
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
+
 
   constructor(private pubblicazioniListService: PubblicazioniListService,
     private pubblicazioniAlboAttiveListService: PubblicazioniAlboAttiveListService,
     private messageService: MessageService,
     private datepipe: DatePipe
   ) { } 
+
   ngOnInit(): void { 
     this.loadConfigurationAndSetItUp();
+    this.getRegistri();
+  }
+
+
+  /**
+   * Metodo che popola il menù a tendina di ricerca "Scegli registro" della colonna Dati Registro
+   */
+  getRegistri(): void {
+    let valoriRegistro: any = [];
+    if (this.albo.tipo === "PROFILO_COMMITTENTE") {
+      valoriRegistro.push({ value: "", nome: "TUTTI"});
+    }
+    
+    this.pubblicazioniListService
+      .getRegistri(this.albo)
+      .subscribe(registri => registri
+      .map(registro => valoriRegistro
+      .push({value: [registro.codice], nome: [registro.descrizione]})));
+    switch(this.albo.tipo){
+      case "ALBO": {
+        this.registroFiltrabili2 = valoriRegistro;
+        break;
+      }
+      case "PROFILO_COMMITTENTE": {
+        this.registroFiltrabili = valoriRegistro;
+        break;
+      }
+    }
   }
 
 
@@ -445,6 +477,17 @@ export class PubblicazioniListComponent implements OnInit {
           filterAndSort.addAdditionalData(new AdditionalDataDefinition('tipoRelazioneFinaleDate1',this.datepipe.transform(this.storedLazyLoadEvent.filters.dataChiusura.value[1], "yyyy-MM-dd'T'HH:mm:ss Z")));
         }
       }
+    }
+
+    /**
+     * Aggiungo un sort per id alla tabella, in modo che, se viene selezionata
+     * una colonna con valori uguali, a ogni caricamento le righe siano sempre 
+     * ordinate allo stesso modo. Unica eccezzione è quando si filtra per oggetto,
+     * in questo caso il sort non viene inserito per dare priorità all'ordinamento
+     * per Ranking presente in quella colonna.
+     */
+    if(!this.storedLazyLoadEvent.filters.oggetto.value){
+      filterAndSort.addSort(new SortDefinition("id", SORT_MODES.desc));
     }
 
     return filterAndSort;

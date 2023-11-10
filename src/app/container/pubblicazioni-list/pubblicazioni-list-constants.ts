@@ -1,6 +1,6 @@
 import { FILTER_TYPES, NextSDRDateTypes } from "@bds/next-sdr";
 import { ColonnaBds } from "@bds/common-tools";
-import { Esecutivita, Registro } from "src/app/entities/TipoDocumento";
+import { Esecutivita } from "src/app/entities/TipoDocumento";
 import { CodiceName, CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommittente";
 import { Utils } from "src/app/utilities/utils";
 import { EsitoIter } from "src/app/entities/RegistroAccessi";
@@ -658,19 +658,20 @@ export const colsCSV: any[] = [
   },
   
 ]
-
+/*costanti che non serve più in quanto i valori vengono ora popolati da chiamata a db.
 export const registroFields = [
-  { value: "", nome: "TUTTI"},
-  { value: Registro.PG, nome: "Protocollo generale"},
+  { value: "", nome: "TUTTI"}
+  /*{ value: Registro.PG, nome: "Protocollo generale"},
   { value: Registro.DELI, nome: "Deliberazioni"},
   { value: Registro.DETE, nome: "Determinazioni"}
 ]
+
 export const registroFields2 = [
-  /* { value: null, nome: "TUTTI"}, */
+  { value: null, nome: "TUTTI"}, 
   { value: [Registro.PG], nome: "Protocollo generale"},
   { value: [Registro.DELI], nome: "Deliberazioni"},
   { value: [Registro.DETE], nome: "Determinazioni"}
-]
+]*/
 
 
 

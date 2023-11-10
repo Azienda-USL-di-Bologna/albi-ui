@@ -1,3 +1,26 @@
+export const profComLegge190Fields = [
+  {
+    field: "articolazione",
+    header: "Articolazione",
+    type: "string-1"
+  },
+  {
+    field: "dataInserimento",
+    header: "Data Pubblicazione",
+    type: "date-1"
+  },
+  {
+    field: "datiRegistroVisualizzazione",
+    header: "Dati Registro",
+    type: "string-1"
+  },
+  {
+    field: "procedura",
+    header: "Procedura/ Riferimento N°",
+    type: "string"
+  }
+]
+
 export const profComFields = [
     {
       field: "articolazione",
@@ -124,4 +147,16 @@ export const profComFields = [
       header: "Dati Documento",
       type: "dontKnow"
     },
+  ]
+  export const provvedimentoAOVRFields = [
+    {
+      field: "importo",
+      header: "Importo",
+      type: "string"
+    },   
+    {
+      field: "note_generali",
+      header: "Note Generali",
+      type: "string"
+    },   
   ]
