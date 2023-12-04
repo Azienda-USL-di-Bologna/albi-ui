@@ -91,7 +91,7 @@ definitions:
 pipelines:
   branches:
     ### TEST
-    CICD:
+    sviluppo:
       - stage:
           deployment: test
           steps:
