@@ -27,7 +27,6 @@ export class TipoDocumento implements NextSdrEntity {
     };
 }
 
-
 export enum Registro {
     PG = "PG",
   DETE = "DETE",
