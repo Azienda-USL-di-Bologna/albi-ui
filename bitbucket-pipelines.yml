@@ -91,7 +91,7 @@ definitions:
 pipelines:
   branches:
     ### TEST
-    BCD-157:
+    sviluppo:
       - stage:
           deployment: test
           steps:
