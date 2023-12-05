@@ -332,6 +332,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslbo",
     }as Albo,
+    "https://arena.internal.ausl.bologna.it/albi/profilo-committente/#/legge190" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.LEGGE190,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "auslbo",
+    }as Albo,
     "https://arena.internal.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -568,7 +574,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "ior",
     }as Albo,
-     
+
     //AUSLIM TEST URL
     "https://babeltest-auslim.avec.emr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -624,7 +630,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslim",
     }as Albo,
-    
+
     //AUSLFE TEST URL
     "https://babeltest-auslfe.avec.emr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -792,7 +798,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "auslpr",
     }as Albo,
-        
+
     //AOSPPR TEST URL
     "https://babeltest-aopr.avec.emr.it/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -1016,7 +1022,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "ior",
     }as Albo,
-     
+
     //AUSLIM PROD URL
     "https://albonline.ausl.imola.bo.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -1072,7 +1078,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslim",
     }as Albo,
-    
+
     //AUSLFE PROD URL
     "https://albonline.ausl.fe.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -1240,8 +1246,8 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "auslpr",
     }as Albo,
-    
-        
+
+
     //AOSPPR PROD URL
     "https://albonline.ao.pr.it/albi" : {
         tipo: TipiTabellaAlbi.ALBO,
@@ -1297,7 +1303,7 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.PROD,
         azienda: "aosppr",
     }as Albo,
- 
+
     //AZERO PROD URL
     "https://albi.azero.veneto.it/albi/albo" : {
         tipo: TipiTabellaAlbi.ALBO,
