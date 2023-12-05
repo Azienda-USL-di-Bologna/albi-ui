@@ -2,7 +2,6 @@
 #INFO | L'id del worker varia in funzione dell'environment ed è stato inserito come variabile d'ambiente
 #INFO | INSTANCE_ID per ciascun deployment del repository.
 
-
 # options:
 #   max-time: 30
 #   docker: true
