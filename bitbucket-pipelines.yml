@@ -81,7 +81,7 @@ definitions:
           # - pipe: atlassian/aws-s3-deploy:1.2.0
           #   variables:
           #     S3_BUCKET: "babel-cloud-dev-spa-albi/albi"
-          #     LOCAL_PATH: "dist/Babel-internauta"
+          #     LOCAL_PATH: "dist/albi-ui"
 
 ################################
 ### PIPELINES
