@@ -458,6 +458,12 @@ export const URL_MAP = {
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "aouivr",
     }as Albo,
+    "https://albi-test.aovr.veneto.it/albi/profilo-committente/#/legge190" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.LEGGE190,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
     "https://albi-test.aovr.veneto.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -1360,5 +1366,67 @@ export const URL_MAP = {
         specifica: null,
         ambiente: AmbientiTabellaAlbi.TEST,
         azienda: "azero",
-    }as Albo
+    }as Albo,
+
+    //AOVR TEST URL
+    "https://albi.aovr.veneto.it/albi/albo" : {
+        tipo: TipiTabellaAlbi.ALBO,
+        specifica:  null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/albo/index_dirigenti.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.DIRIGENTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/albo/index_politici.html" : {
+        tipo: TipiTabellaAlbi.PROVVEDIMENTI,
+        specifica: SpecificheTabellaAlbi.POLITICI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/atti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/procedure" : {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.PROCEDURE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/esiti" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ESITI,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/determine" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.DETERMINE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/atti-di-esecuzione" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.ATTI_DI_ESECUZIONE,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/profilo-committente/#/legge190" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.LEGGE190,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
+    "https://albi.aovr.veneto.it/albi/registro-accessi" :  {
+        tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
+        specifica: null,
+        ambiente: AmbientiTabellaAlbi.TEST,
+        azienda: "aouivr",
+    }as Albo,
 }
