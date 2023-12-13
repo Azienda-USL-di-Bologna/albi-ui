@@ -285,7 +285,7 @@ export const URL_MAP = {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.LEGGE190,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
-        backend: URL_BACKEND.LOCALHOST,
+        backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
     "https://gdml.internal.ausl.bologna.it/albi/aouivr/registro-accessi" :  {
