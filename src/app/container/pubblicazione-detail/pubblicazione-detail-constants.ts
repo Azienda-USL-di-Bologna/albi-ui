@@ -155,7 +155,7 @@ export const profComFields = [
       type: "string"
     },   
     {
-      field: "note_generali",
+      field: "noteGenerali",
       header: "Note Generali",
       type: "string"
     },   

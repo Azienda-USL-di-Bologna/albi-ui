@@ -5,7 +5,7 @@ export class Provvedimento implements NextSdrEntity {
     id: number;
     tipoProvvedimento: string;
     importo: string;
-    note_generali: string;
+    noteGenerali: string;
     pubblicazione: Pubblicazione;
     version: string;
 
