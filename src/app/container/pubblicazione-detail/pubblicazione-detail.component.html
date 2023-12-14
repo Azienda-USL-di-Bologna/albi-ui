@@ -21,7 +21,7 @@
               <label>{{row.header}}</label>
               <div>{{pubElement['provvedimento'][row.field]}}</div>
             </div>
-            <div *ngIf="(pubElement['provvedimento'] && pubElement['provvedimento'][row.field] === null && row.field === 'note_generali') && row.type=='string'" class="general-field">
+            <div *ngIf="(pubElement['provvedimento'] && pubElement['provvedimento'][row.field] === null && row.field === 'noteGenerali') && row.type=='string'" class="general-field">
               <label>{{row.header}}</label>
               <div *ngIf="pubElement['provvedimento'][row.field] !== null; else elseBlock">{{pubElement['provvedimento'][row.field]}}</div>
               <ng-template #elseBlock>
