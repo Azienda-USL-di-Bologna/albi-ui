@@ -2,7 +2,6 @@
 #INFO | L'id del worker varia in funzione dell'environment ed è stato inserito come variabile d'ambiente
 #INFO | INSTANCE_ID per ciascun deployment del repository.
 
-
 # options:
 #   max-time: 30
 #   docker: true
@@ -59,7 +58,7 @@ definitions:
           - node
         script:
           - npm install
-          - npm run build -- --base-href /albi/
+          - npm run build -- --configuration=stage --base-href /albi/
         artifacts:
           - "dist/**"
     - step: &codeartifact_login
@@ -78,11 +77,11 @@ definitions:
         # oidc: true
         image: public.ecr.aws/aws-cli/aws-cli:2.11.21
         script:
-          - aws s3 sync dist/Babel-internauta s3://babel-cloud-dev-spa-albi/albi
+          - aws s3 sync dist/albi-ui s3://babel-cloud-dev-albi-spa/albi
           # - pipe: atlassian/aws-s3-deploy:1.2.0
           #   variables:
           #     S3_BUCKET: "babel-cloud-dev-spa-albi/albi"
-          #     LOCAL_PATH: "dist/Babel-internauta"
+          #     LOCAL_PATH: "dist/albi-ui"
 
 ################################
 ### PIPELINES
