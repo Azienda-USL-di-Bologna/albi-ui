@@ -87,15 +87,18 @@ export class PubblicazioneDetailComponent implements OnInit {
   public publicazioneChanged() {
     this.rowChanged = true;
     if (this.pubElement.allegatiList.length != 0) {
-        this.pubElement.allegatiList.sort((a, b) => {
-          if (a.tipoAllegato === "LEGGE190" && b.tipoAllegato !== "LEGGE190") {
-            return -1;
-          } else if (a.tipoAllegato !== "LEGGE190" && b.tipoAllegato === "LEGGE190") {
-            return 1;
-          } else {
-            return a.tipoAllegato.localeCompare(b.tipoAllegato);
-          }
-        });
+      // Qui devo avere solo l'ultimo allegato LEGGE190 e non i precedenti
+      // Idealmente avrebbe dovuto essere creata una pubblicazione partendo da un gddoc
+      // con un solo sotto_documento LEGGE190 ma lato InDe non siamo riusciti.
+      const allegatiLegge190 = this.pubElement.allegatiList
+        .filter(a => a.tipoAllegato === "LEGGE190")
+        .sort((a, b) => b.nomeAllegato.localeCompare(a.nomeAllegato));
+
+      const altriAllegati = this.pubElement.allegatiList
+        .filter(a => a.tipoAllegato !== "LEGGE190")
+        .sort((a, b) => a.tipoAllegato.localeCompare(b.tipoAllegato));
+
+      this.pubElement.allegatiList = [allegatiLegge190[0], ...altriAllegati];
       this.allegatoSelezionato = this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }

@@ -66,6 +66,13 @@ export const URL_MAP = {
         backend: URL_BACKEND.LOCALHOST,
         azienda: "auslbo",
     }as Albo,
+    "http://localhost:4200/albi/temp/profilo-committente/#/legge190" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.LEGGE190,
+        ambiente: AmbientiTabellaAlbi.SVILUPPO,
+        backend: URL_BACKEND.LOCALHOST,
+        azienda: "auslbo",
+    }as Albo,
     "http://localhost:4200/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -203,6 +210,13 @@ export const URL_MAP = {
         backend: URL_BACKEND.SVILUPPO,
         azienda: "auslbo",
     }as Albo,
+    "https://gdml.internal.ausl.bologna.it/albi/profilo-committente/#/legge190" :  {
+        tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
+        specifica:  SpecificheTabellaAlbi.LEGGE190,
+        ambiente: AmbientiTabellaAlbi.SVILUPPO,
+        backend: URL_BACKEND.LOCALHOST,
+        azienda: "auslbo",
+    }as Albo,
     "https://gdml.internal.ausl.bologna.it/albi/registro-accessi" :  {
         tipo: TipiTabellaAlbi.REGISTRO_ACCESSI,
         specifica: null,
@@ -271,7 +285,7 @@ export const URL_MAP = {
         tipo: TipiTabellaAlbi.PROFILO_COMMITTENTE,
         specifica:  SpecificheTabellaAlbi.LEGGE190,
         ambiente: AmbientiTabellaAlbi.SVILUPPO,
-        backend: URL_BACKEND.LOCALHOST,
+        backend: URL_BACKEND.SVILUPPO,
         azienda: "aouivr",
     }as Albo,
     "https://gdml.internal.ausl.bologna.it/albi/aouivr/registro-accessi" :  {
