@@ -15,17 +15,20 @@ import { ExtendedPubblicazione } from '../pubblicazioni-list/extended-pubblicazi
 export class PubblicazioneDetailComponent implements OnInit {
 
   @Input('albo') albo: Albo;
-  _pubElement: Pubblicazione;
-  get pubElement(): Pubblicazione {
+  _pubElement: ExtendedPubblicazione;
+  get pubElement(): ExtendedPubblicazione {
     return this._pubElement;
   }
-  @Input() set pubElement(value: Pubblicazione) {
+
+  @Input() set pubElement(value: ExtendedPubblicazione) {
     this._pubElement = value;
     this.publicazioneChanged();
     if (this.fieldsToUse && this._pubElement.pubblicazioneCommittente && this.albo.specifica !== SpecificheTabellaAlbi.LEGGE190) {
       this.checkAndUpdateFieldsToUse();
     }
   }
+
+
   @Output('closeRightPanel') closeRightPanel = new EventEmitter();
   @ViewChild("anteprima") private anteprima: ElementRef;
 
@@ -67,8 +70,8 @@ export class PubblicazioneDetailComponent implements OnInit {
         break;
     }
   }
-  /* 
-    This is from the Old ALBO don't know which fields should take the neccessery names; 
+  /*
+    This is from the Old ALBO don't know which fields should take the neccessery names;
     Cambio le etichette per questi due campi se la pubblicazione viene da Pico
   */
   public checkAndUpdateFieldsToUse() {
@@ -81,7 +84,7 @@ export class PubblicazioneDetailComponent implements OnInit {
       this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo';
     }
   }
-  /* 
+  /*
     Function to initialize Anteprima when the row is selected/changed
   */
   public publicazioneChanged() {
@@ -97,6 +100,14 @@ export class PubblicazioneDetailComponent implements OnInit {
       const altriAllegati = this.pubElement.allegatiList
         .filter(a => a.tipoAllegato !== "LEGGE190")
         .sort((a, b) => a.tipoAllegato.localeCompare(b.tipoAllegato));
+
+      allegatiLegge190[0].nomeAllegato =
+        'LEGGE_190_' +
+        this.pubElement.tipiDocumentiList[0].registro +
+        this.pubElement.numeroRegistroVisualizzazione +
+        '_' +
+        this.pubElement.tipiDocumentiList[0].annoRegistro +
+        allegatiLegge190[0].nomeAllegato.slice(-4);
 
       this.pubElement.allegatiList = [allegatiLegge190[0], ...altriAllegati];
       this.allegatoSelezionato = this.pubElement.allegatiList[0];
