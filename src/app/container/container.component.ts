@@ -8,6 +8,7 @@ import { Pubblicazione } from '../entities/Pubblicazione';
 import { ParametersLoadService } from '../services/parameters-load.service';
 import { Parameters } from '../utilities/parameters';
 import { PubblicazioniListComponent } from './pubblicazioni-list/pubblicazioni-list.component';
+import { ExtendedPubblicazione } from './pubblicazioni-list/extended-pubblicazione';
 
 @Component({
   selector: 'app-container',
@@ -21,18 +22,18 @@ export class ContainerComponent implements OnInit {
   public showRightSide: boolean = false;
   public rowUnselected: boolean = false;
   public exportCsvInProgress2: boolean = false;
-  public pubblicazioneElement: Pubblicazione;
+  public pubblicazioneElement: ExtendedPubblicazione;
   public parameters: Parameters;
 
 
   @Input('albo') albo: Albo;
-  @ViewChild('list') listComponent: PubblicazioniListComponent;   
+  @ViewChild('list') listComponent: PubblicazioniListComponent;
 
   constructor(
-    private aziendaService: AziendaService, 
+    private aziendaService: AziendaService,
     private messageService: MessageService,
     private parametersLoadService: ParametersLoadService) {
-    
+
   }
 
   ngOnInit(): void {
@@ -51,18 +52,18 @@ export class ContainerComponent implements OnInit {
 
     this.parametersLoadService.parametersEvent.subscribe((parameters:Parameters)=>{
       this.parameters=parameters;
-    }) 
+    })
   }
-  
+
   manageRowSelected(event){
     if(this.parameters.showDetails && JSON.parse(this.parameters.showDetails)===true){
       this.showRightSide=event.showPanel;
       this.pubblicazioneElement=event.rowSelected;
       //If we close right side of spliter this will unselect the row
       if(!event.rowSelected){
-        this.listComponent.clearSelectedRow();         
+        this.listComponent.clearSelectedRow();
       }
-    }  
+    }
     //console.log(this.pubblicazioneElement);
   }
   showSpinningClass(event){
