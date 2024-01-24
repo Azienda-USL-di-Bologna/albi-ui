@@ -101,15 +101,17 @@ export class PubblicazioneDetailComponent implements OnInit {
         .filter(a => a.tipoAllegato !== "LEGGE190")
         .sort((a, b) => a.tipoAllegato.localeCompare(b.tipoAllegato));
 
-      allegatiLegge190[0].nomeAllegato =
-        'LEGGE_190_' +
-        this.pubElement.tipiDocumentiList[0].registro +
-        this.pubElement.numeroRegistroVisualizzazione +
-        '_' +
-        this.pubElement.tipiDocumentiList[0].annoRegistro +
-        allegatiLegge190[0].nomeAllegato.slice(-4);
+      if (allegatiLegge190.length > 0) {
+        allegatiLegge190[0].nomeAllegato =
+          'LEGGE_190_' +
+          this.pubElement.tipiDocumentiList[0].registro +
+          this.pubElement.numeroRegistroVisualizzazione +
+          '_' +
+          this.pubElement.tipiDocumentiList[0].annoRegistro +
+          allegatiLegge190[0].nomeAllegato.slice(-4);
+      }
 
-      this.pubElement.allegatiList = [allegatiLegge190[0], ...altriAllegati];
+      this.pubElement.allegatiList = [...allegatiLegge190.slice(0,1), ...altriAllegati];
       this.allegatoSelezionato = this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }
