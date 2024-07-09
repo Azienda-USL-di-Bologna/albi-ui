@@ -13,7 +13,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { PubblicazioniListComponent } from "./container/pubblicazioni-list/pubblicazioni-list.component";
 import { ContainerComponent } from "./container/container.component";
-import { HttpClientModule } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { DatePipe } from "@angular/common";
 import { PrimeNgModule } from "./primeng.module";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -22,29 +22,22 @@ import { PubblicazioneDetailComponent } from "./container/pubblicazione-detail/p
 import { PageNotFoundComponent } from "./page-not-found/page-not-found.component";
 import { Router, NavigationEnd } from "@angular/router";
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    PubblicazioniListComponent,
-    ContainerComponent,
-    PubblicazioneDetailComponent,
-    PageNotFoundComponent,
-  ],
-  imports: [
-    BrowserAnimationsModule,
-    BrowserModule,
-    // AppRoutingModule,
-    TableModule,
-    ToastModule,
-    ConfirmPopupModule,
-    ConfirmDialogModule,
-    HttpClientModule,
-    PrimeNgModule,
-    FormsModule,
-    ReactiveFormsModule,
-    ProgressSpinnerModule,
-  ],
-  providers: [MessageService, DatePipe, ConfirmationService],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [
+        AppComponent,
+        PubblicazioniListComponent,
+        ContainerComponent,
+        PubblicazioneDetailComponent,
+        PageNotFoundComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserAnimationsModule,
+        BrowserModule,
+        // AppRoutingModule,
+        TableModule,
+        ToastModule,
+        ConfirmPopupModule,
+        ConfirmDialogModule,
+        PrimeNgModule,
+        FormsModule,
+        ReactiveFormsModule,
+        ProgressSpinnerModule], providers: [MessageService, DatePipe, ConfirmationService, provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule {}
