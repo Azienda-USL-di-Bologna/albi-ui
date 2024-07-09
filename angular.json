@@ -97,18 +97,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "albi-ui:build"
+            "buildTarget": "albi-ui:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "albi-ui:build:production"
+              "buildTarget": "albi-ui:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "albi-ui:build"
+            "buildTarget": "albi-ui:build"
           }
         },
         "test": {
