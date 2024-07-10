@@ -169,7 +169,7 @@
 
   /* HEADER, FILTER E BODY */
   .row-height {
-    height: 5.625rem;
+    height: 85px;
     max-height: 5.625rem;
     font-size: 0.813rem;
   }
@@ -227,6 +227,13 @@
   .data-fine-pubblicazione-column {
     min-width: 10rem;
     max-width: 10rem;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .scrollable {
+    overflow-y: hidden;
+    margin: 0.5rem !important;
   }
 
   .registro-column,

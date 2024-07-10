@@ -14,11 +14,9 @@
   [scrollable]="true"
   [virtualScroll]="true"
   [virtualScrollDelay]="150"
-  [virtualRowHeight]="85"
+  [virtualScrollItemSize]="85"
   [lazy]="true"
-  [lazyLoadOnInit]="true"
-  [totalRecords]="totalRecords"
-  (onLazyLoad)="onLazyLoad($event)"
+  (onLazyLoad)="onLazyLoad($any($event))"
   [loading]="loading"
   [ngClass]="{ 'table-zero-rows': totalRecords === 0 }"
   tableStyleClass="pubblicazionilist-table-body"
@@ -29,6 +27,8 @@
   [exportFilename]="exportCsvName"
 >
   --------------------------------
+  <!-- [totalRecords]="totalRecords" -->
+  <!-- [lazyLoadOnInit]="true" -->
 
   <ng-template
     pTemplate="caption"
@@ -1124,12 +1124,12 @@
         <div *ngSwitchCase="'dataEsecutivita'">
           {{
             rowData.tipiDocumentiList && rowData.tipiDocumentiList[0]
-              ? (rowData.tipiDocumentiList[0].dataEsecutivita | date: "dd/MM/yyyy")
+              ? (rowData.tipiDocumentiList[0].dataEsecutivita | date : "dd/MM/yyyy")
               : ""
           }}
         </div>
         <div *ngSwitchCase="'dataAdozione'">
-          {{ rowData.dataAdozioneVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataAdozioneVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
         <div
           *ngSwitchCase="'articolazione'"
@@ -1140,20 +1140,24 @@
           {{ rowData.articolazione }}
         </div>
         <div *ngSwitchCase="'dataInizioPubblicazione'">
-          {{ rowData.dataInizioPubblicazioneVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataInizioPubblicazioneVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
         <div *ngSwitchCase="'dataFinePubblicazione'">
-          {{ rowData.dataFinePubblicazioneVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataFinePubblicazioneVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
         <!-- Extra fields For provvedimenti -->
         <div *ngSwitchCase="'dataInserimento'">
-          {{ rowData.dataInserimento | date: "dd/MM/yyyy" }}
+          {{ rowData.dataInserimento | date : "dd/MM/yyyy" }}
         </div>
-        <div *ngSwitchCase="'tipoProvvedimento'">
+        <div
+          *ngSwitchCase="'tipoProvvedimento'"
+          class="scrollable"
+          [pTooltip]="rowData.provvedimento.tipoProvvedimento"
+        >
           {{ rowData.provvedimento.tipoProvvedimento }}
         </div>
         <div *ngSwitchCase="'dataUltimaModifica'">
-          {{ rowData.dataUltimaModifica | date: "dd/MM/yyyy" }}
+          {{ rowData.dataUltimaModifica | date : "dd/MM/yyyy" }}
         </div>
         <!-- Extra fields for Profile Committente -->
         <div *ngSwitchCase="'registro'">
@@ -1169,10 +1173,10 @@
           {{ rowData.annoRegistroVisualizzazione }}
         </div>
         <div *ngSwitchCase="'dataRegistro'">
-          {{ rowData.dataRegistrazioneVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataRegistrazioneVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
         <div *ngSwitchCase="'dataPubblicazioneProfCom'">
-          {{ rowData.dataInserimento | date: "dd/MM/yyyy" }}
+          {{ rowData.dataInserimento | date : "dd/MM/yyyy" }}
         </div>
         <!-- Extra fields for Registro Accessi-->
         <div *ngSwitchCase="'tipoProcedimento'">
@@ -1188,9 +1192,12 @@
           {{ rowData.attoDiIniziativaVisualizzazione }}
         </div>
         <div *ngSwitchCase="'dataIniziativa'">
-          {{ rowData.dataIniziativaVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataIniziativaVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
-        <div *ngSwitchCase="'controinteressati'">
+        <div
+          *ngSwitchCase="'controinteressati'"
+          class="justify-center"
+        >
           <i
             class="pi"
             [ngClass]="{
@@ -1206,7 +1213,7 @@
           {{ rowData.provvedimentoFinaleVisualizzazione }}
         </div>
         <div *ngSwitchCase="'dataChiusura'">
-          {{ rowData.dataChiusuraVisualizzazione | date: "dd/MM/yyyy" }}
+          {{ rowData.dataChiusuraVisualizzazione | date : "dd/MM/yyyy" }}
         </div>
         <div
           *ngSwitchCase="'motivazione'"

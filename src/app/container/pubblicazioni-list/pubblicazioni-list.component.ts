@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import {
   albiMainFieldsCols,
   codiceEsitiFields,
@@ -35,6 +35,7 @@ import { DatePipe } from "@angular/common";
 import { Calendar } from "primeng/calendar";
 import { AutoComplete } from "primeng/autocomplete";
 import { PubblicazioniAlboAttiveListService } from "./pubblicazioniAlboAttive-list.service";
+import { coerceStringArray } from "@angular/cdk/coercion";
 
 @Component({
   selector: "app-pubblicazioni-list",
@@ -42,10 +43,10 @@ import { PubblicazioniAlboAttiveListService } from "./pubblicazioniAlboAttive-li
   styleUrls: ["./pubblicazioni-list.component.scss"],
 })
 export class PubblicazioniListComponent implements OnInit {
-  public pubblicazioni: ExtendedPubblicazione[];
+  public rowsNumber: number = 40;
+  public pubblicazioni: ExtendedPubblicazione[] = Array.from({ length: this.rowsNumber });
   public cols: ColonnaBds[];
   public initialSortField: string;
-  public rowsNumber: number = 20;
   public totalRecords: number;
   private resetPubblicazioniArrayLenght: boolean = true;
   public loading: boolean = false;
@@ -85,7 +86,8 @@ export class PubblicazioniListComponent implements OnInit {
     private pubblicazioniListService: PubblicazioniListService,
     private pubblicazioniAlboAttiveListService: PubblicazioniAlboAttiveListService,
     private messageService: MessageService,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
+    private cd: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -133,13 +135,14 @@ export class PubblicazioniListComponent implements OnInit {
    * @param event
    */
   public onLazyLoad(event: LazyLoadEvent): void {
-    // console.log("event lazyyload", event);
+    console.log(`---------------------------------------------------------------`);
+    console.log(`Chiedo ${event.rows} righe con offset di ${event.first}`);
 
-    if (event.first === 0 && event.rows === this.rowsNumber) {
-      event.rows = event.rows * 2;
-      //this.resetPubblicazioniArrayLenght = true;
+    if (event.first % this.rowsNumber !== 0) {
+      console.log(`Offset non corretto, non cairco i dati`);
+      return;
     }
-    //console.log(`Chiedo ${this.pageConf.conf.limit} righe con offset di ${this.pageConf.conf.offset}`);
+
     this.storedLazyLoadEvent = event;
     this.loadData();
   }
@@ -193,6 +196,7 @@ export class PubblicazioniListComponent implements OnInit {
         .subscribe({
           next: (data: any) => {
             this.loadDataAfterSubscribe(data);
+            this.loading = false;
           },
           error: () => {
             this.messageService.add({
@@ -208,34 +212,83 @@ export class PubblicazioniListComponent implements OnInit {
 
   private loadDataAfterSubscribe(data: any) {
     //console.log(data);
-    this.totalRecords = data.page.totalElements;
-    this.loading = false;
-    let results = data.results;
 
-    if (this.resetPubblicazioniArrayLenght) {
-      /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
-      in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
-      ps:a quanto pare la proprietà totalRecords non è sufficiente. */
-      this.resetPubblicazioniArrayLenght = false;
-      this.dataTable.resetScrollTop();
-      this.pubblicazioni = Array.from({ length: this.totalRecords });
-    }
-    if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
-      results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(results);
-    }
-    if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
-      /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
-      Se entro qui probabilmente ho fatto una ricerca */
-      Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(results)]);
+    // this.totalRecords = data.page.totalElements;
+    // let results = data.results;
+
+    // if (this.resetPubblicazioniArrayLenght) {
+    //   /* Ho bisogno di far capire alla tabella quanto l'array  è virtualmente grande
+    //   in questo modo la scrollbar sarà sufficientemente lunga per scrollare fino all'ultimo elemento
+    //   ps:a quanto pare la proprietà totalRecords non è sufficiente. */
+    //   this.resetPubblicazioniArrayLenght = false;
+    //   this.dataTable.resetScrollTop();
+    //   this.pubblicazioni = Array.from({ length: this.totalRecords });
+    // }
+    // if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
+    //   results = this.convertPubblicazioneAlboAttivaIntoPubblicazione(results);
+    // }
+    // if (this.pageConf.conf.offset === 0 && data.page.totalElements < this.pageConf.conf.limit) {
+    //   /* Questo meccanismo serve per cancellare i risultati di troppo della tranche precedente.
+    //   Se entro qui probabilmente ho fatto una ricerca */
+    //   Array.prototype.splice.apply(this.pubblicazioni, [0, this.pubblicazioni.length, ...this.setCustomProperties(results)]);
+    // } else {
+    //   Array.prototype.splice.apply(this.pubblicazioni, [
+    //     this.storedLazyLoadEvent.first,
+    //     this.storedLazyLoadEvent.rows,
+    //     ...this.setCustomProperties(results),
+    //   ]);
+    // }
+    // this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
+    //console.log(this.pubblicazioni)
+    const pubblicazioniCaricate = this.setCustomProperties(data.results);
+    const existAnotherElementNext: boolean = data.page.totalPages > 1;
+    if (this.storedLazyLoadEvent.first + this.rowsNumber === this.pubblicazioni.length) {
+      console.log(`Sto riempendo l'intero array di pubblicazioni, forse dovrò espanderlo`);
+      // Se la lunghezza dei dati caricati è uguale a quanto richiesto, allora ho caricato tutti i dati richiesti
+      if (pubblicazioniCaricate.length === this.storedLazyLoadEvent.rows) {
+        if (existAnotherElementNext) {
+          // Devo espandere l'array di virtual cars di altri this.rowsNumber posti perchè non ho ancora caricato tutti i dati
+          console.log(`In questo momento l'array è lungo ${this.pubblicazioni.length}, gli do altri this.rowsNumber posti`);
+          Array.prototype.splice.apply(this.pubblicazioni, [
+            ...[this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows],
+            ...[...pubblicazioniCaricate, ...Array.from({ length: this.rowsNumber })],
+          ]);
+        } else {
+          console.log(`In questo momento l'array è lungo ${this.pubblicazioni.length}, ha raggiunto la fine`);
+          Array.prototype.splice.apply(this.pubblicazioni, [
+            ...[this.storedLazyLoadEvent.first, this.storedLazyLoadEvent.rows],
+            ...[...pubblicazioniCaricate],
+          ]);
+        }
+      } else {
+        // Ho trovato meno righe di quante cercate, ho raggiuto il fondo della lista
+        console.log(
+          `In questo momento l'array è lungo ${this.pubblicazioni.length}, ma sono arrivato in fondo devo togliergli ${
+            this.rowsNumber - pubblicazioniCaricate.length
+          } posti`
+        );
+        Array.prototype.splice.apply(this.pubblicazioni, [
+          ...[this.storedLazyLoadEvent.first, this.rowsNumber],
+          ...pubblicazioniCaricate,
+        ]);
+        console.log(`Adesso l'array è lungo ${pubblicazioniCaricate.length}`);
+      }
     } else {
+      console.log(`Caricamento semplice`);
       Array.prototype.splice.apply(this.pubblicazioni, [
         this.storedLazyLoadEvent.first,
         this.storedLazyLoadEvent.rows,
-        ...this.setCustomProperties(results),
+        ...pubblicazioniCaricate,
       ]);
     }
-    this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
-    //console.log(this.pubblicazioni)
+
+    //trigger change detection
+    this.storedLazyLoadEvent.forceUpdate();
+
+    this.dataTable.scroller.setSize();
+    this.dataTable.scroller.setSpacerSize();
+
+    this.loading = false;
   }
 
   /**
