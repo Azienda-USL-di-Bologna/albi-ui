@@ -135,6 +135,10 @@ export class PubblicazioniListComponent implements OnInit {
    * @param event
    */
   public onLazyLoad(event: LazyLoadEvent): void {
+    if (event.rows === 0) {
+      return;
+    }
+
     console.log(`---------------------------------------------------------------`);
     console.log(`Chiedo ${event.rows} righe con offset di ${event.first}`);
 
@@ -282,11 +286,11 @@ export class PubblicazioniListComponent implements OnInit {
       ]);
     }
 
-    //trigger change detection
-    this.storedLazyLoadEvent.forceUpdate();
-
     this.dataTable.scroller.setSize();
     this.dataTable.scroller.setSpacerSize();
+
+    //trigger change detection
+    this.storedLazyLoadEvent.forceUpdate();
 
     this.loading = false;
   }
