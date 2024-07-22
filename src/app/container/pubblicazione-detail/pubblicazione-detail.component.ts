@@ -1,34 +1,34 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from 'src/app/albi-constants';
-import { Allegato } from 'src/app/entities/Allegato';
-import { Pubblicazione } from 'src/app/entities/Pubblicazione';
-import { CodiceProfiloCommittente } from 'src/app/entities/PubblicazioneCommittente';
-import { AllegatoService } from 'src/app/services/allegato.service';
-import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFields } from './pubblicazione-detail-constants';
-import { ExtendedPubblicazione } from '../pubblicazioni-list/extended-pubblicazione';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from "@angular/core";
+import { Albo, SpecificheTabellaAlbi, TipiTabellaAlbi } from "src/app/albi-constants";
+import { Allegato } from "src/app/entities/Allegato";
+import { Pubblicazione } from "src/app/entities/Pubblicazione";
+import { CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommittente";
+import { AllegatoService } from "src/app/services/allegato.service";
+import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFields } from "./pubblicazione-detail-constants";
+import { ExtendedPubblicazione } from "../pubblicazioni-list/extended-pubblicazione";
 
 @Component({
-  selector: 'app-pubblicazione-detail',
-  templateUrl: './pubblicazione-detail.component.html',
-  styleUrls: ['./pubblicazione-detail.component.scss']
+  selector: "app-pubblicazione-detail",
+  templateUrl: "./pubblicazione-detail.component.html",
+  styleUrls: ["./pubblicazione-detail.component.scss"],
 })
 export class PubblicazioneDetailComponent implements OnInit {
-
-  @Input('albo') albo: Albo;
-  _pubElement: Pubblicazione;
-  get pubElement(): Pubblicazione {
+  @Input("albo") albo: Albo;
+  _pubElement: ExtendedPubblicazione;
+  get pubElement(): ExtendedPubblicazione {
     return this._pubElement;
   }
-  @Input() set pubElement(value: Pubblicazione) {
+
+  @Input() set pubElement(value: ExtendedPubblicazione) {
     this._pubElement = value;
     this.publicazioneChanged();
     if (this.fieldsToUse && this._pubElement.pubblicazioneCommittente && this.albo.specifica !== SpecificheTabellaAlbi.LEGGE190) {
       this.checkAndUpdateFieldsToUse();
     }
   }
-  @Output('closeRightPanel') closeRightPanel = new EventEmitter();
-  @ViewChild("anteprima") private anteprima: ElementRef;
 
+  @Output("closeRightPanel") closeRightPanel = new EventEmitter();
+  @ViewChild("anteprima") private anteprima: ElementRef;
 
   public allegati: Allegato[];
   allegatoSelezionato: any;
@@ -36,9 +36,7 @@ export class PubblicazioneDetailComponent implements OnInit {
   public rowChanged: boolean;
   public fieldsToUse: any[];
 
-  constructor(
-    private allegatoService: AllegatoService
-  ) { }
+  constructor(private allegatoService: AllegatoService) {}
 
   ngOnInit(): void {
     this.loadFieldsToUse();
@@ -58,7 +56,7 @@ export class PubblicazioneDetailComponent implements OnInit {
         }
         break;
       case TipiTabellaAlbi.PROVVEDIMENTI:
-        if (this.albo.azienda === 'aouivr') {
+        if (this.albo.azienda === "aouivr") {
           this.fieldsToUse = provvedimentoAOVRFields;
           console.log(this.fieldsToUse);
           console.log(this.pubElement);
@@ -67,21 +65,23 @@ export class PubblicazioneDetailComponent implements OnInit {
         break;
     }
   }
-  /* 
-    This is from the Old ALBO don't know which fields should take the neccessery names; 
+  /*
+    This is from the Old ALBO don't know which fields should take the neccessery names;
     Cambio le etichette per questi due campi se la pubblicazione viene da Pico
   */
   public checkAndUpdateFieldsToUse() {
-    if (this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === CodiceProfiloCommittente.Esito_di_procedura_procton ||
-      this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === 'nota_a_contrarre_procton') {
-      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG';
-      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo senza IVA';
+    if (
+      this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === CodiceProfiloCommittente.Esito_di_procedura_procton ||
+      this.pubElement.pubblicazioneCommittente.codiceProfiloCommittente === "nota_a_contrarre_procton"
+    ) {
+      this.fieldsToUse.find((c) => c.field == "cig").header = "CIG";
+      this.fieldsToUse.find((c) => c.field == "importo").header = "Importo senza IVA";
     } else {
-      this.fieldsToUse.find(c => c.field == 'cig').header = 'CIG Accordo quadro';
-      this.fieldsToUse.find(c => c.field == 'importo').header = 'Importo';
+      this.fieldsToUse.find((c) => c.field == "cig").header = "CIG Accordo quadro";
+      this.fieldsToUse.find((c) => c.field == "importo").header = "Importo";
     }
   }
-  /* 
+  /*
     Function to initialize Anteprima when the row is selected/changed
   */
   public publicazioneChanged() {
@@ -91,14 +91,24 @@ export class PubblicazioneDetailComponent implements OnInit {
       // Idealmente avrebbe dovuto essere creata una pubblicazione partendo da un gddoc
       // con un solo sotto_documento LEGGE190 ma lato InDe non siamo riusciti.
       const allegatiLegge190 = this.pubElement.allegatiList
-        .filter(a => a.tipoAllegato === "LEGGE190")
+        .filter((a) => a.tipoAllegato === "LEGGE190")
         .sort((a, b) => b.nomeAllegato.localeCompare(a.nomeAllegato));
 
       const altriAllegati = this.pubElement.allegatiList
-        .filter(a => a.tipoAllegato !== "LEGGE190")
+        .filter((a) => a.tipoAllegato !== "LEGGE190")
         .sort((a, b) => a.tipoAllegato.localeCompare(b.tipoAllegato));
 
-      this.pubElement.allegatiList = [allegatiLegge190[0], ...altriAllegati];
+      if (allegatiLegge190.length > 0) {
+        allegatiLegge190[0].nomeAllegato =
+          "LEGGE_190_" +
+          this.pubElement.tipiDocumentiList[0].registro +
+          this.pubElement.numeroRegistroVisualizzazione +
+          "_" +
+          this.pubElement.tipiDocumentiList[0].annoRegistro +
+          allegatiLegge190[0].nomeAllegato.slice(-4);
+      }
+
+      this.pubElement.allegatiList = [...allegatiLegge190.slice(0, 1), ...altriAllegati];
       this.allegatoSelezionato = this.pubElement.allegatiList[0];
       this.setAnteprimaUrl();
     }
@@ -121,10 +131,13 @@ export class PubblicazioneDetailComponent implements OnInit {
 
   fullscreen(event: any) {
     const iframeElement: any = this.anteprima.nativeElement;
-    const fullScreenFunction = iframeElement.requestFullscreen || iframeElement.webkitRequestFullscreen || iframeElement.mozRequestFullScreen || iframeElement.msRequestFullscreen;
+    const fullScreenFunction =
+      iframeElement.requestFullscreen ||
+      iframeElement.webkitRequestFullscreen ||
+      iframeElement.mozRequestFullScreen ||
+      iframeElement.msRequestFullscreen;
     fullScreenFunction.call(iframeElement);
   }
-
 
   public setAnteprimaUrl() {
     /* if ( this.attivitaSelezionata.idApplicazione.id === "dete" && this.attivitaSelezionata.descrizione === "Bozza" ) {
@@ -132,27 +145,25 @@ export class PubblicazioneDetailComponent implements OnInit {
     } else { */
     this.rowChanged = false;
     this.noAnteprima = false;
-    this.allegatoService
-      .downloadAllegatoFile(this.allegatoSelezionato)
-      .subscribe({
-        next: (file) => {
-          //console.log(file);
-          this.anteprima.nativeElement.src = URL.createObjectURL(file);
-        },
-        error: () => {
-          this.noAnteprima = true;
-        }
-      });
+    this.allegatoService.downloadAllegatoFile(this.allegatoSelezionato).subscribe({
+      next: (file) => {
+        //console.log(file);
+        this.anteprima.nativeElement.src = URL.createObjectURL(file);
+      },
+      error: () => {
+        this.noAnteprima = true;
+      },
+    });
     /*  } */
   }
 
-  public filterAllegatoFromPeriodo(){
-    this.pubElement.allegatiList = this.pubElement.allegatiList.filter(al => {
-      switch(al.tipoAllegato){
+  public filterAllegatoFromPeriodo() {
+    this.pubElement.allegatiList = this.pubElement.allegatiList.filter((al) => {
+      switch (al.tipoAllegato) {
         case "RELATA":
-          if (this.pubElement.periodoPubblicazioneList.find(pr => pr['fk_idRelata'].id === al.id)) {
+          if (this.pubElement.periodoPubblicazioneList.find((pr) => pr["fk_idRelata"].id === al.id)) {
             return true;
-          }else{
+          } else {
             return false;
           }
         case "STAMPA_UNICA":
@@ -160,9 +171,6 @@ export class PubblicazioneDetailComponent implements OnInit {
         case "LEGGE190":
           return true;
       }
-    })
+    });
   }
-
 }
-
-

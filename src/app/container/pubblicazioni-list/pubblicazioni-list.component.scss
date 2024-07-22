@@ -1,39 +1,37 @@
 :host {
-  height: 100% !important; 
+  height: 100% !important;
 }
 ::ng-deep .p-table-albi-pubblicazioni-list {
-  .esiti-caption-row {  
-      .p-selectbutton {
-        flex-wrap: nowrap;
-        .p-button {
-          border: 0.06rem solid #9da3a9 !important; 
-          background-color: #f4f4f4 !important;
-          &:hover {
-            color: #333333;
-            background-color: #048d4f9c !important;
-            border-color: #048d4f9c !important;
-          }
-        }
-        .p-highlight {
-          color: white;
-          background-color: #40845a !important;
-        
+  .esiti-caption-row {
+    .p-selectbutton {
+      flex-wrap: nowrap;
+      .p-button {
+        border: 0.06rem solid #9da3a9 !important;
+        background-color: #f4f4f4 !important;
+        &:hover {
+          color: #333333;
+          background-color: #048d4f9c !important;
+          border-color: #048d4f9c !important;
         }
       }
-      @media screen and (max-width: 80rem) {
+      .p-highlight {
+        color: white;
+        background-color: #40845a !important;
+      }
+    }
+    @media screen and (max-width: 80rem) {
+      font-size: 10pt;
+      .p-buttonselect {
         font-size: 10pt;
-       .p-buttonselect {
+        .p-selectbutton {
+          display: flex;
+          font-size: small;
+          flex-wrap: nowrap;
+          align-self: center;
           font-size: 10pt;
-          .p-selectbutton {
-            display: flex;
-            font-size: small;
-            flex-wrap: nowrap;
-            align-self: center;
-            font-size: 10pt;
-          }
         }
       }
-    
+    }
   }
   .pubblicazionilist-table-body {
     overflow: initial !important;
@@ -48,10 +46,9 @@
           justify-content: space-between;
           color: black;
           &:hover {
-            color:#048d4f9c;
+            color: #048d4f9c;
           }
         }
-        
       }
     }
 
@@ -72,7 +69,7 @@
         .p-inputnumber-button-group {
           display: none;
         }
-        .p-dropdown-label, 
+        .p-dropdown-label,
         .p-multiselect-label,
         p-calendar .p-inputtext {
           font-size: 0.75rem;
@@ -87,11 +84,11 @@
             text-align: center;
           }
         }
-        .p-checkbox{
+        .p-checkbox {
           justify-content: center;
         }
       }
-    }  
+    }
     .search-wrapper {
       display: flex;
       width: 100%;
@@ -115,7 +112,7 @@
             text-align: center;
           }
         }
-      }      
+      }
       .close-icon {
         align-self: center;
         font-size: 0.938rem;
@@ -129,10 +126,10 @@
     }
 
     /* BODY */
-    .p-datatable-tbody > tr > td{
+    .p-datatable-tbody > tr > td {
       height: 100%;
       padding: 0;
-      &:not(.p-checkbox,.p-checkbox-box) {
+      &:not(.p-checkbox, .p-checkbox-box) {
         div {
           height: 5.313rem;
           padding: 0.563rem 0.813rem;
@@ -155,7 +152,7 @@
             overflow-y: overlay;
           }
         }
-      } 
+      }
       &.data-creazione-column,
       &.data-registrazione-column {
         div {
@@ -172,7 +169,7 @@
 
   /* HEADER, FILTER E BODY */
   .row-height {
-    height: 5.625rem;
+    height: 85px;
     max-height: 5.625rem;
     font-size: 0.813rem;
   }
@@ -181,8 +178,8 @@
   .articolazione-column {
     max-width: 13.75rem;
     min-width: 13.75rem;
-    cursor: pointer; 
-    .motivazione-content,   
+    cursor: pointer;
+    .motivazione-content,
     .articolazione-content {
       align-items: normal !important;
       overflow-y: auto;
@@ -191,21 +188,20 @@
     }
   }
 
-  
   .tipo-provvedimento-column {
     min-width: 13.125rem;
     max-width: 13.125rem;
   }
-  
+
   .esecutivita-column,
-  .dati-registro-column{
+  .dati-registro-column {
     min-width: 15.625rem;
     max-width: 15.625rem;
   }
-  
+
   .articolazione2-column,
   .tipoProcedimento-column,
-  .dati-pubblicazione-column{
+  .dati-pubblicazione-column {
     min-width: 9.375rem;
     max-width: 9.375rem;
     .articolazione2-content {
@@ -222,23 +218,29 @@
   .controinteressati-column,
   .attoDiIniziativa-column,
   .provvedimentoFinale-column,
-  .data-registrazione-column, 
+  .data-registrazione-column,
   .data-inserimento-column,
   .data-adozione-column,
   .data-esecutivita-column,
-  .data-pubblicazione-column,  
+  .data-pubblicazione-column,
   .data-ultima-modifica-column,
-  .data-fine-pubblicazione-column  {
+  .data-fine-pubblicazione-column {
     min-width: 10rem;
     max-width: 10rem;
   }
+  .justify-center {
+    justify-content: center;
+  }
+  .scrollable {
+    overflow-y: hidden;
+    margin: 0.5rem !important;
+  }
 
-  .registro-column, 
+  .registro-column,
   .numero-registro-column,
-  .anno-registro-column{
+  .anno-registro-column {
     min-width: 6.875rem;
     max-width: 6.875rem;
-
   }
 
   .oggetto-column {
@@ -254,44 +256,37 @@
   }
 }
 
-
-
-
 ::ng-deep .table-zero-rows {
-.p-datatable-scrollable-header {
-  overflow: scroll !important;
+  .p-datatable-scrollable-header {
+    overflow: scroll !important;
+  }
 }
-}
-
-
 
 // @supports (-webkit-appearance:none) and (not (overflow:-webkit-marquee))
 // and (not (-ms-ime-align:auto)) and (not (-moz-appearance:none)) {
-//   .scrollbar-overlay-placeholder-column { 
+//   .scrollbar-overlay-placeholder-column {
 //     padding:  !important;
 //     border: none !important;
-//   } 
+//   }
 // }
 
 /* EFFETTO CARICAMENTO RIGHE */
 .loading-cell {
-padding: 0.571rem 0.857rem !important;
-.loading-text {
-  display: block;
-  background-color: #f1f1f1;
-  min-height: 1.188rem;
-  animation: pulse 1s infinite ease-in-out;
-  text-indent: -6249.938rem;
-  overflow: hidden;
+  padding: 0.571rem 0.857rem !important;
+  .loading-text {
+    display: block;
+    background-color: #f1f1f1;
+    min-height: 1.188rem;
+    animation: pulse 1s infinite ease-in-out;
+    text-indent: -6249.938rem;
+    overflow: hidden;
+  }
 }
-}
-
 
 .calendar-filter-footer-button-container {
-display: flex;
-justify-content: space-around;
-// background-color: rgba(93, 190, 90, 0.562) !important;
-
+  display: flex;
+  justify-content: space-around;
+  // background-color: rgba(93, 190, 90, 0.562) !important;
 }
 
 /*To everride the header highlight*/
@@ -301,9 +296,9 @@ justify-content: space-around;
       .cdk-virtual-scroll-viewport {
         .cdk-virtual-scroll-content-wrapper {
           table {
-            .p-datatable-thead>tr>th {
+            .p-datatable-thead > tr > th {
               &.p-highlight {
-                background-color: #c6c6c6  !important;
+                background-color: #c6c6c6 !important;
                 color: #ffffff;
               }
             }
