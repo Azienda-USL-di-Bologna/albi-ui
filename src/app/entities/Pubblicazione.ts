@@ -11,6 +11,10 @@ import { TipoDocumento } from "./TipoDocumento";
 export class Pubblicazione implements NextSdrEntity {
   id: number;
   oggetto: string;
+  cig: string;
+  cigAzienda: string;
+  linkIntercent: string;
+  linkBdncp: string;
   articolazione: string;
   numeroPubblicazione: number;
   annoPubblicazione: number;

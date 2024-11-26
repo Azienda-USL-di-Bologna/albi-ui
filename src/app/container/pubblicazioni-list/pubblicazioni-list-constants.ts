@@ -537,6 +537,30 @@ export const colsCSV: any[] = [
     fieldId: "articolazione",
   },
   {
+    field: "pubblicazioneCommittente.cig",
+    header: "Cig",
+    fieldType: "string",
+    fieldId: "cig",
+  },
+  {
+    field: "pubblicazioneCommittente.cigAzienda",
+    header: "Cig Azienda",
+    fieldType: "string",
+    fieldId: "cigAzienda",
+  },
+  {
+    field: "pubblicazioneCommittente.linkBdncp",
+    header: "Link Bdncp",
+    fieldType: "string",
+    fieldId: "linkBdncp",
+  },
+  {
+    field: "pubblicazioneCommittente.linkIntercent",
+    header: "Link Intercent",
+    fieldType: "string",
+    fieldId: "linkIntercent",
+  },
+  {
     field: "numeroPubblicazione",
     header: "Numero pubblicazione",
     fieldType: "number",

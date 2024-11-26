@@ -619,7 +619,9 @@ export class PubblicazioniListComponent implements OnInit {
     this.showSpinning.emit({ showSpinning: true });
     this.exportCsvInProgress = true;
     const tableTemp = {} as Table;
+
     Object.assign(tableTemp, this.dataTable);
+    tableTemp.csvSeparator = ";";
     const pageConfNoLimit: PagingConf = {
       conf: {
         page: 0,
@@ -646,7 +648,11 @@ export class PubblicazioniListComponent implements OnInit {
             tableTemp.value = this.setCustomProperties(res.results);
             console.log(tableTemp.value);
 
-            tableTemp.columns = colsCSV.filter((c) => this.cols.some((e) => e.field === c.fieldId));
+            tableTemp.columns = colsCSV.filter((c) => {
+              return this.cols.some((e) => {
+                return e.field === c.fieldId;
+              });
+            });
             console.log(tableTemp.columns);
             const extractor = new CsvExtractor();
             extractor.exportCsv(tableTemp);
