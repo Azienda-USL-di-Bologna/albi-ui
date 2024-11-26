@@ -6,6 +6,8 @@ export class PubblicazioneCommittente implements NextSdrEntity {
   tipologiaGara: string;
   cig: string;
   cigAzienda: string;
+  linkBdncp: string;
+  linkIntercent: string;
   importo: string;
   fornitore: string;
   ragioniSceltaFornitore: string;

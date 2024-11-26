@@ -58,6 +58,16 @@ export const profComFields = [
     type: "string",
   },
   {
+    field: "linkIntercent",
+    header: "link Intercent",
+    type: "string",
+  },
+  {
+    field: "linkBdncp",
+    header: "link Bdncp",
+    type: "string",
+  },
+  {
     field: "aggiudicatario",
     header: "Aggiudicatario",
     type: "string",

@@ -190,6 +190,150 @@
           </button>
         </div>
         <div
+          *ngSwitchCase="'cig'"
+          class="search-wrapper"
+        >
+          <p-columnFilter
+            #colfilterCig
+            type="text"
+            [field]="col.filterField"
+            [matchMode]="col.filterMatchMode"
+            [showMenu]="false"
+            [showClearButton]="false"
+          >
+            <ng-template
+              pTemplate="filter"
+              let-value
+              let-filterMethod="filterCallback"
+            >
+              <input
+                #inputCig
+                type="text"
+                pInputText
+                [value]="value"
+                placeholder="Filtra Cig"
+                (keydown.enter)="removeSort(); filterMethod(inputCig.value)"
+              />
+            </ng-template>
+          </p-columnFilter>
+          <button
+            *ngIf="colfilterCig.hasFilter()"
+            class="material-icons close-icon"
+            type="reset"
+            (click)="colfilterCig.clearFilter(); resetSort()"
+          >
+            close
+          </button>
+        </div>
+        <div
+          *ngSwitchCase="'cigAzienda'"
+          class="search-wrapper"
+        >
+          <p-columnFilter
+            #colfilterCigAzienda
+            type="text"
+            [field]="col.filterField"
+            [matchMode]="col.filterMatchMode"
+            [showMenu]="false"
+            [showClearButton]="false"
+          >
+            <ng-template
+              pTemplate="filter"
+              let-value
+              let-filterMethod="filterCallback"
+            >
+              <input
+                #inputCigAzienda
+                type="text"
+                pInputText
+                [value]="value"
+                placeholder="Filtra Cig Azienda"
+                (keydown.enter)="removeSort(); filterMethod(inputCigAzienda.value)"
+              />
+            </ng-template>
+          </p-columnFilter>
+          <button
+            *ngIf="colfilterCigAzienda.hasFilter()"
+            class="material-icons close-icon"
+            type="reset"
+            (click)="colfilterCigAzienda.clearFilter(); resetSort()"
+          >
+            close
+          </button>
+        </div>
+        <div
+          *ngSwitchCase="'linkBdncp'"
+          class="search-wrapper"
+        >
+          <p-columnFilter
+            #colfilterLinkBdncp
+            type="text"
+            [field]="col.filterField"
+            [matchMode]="col.filterMatchMode"
+            [showMenu]="false"
+            [showClearButton]="false"
+          >
+            <ng-template
+              pTemplate="filter"
+              let-value
+              let-filterMethod="filterCallback"
+            >
+              <input
+                #inputLinkBdncp
+                type="text"
+                pInputText
+                [value]="value"
+                placeholder="Filtra Link Bdncp"
+                (keydown.enter)="removeSort(); filterMethod(inputLinkBdncp.value)"
+              />
+            </ng-template>
+          </p-columnFilter>
+          <button
+            *ngIf="colfilterLinkBdncp.hasFilter()"
+            class="material-icons close-icon"
+            type="reset"
+            (click)="colfilterLinkBdncp.clearFilter(); resetSort()"
+          >
+            close
+          </button>
+        </div>
+        <div
+          *ngSwitchCase="'linkIntercent'"
+          class="search-wrapper"
+        >
+          <p-columnFilter
+            #colfilterLinkIntercent
+            type="text"
+            [field]="col.filterField"
+            [matchMode]="col.filterMatchMode"
+            [showMenu]="false"
+            [showClearButton]="false"
+          >
+            <ng-template
+              pTemplate="filter"
+              let-value
+              let-filterMethod="filterCallback"
+            >
+              <input
+                #inputLinkIntercent
+                type="text"
+                pInputText
+                [value]="value"
+                placeholder="Filtra Link Intercent"
+                (keydown.enter)="removeSort(); filterMethod(inputLinkIntercent.value)"
+              />
+            </ng-template>
+          </p-columnFilter>
+          <button
+            *ngIf="colfilterLinkIntercent.hasFilter()"
+            class="material-icons close-icon"
+            type="reset"
+            (click)="colfilterLinkIntercent.clearFilter(); resetSort()"
+          >
+            close
+          </button>
+        </div>
+        <div
           *ngSwitchCase="'esecutivita'"
           class="search-wrapper"
         >
@@ -1117,6 +1261,42 @@
           tooltipPosition="top"
         >
           {{ rowData.oggetto }}
+        </div>
+        <div
+          *ngSwitchCase="'cig'"
+          class="cig-content"
+          [pTooltip]="rowData.pubblicazioneCommittente.cig"
+          [innerHTML]="rowData.pubblicazioneCommittente.cig"
+          tooltipPosition="top"
+        >
+          {{ rowData.pubblicazioneCommittente.cig }}
+        </div>
+        <div
+          *ngSwitchCase="'cigAzienda'"
+          class="cigAzienda-content"
+          [pTooltip]="rowData.pubblicazioneCommittente.cigAzienda"
+          [innerHTML]="rowData.pubblicazioneCommittente.cigAzienda"
+          tooltipPosition="top"
+        >
+          {{ rowData.pubblicazioneCommittente.cigAzienda }}
+        </div>
+        <div
+          *ngSwitchCase="'linkBdncp'"
+          class="linkBdncp-content"
+          [pTooltip]="rowData.pubblicazioneCommittente.linkBdncp"
+          [innerHTML]="rowData.pubblicazioneCommittente.linkBdncp"
+          tooltipPosition="top"
+        >
+          {{ rowData.pubblicazioneCommittente.linkBdncp }}
+        </div>
+        <div
+          *ngSwitchCase="'linkIntercent'"
+          class="linkIntercent-content"
+          [pTooltip]="rowData.pubblicazioneCommittente.linkIntercent"
+          [innerHTML]="rowData.pubblicazioneCommittente.linkIntercent"
+          tooltipPosition="top"
+        >
+          {{ rowData.pubblicazioneCommittente.linkIntercent }}
         </div>
         <div *ngSwitchCase="'esecutivita'">
           {{ rowData.esecutivitaVisualizzazione }}
