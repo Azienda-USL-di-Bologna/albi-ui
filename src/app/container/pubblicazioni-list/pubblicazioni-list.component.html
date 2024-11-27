@@ -176,7 +176,7 @@
                 pInputText
                 [value]="value"
                 placeholder="Filtra oggetto"
-                (keydown.enter)="removeSort(); filterMethod(inputOggetto.value)"
+                (keydown.enter)="removeSort(); filterMethod(inputOggetto.value === '' ? null : inputOggetto.value)"
               />
             </ng-template>
           </p-columnFilter>
@@ -211,8 +211,8 @@
                 type="text"
                 pInputText
                 [value]="value"
-                placeholder="Filtra Cig"
-                (keydown.enter)="removeSort(); filterMethod(inputCig.value)"
+                placeholder="Filtra CIG"
+                (keydown.enter)="removeSort(); filterMethod(inputCig.value === '' ? null : inputCig.value)"
               />
             </ng-template>
           </p-columnFilter>
@@ -247,8 +247,8 @@
                 type="text"
                 pInputText
                 [value]="value"
-                placeholder="Filtra Cig Azienda"
-                (keydown.enter)="removeSort(); filterMethod(inputCigAzienda.value)"
+                placeholder="Filtra CIG Azienda"
+                (keydown.enter)="removeSort(); filterMethod(inputCigAzienda.value === '' ? null : inputCigAzienda.value)"
               />
             </ng-template>
           </p-columnFilter>
@@ -284,7 +284,7 @@
                 pInputText
                 [value]="value"
                 placeholder="Filtra Link Bdncp"
-                (keydown.enter)="removeSort(); filterMethod(inputLinkBdncp.value)"
+                (keydown.enter)="removeSort(); filterMethod(inputLinkBdncp.value === '' ? null : inputLinkBdncp.value)"
               />
             </ng-template>
           </p-columnFilter>
@@ -320,7 +320,7 @@
                 pInputText
                 [value]="value"
                 placeholder="Filtra Link Intercent"
-                (keydown.enter)="removeSort(); filterMethod(inputLinkIntercent.value)"
+                (keydown.enter)="removeSort(); filterMethod(inputLinkIntercent.value === '' ? null : inputLinkIntercent.value)"
               />
             </ng-template>
           </p-columnFilter>

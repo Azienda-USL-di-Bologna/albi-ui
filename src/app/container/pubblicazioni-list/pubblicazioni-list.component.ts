@@ -246,7 +246,7 @@ export class PubblicazioniListComponent implements OnInit {
     //console.log(this.pubblicazioni)
     const pubblicazioniCaricate = this.setCustomProperties(data.results);
     const existAnotherElementNext: boolean = data.page.totalPages > 1;
-    if (this.storedLazyLoadEvent.first + this.rowsNumber === this.pubblicazioni.length) {
+    if (this.storedLazyLoadEvent.first + this.rowsNumber !== this.pubblicazioni.length) {
       console.log(`Sto riempendo l'intero array di pubblicazioni, forse dovrò espanderlo`);
       // Se la lunghezza dei dati caricati è uguale a quanto richiesto, allora ho caricato tutti i dati richiesti
       if (pubblicazioniCaricate.length === this.storedLazyLoadEvent.rows) {
@@ -483,10 +483,16 @@ export class PubblicazioniListComponent implements OnInit {
         this.initialSortField = null;
         this.projectionToUse =
           "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
-        colsToUse = profiloCommittenteFieldsCols;
+        if (this.albo.specifica === SpecificheTabellaAlbi.LEGGE190) {
+          const excludedFields: string[] = ["cig", "cigAzienda", "linkIntercent", "linkBdncp"];
+          colsToUse = profiloCommittenteFieldsCols.filter((field) => !excludedFields.includes(field));
+        } else {
+          colsToUse = profiloCommittenteFieldsCols;
+        }
         if (this.albo.specifica == SpecificheTabellaAlbi.ESITI) {
           this.showEsitiCaption = true;
         }
+
         break;
       case TipiTabellaAlbi.REGISTRO_ACCESSI:
         colsToUse = registroAccessiFieldsCols;

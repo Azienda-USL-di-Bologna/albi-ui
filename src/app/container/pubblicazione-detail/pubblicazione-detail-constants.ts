@@ -64,7 +64,7 @@ export const profComFields = [
   },
   {
     field: "linkBdncp",
-    header: "link Bdncp",
+    header: "Link BDNCP",
     type: "string",
   },
   {

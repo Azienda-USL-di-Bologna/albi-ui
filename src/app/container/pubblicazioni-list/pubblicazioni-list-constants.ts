@@ -22,7 +22,7 @@ export const cols: ColonnaBds[] = [
   },
   {
     field: "cig",
-    header: "Cig",
+    header: "CIG",
     filterField: "pubblicazioneCommittente.cig",
     sortField: "pubblicazioneCommittente.cig",
     style: {},
@@ -36,7 +36,7 @@ export const cols: ColonnaBds[] = [
   },
   {
     field: "cigAzienda",
-    header: "Cig Azienda",
+    header: "CIG Azienda",
     filterField: "pubblicazioneCommittente.cigAzienda",
     sortField: "pubblicazioneCommittente.cigAzienda",
     style: {},
@@ -50,7 +50,7 @@ export const cols: ColonnaBds[] = [
   },
   {
     field: "linkBdncp",
-    header: "link Bdncp",
+    header: "Link BDNCP",
     filterField: "pubblicazioneCommittente.linkBdncp",
     sortField: "pubblicazioneCommittente.linkBdncp",
     style: {},
@@ -64,7 +64,7 @@ export const cols: ColonnaBds[] = [
   },
   {
     field: "linkIntercent",
-    header: "link Intercent",
+    header: "Link Intercent",
     filterField: "pubblicazioneCommittente.linkIntercent",
     sortField: "pubblicazioneCommittente.linkIntercent",
     style: {},
@@ -538,13 +538,13 @@ export const colsCSV: any[] = [
   },
   {
     field: "pubblicazioneCommittente.cig",
-    header: "Cig",
+    header: "CIG",
     fieldType: "string",
     fieldId: "cig",
   },
   {
     field: "pubblicazioneCommittente.cigAzienda",
-    header: "Cig Azienda",
+    header: "CIG Azienda",
     fieldType: "string",
     fieldId: "cigAzienda",
   },
