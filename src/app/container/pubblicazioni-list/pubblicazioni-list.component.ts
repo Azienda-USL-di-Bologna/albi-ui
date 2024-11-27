@@ -147,6 +147,10 @@ export class PubblicazioniListComponent implements OnInit {
       return;
     }
 
+    if (event.first === 0 && event.rows === this.rowsNumber) {
+      this.resetPubblicazioniArrayLenght = true;
+    }
+
     this.storedLazyLoadEvent = event;
     this.loadData();
   }
@@ -168,6 +172,14 @@ export class PubblicazioniListComponent implements OnInit {
       this.loadPubblicazioniListSubscription = null;
     }
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
+
+    if (this.resetPubblicazioniArrayLenght) {
+      this.resetPubblicazioniArrayLenght = false;
+      if (this.pubblicazioni.length !== this.rowsNumber) {
+        this.pubblicazioni = Array.from({ length: this.rowsNumber });
+      }
+    }
+
     if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
       this.loadPubblicazioniListSubscription = this.pubblicazioniAlboAttiveListService
         .getData(
@@ -244,6 +256,7 @@ export class PubblicazioniListComponent implements OnInit {
     // }
     // this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
     //console.log(this.pubblicazioni)
+    this.loading = false;
     const pubblicazioniCaricate = this.setCustomProperties(data.results);
     const existAnotherElementNext: boolean = data.page.totalPages > 1;
     if (this.storedLazyLoadEvent.first + this.rowsNumber === this.pubblicazioni.length) {
@@ -291,8 +304,6 @@ export class PubblicazioniListComponent implements OnInit {
 
     //trigger change detection
     this.storedLazyLoadEvent.forceUpdate();
-
-    this.loading = false;
   }
 
   /**
