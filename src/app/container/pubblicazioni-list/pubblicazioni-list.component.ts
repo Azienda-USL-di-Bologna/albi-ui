@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import {
   albiMainFieldsCols,
   codiceEsitiFields,
@@ -80,6 +80,7 @@ export class PubblicazioniListComponent implements OnInit {
 
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
   @ViewChild("dt") public dataTable: Table;
+  @ViewChild("dt", { read: ElementRef }) public dataTableElement: ElementRef;
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
 
   constructor(
@@ -129,6 +130,18 @@ export class PubblicazioniListComponent implements OnInit {
     });
   }
 
+  private fixTableTransform() {
+    if (this.dataTableElement) {
+      // Trova il tbody nell'elemento della tabella
+      const tbody = this.dataTableElement.nativeElement.querySelector("tbody");
+      if (tbody) {
+        // Rimuovi il transform
+        tbody.style.transform = "";
+        console.log("Rimosso il transform dal tbody");
+      }
+    }
+  }
+
   /**
    * Metodo chiamato dalla tabella.
    * Calcola il pageconf, salva i filtri e chiama la loadData
@@ -149,6 +162,7 @@ export class PubblicazioniListComponent implements OnInit {
 
     if (event.first === 0 && event.rows === this.rowsNumber) {
       this.resetPubblicazioniArrayLenght = true;
+      this.fixTableTransform();
     }
 
     this.storedLazyLoadEvent = event;
