@@ -59,7 +59,7 @@ export const profComFields = [
   },
   {
     field: "linkIntercent",
-    header: "link Intercent",
+    header: "link Intercent-ER",
     type: "string",
   },
   {

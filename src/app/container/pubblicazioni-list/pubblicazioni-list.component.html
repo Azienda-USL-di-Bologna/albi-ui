@@ -1287,7 +1287,7 @@
           [innerHTML]="rowData.pubblicazioneCommittente.linkBdncp"
           tooltipPosition="top"
         >
-          {{ rowData.pubblicazioneCommittente.linkBdncp }}
+          <a href="rowData.pubblicazioneCommittente.linkBdncp">{{ rowData.pubblicazioneCommittente.linkBdncp }}</a>
         </div>
         <div
           *ngSwitchCase="'linkIntercent'"
@@ -1296,7 +1296,7 @@
           [innerHTML]="rowData.pubblicazioneCommittente.linkIntercent"
           tooltipPosition="top"
         >
-          {{ rowData.pubblicazioneCommittente.linkIntercent }}
+          <a href="rowData.pubblicazioneCommittente.linkIntercent">{{ rowData.pubblicazioneCommittente.linkIntercent }}</a>
         </div>
         <div *ngSwitchCase="'esecutivita'">
           {{ rowData.esecutivitaVisualizzazione }}

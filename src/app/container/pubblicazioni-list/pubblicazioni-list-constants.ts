@@ -64,7 +64,7 @@ export const cols: ColonnaBds[] = [
   },
   {
     field: "linkIntercent",
-    header: "Link Intercent",
+    header: "Link Intercent-ER",
     filterField: "pubblicazioneCommittente.linkIntercent",
     sortField: "pubblicazioneCommittente.linkIntercent",
     style: {},
