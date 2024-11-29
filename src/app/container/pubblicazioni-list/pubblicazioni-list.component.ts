@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import {
   albiMainFieldsCols,
   codiceEsitiFields,
@@ -80,6 +80,7 @@ export class PubblicazioniListComponent implements OnInit {
 
   @ViewChildren(ColumnFilter) filterColumns: QueryList<ColumnFilter>;
   @ViewChild("dt") public dataTable: Table;
+  @ViewChild("dt", { read: ElementRef }) public dataTableElement: ElementRef;
   @ViewChild("autocompleteEsecutivita") public autocompleteEsecutivita: AutoComplete;
 
   constructor(
@@ -129,6 +130,18 @@ export class PubblicazioniListComponent implements OnInit {
     });
   }
 
+  private fixTableTransform() {
+    if (this.dataTableElement) {
+      // Trova il tbody nell'elemento della tabella
+      const tbody = this.dataTableElement.nativeElement.querySelector("tbody");
+      if (tbody) {
+        // Rimuovi il transform
+        tbody.style.transform = "";
+        console.log("Rimosso il transform dal tbody");
+      }
+    }
+  }
+
   /**
    * Metodo chiamato dalla tabella.
    * Calcola il pageconf, salva i filtri e chiama la loadData
@@ -145,6 +158,11 @@ export class PubblicazioniListComponent implements OnInit {
     if (event.first % this.rowsNumber !== 0) {
       console.log(`Offset non corretto, non cairco i dati`);
       return;
+    }
+
+    if (event.first === 0 && event.rows === this.rowsNumber) {
+      this.resetPubblicazioniArrayLenght = true;
+      this.fixTableTransform();
     }
 
     this.storedLazyLoadEvent = event;
@@ -168,6 +186,14 @@ export class PubblicazioniListComponent implements OnInit {
       this.loadPubblicazioniListSubscription = null;
     }
     const filtersAndSorts: FiltersAndSorts = this.buildCustomFilterAndSort();
+
+    if (this.resetPubblicazioniArrayLenght) {
+      this.resetPubblicazioniArrayLenght = false;
+      if (this.pubblicazioni.length !== this.rowsNumber) {
+        this.pubblicazioni = Array.from({ length: this.rowsNumber });
+      }
+    }
+
     if (this.albo.tipo === TipiTabellaAlbi.ALBO) {
       this.loadPubblicazioniListSubscription = this.pubblicazioniAlboAttiveListService
         .getData(
@@ -244,6 +270,7 @@ export class PubblicazioniListComponent implements OnInit {
     // }
     // this.pubblicazioni = [...this.pubblicazioni]; // trigger change detection
     //console.log(this.pubblicazioni)
+    this.loading = false;
     const pubblicazioniCaricate = this.setCustomProperties(data.results);
     const existAnotherElementNext: boolean = data.page.totalPages > 1;
     if (this.storedLazyLoadEvent.first + this.rowsNumber === this.pubblicazioni.length) {
@@ -291,8 +318,6 @@ export class PubblicazioniListComponent implements OnInit {
 
     //trigger change detection
     this.storedLazyLoadEvent.forceUpdate();
-
-    this.loading = false;
   }
 
   /**
@@ -483,10 +508,16 @@ export class PubblicazioniListComponent implements OnInit {
         this.initialSortField = null;
         this.projectionToUse =
           "PubblicazioneWithAllegatiListAndPeriodoPubblicazioneListAndPubblicazioneCommittenteAndTipiDocumentiList";
-        colsToUse = profiloCommittenteFieldsCols;
+        if (this.albo.specifica === SpecificheTabellaAlbi.LEGGE190) {
+          const excludedFields: string[] = ["cig", "cigAzienda", "linkIntercent", "linkBdncp"];
+          colsToUse = profiloCommittenteFieldsCols.filter((field) => !excludedFields.includes(field));
+        } else {
+          colsToUse = profiloCommittenteFieldsCols;
+        }
         if (this.albo.specifica == SpecificheTabellaAlbi.ESITI) {
           this.showEsitiCaption = true;
         }
+
         break;
       case TipiTabellaAlbi.REGISTRO_ACCESSI:
         colsToUse = registroAccessiFieldsCols;
@@ -619,7 +650,9 @@ export class PubblicazioniListComponent implements OnInit {
     this.showSpinning.emit({ showSpinning: true });
     this.exportCsvInProgress = true;
     const tableTemp = {} as Table;
+
     Object.assign(tableTemp, this.dataTable);
+    tableTemp.csvSeparator = ";";
     const pageConfNoLimit: PagingConf = {
       conf: {
         page: 0,
@@ -646,7 +679,11 @@ export class PubblicazioniListComponent implements OnInit {
             tableTemp.value = this.setCustomProperties(res.results);
             console.log(tableTemp.value);
 
-            tableTemp.columns = colsCSV.filter((c) => this.cols.some((e) => e.field === c.fieldId));
+            tableTemp.columns = colsCSV.filter((c) => {
+              return this.cols.some((e) => {
+                return e.field === c.fieldId;
+              });
+            });
             console.log(tableTemp.columns);
             const extractor = new CsvExtractor();
             extractor.exportCsv(tableTemp);
