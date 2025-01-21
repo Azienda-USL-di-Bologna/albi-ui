@@ -38,9 +38,10 @@ import { PubblicazioniAlboAttiveListService } from "./pubblicazioniAlboAttive-li
 import { coerceStringArray } from "@angular/cdk/coercion";
 
 @Component({
-  selector: "app-pubblicazioni-list",
-  templateUrl: "./pubblicazioni-list.component.html",
-  styleUrls: ["./pubblicazioni-list.component.scss"],
+    selector: "app-pubblicazioni-list",
+    templateUrl: "./pubblicazioni-list.component.html",
+    styleUrls: ["./pubblicazioni-list.component.scss"],
+    standalone: false
 })
 export class PubblicazioniListComponent implements OnInit {
   public rowsNumber: number = 40;

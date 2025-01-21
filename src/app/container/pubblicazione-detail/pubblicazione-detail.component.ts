@@ -8,9 +8,10 @@ import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFiel
 import { ExtendedPubblicazione } from "../pubblicazioni-list/extended-pubblicazione";
 
 @Component({
-  selector: "app-pubblicazione-detail",
-  templateUrl: "./pubblicazione-detail.component.html",
-  styleUrls: ["./pubblicazione-detail.component.scss"],
+    selector: "app-pubblicazione-detail",
+    templateUrl: "./pubblicazione-detail.component.html",
+    styleUrls: ["./pubblicazione-detail.component.scss"],
+    standalone: false
 })
 export class PubblicazioneDetailComponent implements OnInit {
   @Input("albo") albo: Albo;
