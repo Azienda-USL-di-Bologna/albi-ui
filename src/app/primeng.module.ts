@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { ButtonModule } from "primeng/button";
-import { InputTextareaModule } from "primeng/inputtextarea";
 import { ToolbarModule } from "primeng/toolbar";
 import { InputTextModule } from "primeng/inputtext";
 import { DialogModule } from "primeng/dialog";
@@ -31,7 +30,6 @@ import { TreeModule } from "primeng/tree";
   declarations: [],
   imports: [
     ButtonModule,
-    InputTextareaModule,
     ToastModule,
     DialogModule,
     ToolbarModule,
@@ -60,7 +58,6 @@ import { TreeModule } from "primeng/tree";
   ],
   exports: [
     ButtonModule,
-    InputTextareaModule,
     ToastModule,
     DialogModule,
     ToolbarModule,

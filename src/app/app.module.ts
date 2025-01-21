@@ -21,23 +21,30 @@ import { ProgressSpinnerModule } from "primeng/progressspinner";
 import { PubblicazioneDetailComponent } from "./container/pubblicazione-detail/pubblicazione-detail.component";
 import { PageNotFoundComponent } from "./page-not-found/page-not-found.component";
 import { Router, NavigationEnd } from "@angular/router";
+import { appConfig } from "./app.config";
 
-@NgModule({ declarations: [
-        AppComponent,
-        PubblicazioniListComponent,
-        ContainerComponent,
-        PubblicazioneDetailComponent,
-        PageNotFoundComponent,
-    ],
-    bootstrap: [AppComponent], imports: [BrowserAnimationsModule,
-        BrowserModule,
-        // AppRoutingModule,
-        TableModule,
-        ToastModule,
-        ConfirmPopupModule,
-        ConfirmDialogModule,
-        PrimeNgModule,
-        FormsModule,
-        ReactiveFormsModule,
-        ProgressSpinnerModule], providers: [MessageService, DatePipe, ConfirmationService, provideHttpClient(withInterceptorsFromDi())] })
+@NgModule({
+  declarations: [
+    AppComponent,
+    PubblicazioniListComponent,
+    ContainerComponent,
+    PubblicazioneDetailComponent,
+    PageNotFoundComponent,
+  ],
+  bootstrap: [AppComponent],
+  imports: [
+    BrowserAnimationsModule,
+    BrowserModule,
+    // AppRoutingModule,
+    TableModule,
+    ToastModule,
+    ConfirmPopupModule,
+    ConfirmDialogModule,
+    PrimeNgModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ProgressSpinnerModule,
+  ],
+  providers: [MessageService, DatePipe, ConfirmationService, provideHttpClient(withInterceptorsFromDi()), ...appConfig.providers],
+})
 export class AppModule {}
