@@ -118,7 +118,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-dropdown
+              <p-select
                 #dropdownRegistro2
                 [options]="registroFiltrabili2"
                 [(ngModel)]="selectedRegistroFiltrabili2.value"
@@ -129,7 +129,7 @@
                 appendTo="body"
                 placeholder="Scegli registro"
               >
-              </p-dropdown>
+              </p-select>
             </ng-template>
           </p-columnFilter>
           <p-columnFilter
@@ -388,7 +388,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendar
                 inputId="calendar"
                 [ngModel]="value"
@@ -416,7 +416,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendar, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -438,7 +438,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarAdozione
                 inputId="calendar"
                 [ngModel]="value"
@@ -468,7 +468,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -512,7 +512,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarInizioPubblicazione
                 inputId="calendarInizio"
                 [ngModel]="value"
@@ -546,7 +546,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -567,7 +567,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarFinePubblicazione
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -601,7 +601,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -624,7 +624,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarInserimento
                 inputId="calendar"
                 [ngModel]="value"
@@ -656,7 +656,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendarInserimento, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -713,7 +713,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarUltimaModifica
                 inputId="calendar"
                 [ngModel]="value"
@@ -747,7 +747,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -769,7 +769,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-dropdown
+              <p-select
                 #dropdownRegistro
                 [options]="registroFiltrabili"
                 [(ngModel)]="selectedRegistroFiltrabili.value"
@@ -779,7 +779,7 @@
                 appendTo="body"
                 placeholder="Scegli registro"
               >
-              </p-dropdown>
+              </p-select>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -850,7 +850,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarRegistrazione
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -884,7 +884,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -905,7 +905,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarPubblicazioneProfCom
                 inputId="calendar"
                 [ngModel]="value"
@@ -939,7 +939,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -1035,7 +1035,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarDataIniziativa
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -1069,7 +1069,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -1168,7 +1168,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarDataChiusura
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -1202,7 +1202,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>

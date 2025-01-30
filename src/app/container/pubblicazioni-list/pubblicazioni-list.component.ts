@@ -32,16 +32,16 @@ import { Pubblicazione, TipologiaAlbo } from "src/app/entities/Pubblicazione";
 import { ViewChildren } from "@angular/core";
 import { QueryList } from "@angular/core";
 import { DatePipe } from "@angular/common";
-import { Calendar } from "primeng/calendar";
 import { AutoComplete } from "primeng/autocomplete";
 import { PubblicazioniAlboAttiveListService } from "./pubblicazioniAlboAttive-list.service";
 import { coerceStringArray } from "@angular/cdk/coercion";
+import { DatePicker } from "primeng/datepicker";
 
 @Component({
-    selector: "app-pubblicazioni-list",
-    templateUrl: "./pubblicazioni-list.component.html",
-    styleUrls: ["./pubblicazioni-list.component.scss"],
-    standalone: false
+  selector: "app-pubblicazioni-list",
+  templateUrl: "./pubblicazioni-list.component.html",
+  styleUrls: ["./pubblicazioni-list.component.scss"],
+  standalone: false,
 })
 export class PubblicazioniListComponent implements OnInit {
   public rowsNumber: number = 40;
@@ -419,7 +419,7 @@ export class PubblicazioniListComponent implements OnInit {
    * @param command
    * @param event
    */
-  public handleCalendarButtonEvent(calendar: Calendar, command: string, event: Event, filterCallback: (value: Date[]) => {}) {
+  public handleCalendarButtonEvent(calendar: DatePicker, command: string, event: Event, filterCallback: (value: Date[]) => {}) {
     if (command === "doFilter" || command === "onClickOutside") {
       // pulsante OK
       calendar.hideOverlay();
