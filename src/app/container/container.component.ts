@@ -11,9 +11,10 @@ import { PubblicazioniListComponent } from "./pubblicazioni-list/pubblicazioni-l
 import { ExtendedPubblicazione } from "./pubblicazioni-list/extended-pubblicazione";
 
 @Component({
-  selector: "app-container",
-  templateUrl: "./container.component.html",
-  styleUrls: ["./container.component.scss"],
+    selector: "app-container",
+    templateUrl: "./container.component.html",
+    styleUrls: ["./container.component.scss"],
+    standalone: false
 })
 export class ContainerComponent implements OnInit {
   public azienda: Azienda;

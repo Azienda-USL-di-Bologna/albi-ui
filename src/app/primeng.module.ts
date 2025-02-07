@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { ButtonModule } from "primeng/button";
-import { InputTextareaModule } from "primeng/inputtextarea";
 import { ToolbarModule } from "primeng/toolbar";
 import { InputTextModule } from "primeng/inputtext";
 import { DialogModule } from "primeng/dialog";
@@ -9,7 +8,7 @@ import { ToastModule } from "primeng/toast";
 import { MessageService } from "primeng/api";
 import { InputNumberModule } from "primeng/inputnumber";
 import { AccordionModule } from "primeng/accordion";
-import { CalendarModule } from "primeng/calendar";
+import { DatePickerModule } from "primeng/datepicker";
 import { AutoCompleteModule } from "primeng/autocomplete";
 import { TableModule } from "primeng/table";
 import { FileUploadModule } from "primeng/fileupload";
@@ -22,7 +21,7 @@ import { ProgressSpinnerModule } from "primeng/progressspinner";
 import { SelectButtonModule } from "primeng/selectbutton";
 import { ConfirmDialogModule } from "primeng/confirmdialog";
 import { ConfirmPopupModule } from "primeng/confirmpopup";
-import { DropdownModule } from "primeng/dropdown";
+import { SelectModule } from "primeng/select";
 import { TabViewModule } from "primeng/tabview";
 import { SplitterModule } from "primeng/splitter";
 import { TreeModule } from "primeng/tree";
@@ -31,14 +30,13 @@ import { TreeModule } from "primeng/tree";
   declarations: [],
   imports: [
     ButtonModule,
-    InputTextareaModule,
     ToastModule,
     DialogModule,
     ToolbarModule,
     InputTextModule,
     InputNumberModule,
     AutoCompleteModule,
-    CalendarModule,
+    DatePickerModule,
     ButtonModule,
     InputTextModule,
     AccordionModule,
@@ -53,21 +51,20 @@ import { TreeModule } from "primeng/tree";
     ConfirmDialogModule,
     ConfirmPopupModule,
     SelectButtonModule,
-    DropdownModule,
     TabViewModule,
     SplitterModule,
     TreeModule,
+    SelectModule,
   ],
   exports: [
     ButtonModule,
-    InputTextareaModule,
     ToastModule,
     DialogModule,
     ToolbarModule,
     InputTextModule,
     InputNumberModule,
     AutoCompleteModule,
-    CalendarModule,
+    DatePickerModule,
     ButtonModule,
     InputTextModule,
     AccordionModule,
@@ -82,10 +79,10 @@ import { TreeModule } from "primeng/tree";
     SelectButtonModule,
     ConfirmDialogModule,
     ConfirmPopupModule,
-    DropdownModule,
     TabViewModule,
     SplitterModule,
     TreeModule,
+    SelectModule,
   ],
   providers: [MessageService, DialogService],
 })

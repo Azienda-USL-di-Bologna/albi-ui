@@ -1,28 +1,35 @@
 :host {
   height: 100% !important;
 }
+
 ::ng-deep .p-table-albi-pubblicazioni-list {
   .esiti-caption-row {
     .p-selectbutton {
       flex-wrap: nowrap;
+
       .p-button {
         border: 0.06rem solid #9da3a9 !important;
         background-color: #f4f4f4 !important;
+
         &:hover {
           color: #333333;
           background-color: #048d4f9c !important;
           border-color: #048d4f9c !important;
         }
       }
+
       .p-highlight {
         color: white;
         background-color: #40845a !important;
       }
     }
+
     @media screen and (max-width: 80rem) {
       font-size: 10pt;
+
       .p-buttonselect {
         font-size: 10pt;
+
         .p-selectbutton {
           display: flex;
           font-size: small;
@@ -33,18 +40,22 @@
       }
     }
   }
+
   .pubblicazionilist-table-body {
     overflow: initial !important;
 
     .header-row {
       height: 2.563rem;
+
       .header-column {
         padding: 0.13rem 0.813rem;
+
         .header-box {
           display: flex;
           align-items: center;
           justify-content: space-between;
           color: black;
+
           &:hover {
             color: #048d4f9c;
           }
@@ -57,38 +68,48 @@
       @media screen and (max-width: 80rem) {
         font-size: 11pt;
       }
+
       .filter-column {
         padding: 0.06rem;
         border: transparent;
+
         div:first-child {
           width: 100%;
         }
+
         .p-inputnumber-buttons-stacked .p-inputnumber-input {
           border-radius: 0.19rem;
         }
+
         .p-inputnumber-button-group {
           display: none;
         }
-        .p-dropdown-label,
+
+        .p-select-label,
         .p-multiselect-label,
         p-calendar .p-inputtext {
           font-size: 0.75rem;
           text-align: center;
         }
+
         .p-inputtext {
           font-size: 0.75rem;
         }
+
         .p-calendar {
           input {
             font-size: 0.75rem;
             text-align: center;
           }
         }
-        .p-checkbox {
+
+        &.controinteressati-column p-columnfilterformelement {
           justify-content: center;
+          padding: 0.3rem;
         }
       }
     }
+
     .search-wrapper {
       display: flex;
       width: 100%;
@@ -96,16 +117,20 @@
       background-color: white;
       border: 0.06rem solid #a6a6a6;
       border-radius: 0.19rem;
+
       .autocomplete-esecutivita {
         width: 100%;
       }
+
       p-columnfilter {
         display: flex;
         width: 100%;
+
         .p-multiselect,
         .p-inputtext {
           border: none !important;
         }
+
         .p-calendar {
           input {
             font-size: 0.75rem;
@@ -113,6 +138,7 @@
           }
         }
       }
+
       .close-icon {
         align-self: center;
         font-size: 0.938rem;
@@ -126,15 +152,17 @@
     }
 
     /* BODY */
-    .p-datatable-tbody > tr > td {
+    .p-datatable-tbody>tr>td {
       height: 100%;
       padding: 0;
+
       &:not(.p-checkbox, .p-checkbox-box) {
         div {
           height: 5.313rem;
           padding: 0.563rem 0.813rem;
         }
       }
+
       &:not(.scrollable-column) {
         div {
           display: flex;
@@ -142,17 +170,20 @@
           margin: auto;
         }
       }
+
       &.scrollable-column {
         div {
           overflow: hidden;
           word-wrap: break-word;
           word-break: break-word;
+
           &:hover {
             overflow-y: scroll;
             overflow-y: overlay;
           }
         }
       }
+
       &.data-creazione-column,
       &.data-registrazione-column {
         div {
@@ -179,6 +210,7 @@
     max-width: 13.75rem;
     min-width: 13.75rem;
     cursor: pointer;
+
     .motivazione-content,
     .articolazione-content {
       align-items: normal !important;
@@ -204,6 +236,7 @@
   .dati-pubblicazione-column {
     min-width: 9.375rem;
     max-width: 9.375rem;
+
     .articolazione2-content {
       align-items: normal !important;
       overflow-y: auto;
@@ -228,9 +261,11 @@
     min-width: 10rem;
     max-width: 10rem;
   }
+
   .justify-center {
     justify-content: center;
   }
+
   .scrollable {
     overflow-y: hidden;
     margin: 0.5rem !important;
@@ -247,6 +282,7 @@
     min-width: 21.875rem;
     font-weight: 37.5rem;
     flex: 1 1 0 !important;
+
     .oggetto-content {
       align-items: normal !important;
       overflow-y: auto;
@@ -254,6 +290,7 @@
       height: 100%;
     }
   }
+
   .cig-content,
   .cigAzienda-content,
   .linkBdncp-content,
@@ -282,6 +319,7 @@
 /* EFFETTO CARICAMENTO RIGHE */
 .loading-cell {
   padding: 0.571rem 0.857rem !important;
+
   .loading-text {
     display: block;
     background-color: #f1f1f1;
@@ -305,7 +343,7 @@
       .cdk-virtual-scroll-viewport {
         .cdk-virtual-scroll-content-wrapper {
           table {
-            .p-datatable-thead > tr > th {
+            .p-datatable-thead>tr>th {
               &.p-highlight {
                 background-color: #c6c6c6 !important;
                 color: #ffffff;

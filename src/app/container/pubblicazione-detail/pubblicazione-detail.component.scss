@@ -2,6 +2,7 @@
   height: 100%;
   width: 100%;
 }
+
 .detail-content {
   padding: 0rem 0.6rem;
   width: 100%;
@@ -9,11 +10,13 @@
   flex-direction: column;
   height: 100%;
 }
+
 .div-info-doc {
   padding: 0.13rem 0rem;
   display: flex;
   justify-content: space-between;
 }
+
 ::ng-deep .p-toggleable-content {
   max-height: 50vh !important;
 }
@@ -21,21 +24,26 @@
 .flex-grow-1 {
   flex-grow: 1;
 }
+
 .d-flex {
   display: flex;
 }
+
 .general-field:nth-of-type(even) {
   background: #f2f2f2;
 }
+
 .general-field {
   display: flex;
   min-height: 1rem;
+
   label,
   div {
     color: #223446;
     padding: 0.2rem 0;
     font-size: 0.8rem;
   }
+
   label {
     min-width: 9.563rem;
     max-width: 9.563rem;
@@ -43,6 +51,7 @@
     padding-right: 0.625rem;
     justify-content: flex-end;
   }
+
   div {
     display: flex;
     align-items: center;
@@ -51,6 +60,7 @@
     padding-left: 0.6rem;
   }
 }
+
 .allegati-li {
   display: flex;
   justify-content: space-between;
@@ -58,9 +68,11 @@
   padding: 0.13rem 0rem;
   font-size: 0.8rem;
 }
+
 .allegati-li:not(:last-child) {
   border-bottom: 0.06rem solid #223446;
 }
+
 .preview-inner {
   display: flex;
   position: relative;
@@ -69,21 +81,25 @@
   align-items: center;
   overflow-y: auto;
 }
-.preview-inner > iframe {
+
+.preview-inner>iframe {
   height: 100%;
   width: 100%;
   z-index: 99;
 }
+
 .allegati-dropdown {
   display: flex;
   flex-direction: row;
   align-items: center;
   margin: 0.5rem 0;
 }
-.allegati-dropdown > img {
+
+.allegati-dropdown>img {
   cursor: pointer;
   width: 2.063rem;
 }
-.allegati-dropdown > p-dropdown {
+
+.allegati-dropdown>p-select {
   flex-grow: 1;
 }

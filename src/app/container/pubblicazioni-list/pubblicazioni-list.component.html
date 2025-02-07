@@ -1,4 +1,4 @@
-<p-table
+<p-table stripedRows
   #dt
   ariaLabel="Tabella pubblicazioni"
   styleClass="p-table-albi-pubblicazioni-list"
@@ -94,7 +94,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterdatiPubblicazione.hasFilter()"
+            *ngIf="colfilterdatiPubblicazione.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterdatiPubblicazione.clearFilter()"
@@ -118,7 +118,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-dropdown
+              <p-select
                 #dropdownRegistro2
                 [options]="registroFiltrabili2"
                 [(ngModel)]="selectedRegistroFiltrabili2.value"
@@ -129,7 +129,7 @@
                 appendTo="body"
                 placeholder="Scegli registro"
               >
-              </p-dropdown>
+              </p-select>
             </ng-template>
           </p-columnFilter>
           <p-columnFilter
@@ -145,7 +145,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterDatiRegistro.hasFilter()"
+            *ngIf="colfilterDatiRegistro.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterDatiRegistro.clearFilter()"
@@ -181,7 +181,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterOggetto.hasFilter()"
+            *ngIf="colfilterOggetto.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterOggetto.clearFilter(); resetSort()"
@@ -217,7 +217,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterCig.hasFilter()"
+            *ngIf="colfilterCig.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterCig.clearFilter(); resetSort()"
@@ -253,7 +253,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterCigAzienda.hasFilter()"
+            *ngIf="colfilterCigAzienda.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterCigAzienda.clearFilter(); resetSort()"
@@ -289,7 +289,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterLinkBdncp.hasFilter()"
+            *ngIf="colfilterLinkBdncp.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterLinkBdncp.clearFilter(); resetSort()"
@@ -325,7 +325,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterLinkIntercent.hasFilter()"
+            *ngIf="colfilterLinkIntercent.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterLinkIntercent.clearFilter(); resetSort()"
@@ -388,7 +388,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendar
                 inputId="calendar"
                 [ngModel]="value"
@@ -416,7 +416,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendar, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -438,7 +438,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarAdozione
                 inputId="calendar"
                 [ngModel]="value"
@@ -468,7 +468,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendarAdozione, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -487,7 +487,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterArticolazione.hasFilter()"
+            *ngIf="colfilterArticolazione.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterArticolazione.clearFilter()"
@@ -512,7 +512,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarInizioPubblicazione
                 inputId="calendarInizio"
                 [ngModel]="value"
@@ -546,7 +546,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -567,7 +567,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarFinePubblicazione
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -601,7 +601,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -624,7 +624,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarInserimento
                 inputId="calendar"
                 [ngModel]="value"
@@ -656,7 +656,7 @@
                     <p-button (click)="handleCalendarButtonEvent(calendarInserimento, 'clear', $event, filter)">Svuota </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -688,7 +688,7 @@
             </ng-template>
           </p-columnFilter>
           <button
-            *ngIf="colfilterTipoProvvedimento.hasFilter()"
+            *ngIf="colfilterTipoProvvedimento.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterTipoProvvedimento.clearFilter(); resetSort()"
@@ -713,7 +713,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarUltimaModifica
                 inputId="calendar"
                 [ngModel]="value"
@@ -747,7 +747,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -769,7 +769,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-dropdown
+              <p-select
                 #dropdownRegistro
                 [options]="registroFiltrabili"
                 [(ngModel)]="selectedRegistroFiltrabili.value"
@@ -779,7 +779,7 @@
                 appendTo="body"
                 placeholder="Scegli registro"
               >
-              </p-dropdown>
+              </p-select>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -800,7 +800,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterNumeroRegistro.hasFilter()"
+            *ngIf="colfilterNumeroRegistro.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterNumeroRegistro.clearFilter()"
@@ -825,7 +825,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterAnnoRegistro.hasFilter()"
+            *ngIf="colfilterAnnoRegistro.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterAnnoRegistro.clearFilter()"
@@ -850,7 +850,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarRegistrazione
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -884,7 +884,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -905,7 +905,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarPubblicazioneProfCom
                 inputId="calendar"
                 [ngModel]="value"
@@ -939,7 +939,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -960,7 +960,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterTipoProcedimento.hasFilter()"
+            *ngIf="colfilterTipoProcedimento.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterTipoProcedimento.clearFilter()"
@@ -983,7 +983,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterArticolazione2.hasFilter()"
+            *ngIf="colfilterArticolazione2.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterArticolazione2.clearFilter()"
@@ -1009,7 +1009,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterAttoDiIniziativa.hasFilter()"
+            *ngIf="colfilterAttoDiIniziativa.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterAttoDiIniziativa.clearFilter()"
@@ -1035,7 +1035,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarDataIniziativa
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -1069,7 +1069,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -1142,7 +1142,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterProvvedimentoFinale.hasFilter()"
+            *ngIf="colfilterProvvedimentoFinale.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterProvvedimentoFinale.clearFilter()"
@@ -1168,7 +1168,7 @@
               let-value
               let-filter="filterCallback"
             >
-              <p-calendar
+              <p-datepicker
                 #calendarDataChiusura
                 inputId="calendarFine"
                 [ngModel]="value"
@@ -1202,7 +1202,7 @@
                     </p-button>
                   </div>
                 </ng-template>
-              </p-calendar>
+              </p-datepicker>
             </ng-template>
           </p-columnFilter>
         </div>
@@ -1221,7 +1221,7 @@
           >
           </p-columnFilter>
           <button
-            *ngIf="colfilterMotivazione.hasFilter()"
+            *ngIf="colfilterMotivazione.hasFilter"
             class="material-icons close-icon"
             type="reset"
             (click)="colfilterMotivazione.clearFilter()"
