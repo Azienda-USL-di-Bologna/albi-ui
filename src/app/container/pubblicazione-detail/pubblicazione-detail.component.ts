@@ -66,8 +66,6 @@ export class PubblicazioneDetailComponent implements OnInit {
         }
         break;
     }
-    //setto la stampa unica come primo allegato visualizzato
-    this.allegatoSelected(this.getStampaUnica());
   }
   /*
     This is from the Old ALBO don't know which fields should take the neccessery names;
@@ -113,7 +111,8 @@ export class PubblicazioneDetailComponent implements OnInit {
       }
 
       this.pubElement.allegatiList = [...allegatiLegge190.slice(0, 1), ...altriAllegati];
-      this.allegatoSelezionato = this.pubElement.allegatiList[0];
+      //setto la stampa unica come primo allegato visualizzato
+      this.allegatoSelezionato = this.getStampaUnica();
       this.setAnteprimaUrl();
     }
   }
@@ -186,9 +185,7 @@ export class PubblicazioneDetailComponent implements OnInit {
       (allegato) => allegato.tipoAllegato === TipoAllegato.STAMPA_UNICA
     );
     if (stampaUnicaArray.length > 1) {
-      this.noAnteprima = true;
       console.log("Errore: sono stati trovati due allegati di tipo Stampa Unica");
-      return null;
     }
     return stampaUnicaArray[0];
   }
