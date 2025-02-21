@@ -6,12 +6,13 @@ import { CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommitte
 import { AllegatoService } from "src/app/services/allegato.service";
 import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFields } from "./pubblicazione-detail-constants";
 import { ExtendedPubblicazione } from "../pubblicazioni-list/extended-pubblicazione";
+import { TipoAllegato } from "@bds/internauta-model";
 
 @Component({
-    selector: "app-pubblicazione-detail",
-    templateUrl: "./pubblicazione-detail.component.html",
-    styleUrls: ["./pubblicazione-detail.component.scss"],
-    standalone: false
+  selector: "app-pubblicazione-detail",
+  templateUrl: "./pubblicazione-detail.component.html",
+  styleUrls: ["./pubblicazione-detail.component.scss"],
+  standalone: false,
 })
 export class PubblicazioneDetailComponent implements OnInit {
   @Input("albo") albo: Albo;
@@ -110,7 +111,8 @@ export class PubblicazioneDetailComponent implements OnInit {
       }
 
       this.pubElement.allegatiList = [...allegatiLegge190.slice(0, 1), ...altriAllegati];
-      this.allegatoSelezionato = this.pubElement.allegatiList[0];
+      //setto la stampa unica come primo allegato visualizzato
+      this.allegatoSelezionato = this.getStampaUnica();
       this.setAnteprimaUrl();
     }
   }
@@ -173,5 +175,18 @@ export class PubblicazioneDetailComponent implements OnInit {
           return true;
       }
     });
+  }
+
+  /**
+   * funzione che prende la stampa unica dalla lista degli allegati
+   */
+  public getStampaUnica(): Allegato {
+    const stampaUnicaArray = this.pubElement.allegatiList.filter(
+      (allegato) => allegato.tipoAllegato === TipoAllegato.STAMPA_UNICA
+    );
+    if (stampaUnicaArray.length > 1) {
+      console.log("Errore: sono stati trovati due allegati di tipo Stampa Unica");
+    }
+    return stampaUnicaArray[0];
   }
 }
