@@ -67,7 +67,7 @@ export class PubblicazioneDetailComponent implements OnInit {
         break;
     }
     //setto la stampa unica come primo allegato visualizzato
-    this.getStampaUnica();
+    this.allegatoSelected(this.getStampaUnica());
   }
   /*
     This is from the Old ALBO don't know which fields should take the neccessery names;
@@ -178,14 +178,18 @@ export class PubblicazioneDetailComponent implements OnInit {
     });
   }
 
-  public getStampaUnica() {
+  /**
+   * funzione che prende la stampa unica dalla lista degli allegati
+   */
+  public getStampaUnica(): Allegato {
     const stampaUnicaArray = this.pubElement.allegatiList.filter(
       (allegato) => allegato.tipoAllegato === TipoAllegato.STAMPA_UNICA
     );
     if (stampaUnicaArray.length > 1) {
       this.noAnteprima = true;
       console.log("Errore: sono stati trovati due allegati di tipo Stampa Unica");
+      return null;
     }
-    this.allegatoSelected(stampaUnicaArray[0]);
+    return stampaUnicaArray[0];
   }
 }
