@@ -33,9 +33,8 @@
             "browser": "src/main.ts",
             "extractLicenses": false,
             "sourceMap": true,
-            "optimization": false,
-            "namedChunks": true,
-            "externalDependencies": ["@bds/jwt-login"]
+            "optimization": true,
+            "namedChunks": true
           },
           "configurations": {
             "production": {
