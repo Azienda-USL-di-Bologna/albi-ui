@@ -6,12 +6,13 @@ import { CodiceProfiloCommittente } from "src/app/entities/PubblicazioneCommitte
 import { AllegatoService } from "src/app/services/allegato.service";
 import { alboFields, profComFields, profComLegge190Fields, provvedimentoAOVRFields } from "./pubblicazione-detail-constants";
 import { ExtendedPubblicazione } from "../pubblicazioni-list/extended-pubblicazione";
+import { TipoAllegato } from "@bds/internauta-model";
 
 @Component({
-    selector: "app-pubblicazione-detail",
-    templateUrl: "./pubblicazione-detail.component.html",
-    styleUrls: ["./pubblicazione-detail.component.scss"],
-    standalone: false
+  selector: "app-pubblicazione-detail",
+  templateUrl: "./pubblicazione-detail.component.html",
+  styleUrls: ["./pubblicazione-detail.component.scss"],
+  standalone: false,
 })
 export class PubblicazioneDetailComponent implements OnInit {
   @Input("albo") albo: Albo;
@@ -65,6 +66,8 @@ export class PubblicazioneDetailComponent implements OnInit {
         }
         break;
     }
+    //setto la stampa unica come primo allegato visualizzato
+    this.getStampaUnica();
   }
   /*
     This is from the Old ALBO don't know which fields should take the neccessery names;
@@ -173,5 +176,16 @@ export class PubblicazioneDetailComponent implements OnInit {
           return true;
       }
     });
+  }
+
+  public getStampaUnica() {
+    const stampaUnicaArray = this.pubElement.allegatiList.filter(
+      (allegato) => allegato.tipoAllegato === TipoAllegato.STAMPA_UNICA
+    );
+    if (stampaUnicaArray.length > 1) {
+      this.noAnteprima = true;
+      console.log("Errore: sono stati trovati due allegati di tipo Stampa Unica");
+    }
+    this.allegatoSelected(stampaUnicaArray[0]);
   }
 }
