@@ -21,7 +21,7 @@
     "@angular/platform-browser": "19.1.2",
     "@angular/platform-browser-dynamic": "19.1.2",
     "@angular/router": "19.1.2",
-    "@bds/common-components": "19.0.3",
+    "@bds/common-components": "19.0.9",
     "@bds/common-tools": "19.0.0",
     "@bds/internauta-model": "19.0.0",
     "@bds/next-sdr": "19.0.0",
