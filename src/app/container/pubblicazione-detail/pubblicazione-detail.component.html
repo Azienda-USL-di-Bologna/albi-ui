@@ -162,6 +162,7 @@
     <div class="allegati-dropdown">
       <p-select
         #allegatiDropDown
+        [(ngModel)]="allegatoSelezionato"
         [options]="pubElement.allegatiList"
         optionLabel="nomeAllegato"
         (onChange)="allegatoSelected($event)"
