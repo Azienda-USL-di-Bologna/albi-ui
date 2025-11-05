@@ -1,0 +1,222 @@
+<div
+  class="detail-content"
+  #rightSide
+>
+  <!-- DETAIL FOR PUBBLICAZIONE -->
+  <div aria-label="Anteprima della pubblicazione">
+    <div
+      *ngIf="pubElement.oggetto"
+      class="div-info-doc"
+      attr.aria-label="pubblicazione oggetto {{ pubElement.oggetto }}"
+    >
+      <strong [innerHTML]="pubElement.oggetto">{{ pubElement.oggetto }}</strong>
+      <div>
+        <p-button
+          icon="pi pi-times"
+          (onClick)="closeRightPanel.emit()"
+        ></p-button>
+      </div>
+    </div>
+    <div
+      *ngIf="!pubElement.oggetto"
+      class="div-info-doc"
+    >
+      <strong>[Oggetto non assegnato]</strong>
+    </div>
+    <p-accordion
+      [multiple]="true"
+      #accordionDetail
+    >
+      <p-accordion-panel
+        aria-controls="sect1"
+      >
+        <p-accordion-header>Dettagli pubblicazione</p-accordion-header>
+        <p-accordion-content>
+          <div
+            *ngIf="pubElement"
+            id="sect1"
+          >
+            <ng-template
+              ngFor
+              let-row
+              [ngForOf]="fieldsToUse"
+            >
+              <div
+                *ngIf="pubElement[row.field] !== null && row.type == 'header'"
+                class="general-field"
+              >
+                <h3>{{ row.header }}{{ pubElement[row.field] }}</h3>
+              </div>
+              <div
+                *ngIf="pubElement['provvedimento'] && pubElement['provvedimento'][row.field] !== null && row.type == 'string'"
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div>{{ pubElement["provvedimento"][row.field] }}</div>
+              </div>
+              <div
+                *ngIf="
+                  pubElement['provvedimento'] &&
+                  pubElement['provvedimento'][row.field] === null &&
+                  row.field === 'noteGenerali' &&
+                  row.type == 'string'
+                "
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div *ngIf="pubElement['provvedimento'][row.field] !== null; else elseBlock">
+                  {{ pubElement["provvedimento"][row.field] }}
+                </div>
+                <ng-template #elseBlock>
+                  <div>Non presenti</div>
+                </ng-template>
+              </div>
+              <div
+                *ngIf="
+                  pubElement?.pubblicazioneCommittente &&
+                  pubElement.pubblicazioneCommittente[row.field] !== null &&
+                  row.type == 'string'
+                "
+                class="general-field"
+              >
+                <label>{{ row.header }} </label>
+                <div *ngIf="row.header !== 'Link BDNCP' && row.header !== 'link Intercent-ER'">
+                  {{ pubElement.pubblicazioneCommittente[row.field] }}
+                </div>
+                <div *ngIf="row.header === 'Link BDNCP'">
+                  <div *ngFor="let link of linkBDNCPSSplittato">
+                    <a
+                      [href]="link"
+                      target="_blank"
+                      >{{ link }}</a
+                    >
+                  </div>
+                </div>
+                <div *ngIf="row.header === 'link Intercent-ER'">
+                  <div *ngFor="let link of linkIntercentSplittato">
+                    <a
+                      [href]="link"
+                      target="_blank"
+                      style="position: relative; z-index: 10; pointer-events: auto"
+                      >{{ link }}
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div
+                *ngIf="
+                  pubElement?.pubblicazioneCommittente &&
+                  pubElement.pubblicazioneCommittente[row.field] !== null &&
+                  row.type == 'date'
+                "
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div>{{ pubElement.pubblicazioneCommittente[row.field] | date : "dd/MM/yyyy" }}</div>
+              </div>
+              <div
+                *ngIf="
+                  pubElement?.pubblicazioneCommittente &&
+                  pubElement.pubblicazioneCommittente[row.field] !== null &&
+                  row.type == 'boolean'
+                "
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div *ngIf="pubElement.pubblicazioneCommittente[row.field]; else elseBlock">Si</div>
+                <ng-template #elseBlock>
+                  <div>Non richiesto</div>
+                </ng-template>
+              </div>
+              <div
+                *ngIf="pubElement[row.field] !== null && row.type == 'string-1'"
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div>{{ pubElement[row.field] }}</div>
+              </div>
+              <div
+                *ngIf="pubElement[row.field] !== null && row.type == 'date-1'"
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div>{{ pubElement[row.field] | date : "dd/MM/yyyy" }}</div>
+              </div>
+              <div
+                *ngIf="pubElement[row.field] !== null && row.type == 'date-2'"
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div>
+                  Dal: {{ pubElement[row.field] | date : "dd/MM/yyyy" }} Al: {{ pubElement[row.field2] | date : "dd/MM/yyyy" }}
+                </div>
+              </div>
+              <div
+                *ngIf="pubElement[row.field] !== null && row.type == 'dontKnow'"
+                class="general-field"
+              >
+                <label>{{ row.header }}</label>
+                <div></div>
+              </div>
+            </ng-template>
+          </div>
+          <div *ngIf="!pubElement">Non sono presenti dettagli da visualizzare.</div>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <!-- <p-accordion-panel header="Allegati" aria-controls="sect2">
+        <div *ngIf="pubElement.allegatiList" id="sect2">
+          <ul style="padding:; margin: ;">
+            <li *ngFor="let allegati of pubElement.allegatiList" class="allegati-li">
+              {{allegati.codice}} 
+               <p-button
+                  styleClass="p-button-sm"
+                  title="Scarica Allegati"
+                  icon="pi pi-download" 
+                  (onClick)="downloadAllegati(allegati)">
+                </p-button>
+            </li>
+          </ul>
+        </div>
+        <div *ngIf="!pubElement" class="text-centered">
+            Non sono presenti allegati da visualizzare.
+        </div>
+    </p-accordion-panel> -->
+    </p-accordion>
+    <div class="allegati-dropdown">
+      <p-select
+        #allegatiDropDown
+        [(ngModel)]="allegatoSelezionato"
+        [options]="pubElement.allegatiList"
+        optionLabel="nomeAllegato"
+        (onChange)="allegatoSelected($event)"
+      >
+      </p-select>
+      <img
+        *ngIf="!noAnteprima && !rowChanged"
+        src="assets/images/fullscreen-symbol.svg"
+        (click)="fullscreen($event)"
+        alt="fullscreen"
+      />
+    </div>
+  </div>
+  <div class="d-flex flex-grow-1">
+    <div class="preview-inner">
+      <iframe
+        *ngIf="!noAnteprima && !rowChanged"
+        #anteprima
+        id="anteprima"
+        frameborder="0"
+        allowfullscreen
+        webkitallowfullscreen
+        mozallowfullscreen
+      >
+      </iframe>
+      <div
+        *ngIf="noAnteprima"
+        class="no-anteprima"
+      >
+        L'anteprima non è disponibile per questo tipo di attività.
+      </div>
+    </div>
+  </div>
+</div>

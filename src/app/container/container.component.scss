@@ -1,0 +1,71 @@
+:host ::ng-deep {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pubblicazioni-list {
+  flex: 1 1 0;
+}
+
+::ng-deep p-splitter {
+  height: 100%;
+  flex: 1 1 0;
+
+  .p-splitter-gutter,
+  .p-splitter-gutter-handle {
+    background-color: #048d4f9c !important;
+  }
+
+  .splitter-pubblicazioni {
+    height: 100%;
+  }
+
+  &.hiderightside .p-splitter .p-splitter-gutter {
+    display: none;
+  }
+
+  &.hiderightside .p-splitter .p-splitterpanel:nth-of-type(3) {
+    display: none !important;
+  }
+}
+
+.header-class {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  .logo-container-albi {
+    max-height: 100%;
+    align-items: center;
+    display: flex;
+
+    .logo-img-albi {
+      height: 3.75rem;
+      max-height: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: round;
+      margin: 0.5rem;
+    }
+  }
+
+  .text-green-albi {
+    color: #048d4f9c !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5em;
+    border: round;
+    margin: 0.5rem;
+  }
+}
+
+.p-button {
+  border: 0.06remrem solid #048d4f9c !important;
+  background: #048d4f9c !important;
+}
